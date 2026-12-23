@@ -59,3 +59,19 @@ This supports treating 9,499 as a likely headline error (inference), but no publ
 [YouTube Home](https://www.youtube.com/) showed [“India Is 40 Years Late to Rare Earths”](https://www.youtube.com/shorts/-hzypPgM_gs), displayed 3m views. Publication date and headline claim not verified in this pass: research lead ONLY, not proof of a fresh event, velocity or ranking. Trending route redirected to Home. Shorts feed exposed no useful current count. CAT search interest repeats earlier findings. No clips downloaded or reused.
 
 Sources desk: [news-sources.md](../tools/news-sources.md). Every queued item needs a fresh check before any future use. Current owner direction prohibits production/channel changes even if research checks pass.
+
+
+## NQ-004 — Why mixed-script speech is hard: Bodhan Indic-Speak (evergreen research lead)
+
+Collected/researched: 23 December 2026, 22:45 IST. NEW TO QUEUE, NOT a verified new launch today. Status: original release dated Sep 5, 2026; hold fresh-launch framing.
+
+The publisher describes a text-to-speech system that reads Indian-language and Latin-script words together without language tags. This is a clean India education/accessibility explainer angle: how a sentence can switch scripts and why pronunciation still needs human review. The release advertises 22 languages/12 scripts and 45 voices; these are developer claims, not independent test results.
+
+Sources actually read:
+- [Bodhan homepage](https://bodhan.ai/): IIT Madras-incubated, Ministry of Education-supported initiative; its banner says four open Indic models released but gives no date. The banner is NOT evidence of a release today.
+- [Original blog index](https://bodhan.ai/research/blogs) and [Indic-Speak article](https://bodhan.ai/research/blogs/indic-speak), dated Sep 5, 2026. Embedded primary article also read directly at https://bodhan.ai/indic-speak-post/index.html .
+- [Publisher model-license page](https://bodhan.ai/indic-open-model-license/v1): a custom open-weight license, with attribution/hosting restrictions described. Do not label it unrestricted MIT/Apache or infer a free hosted API. No model/API was downloaded, used or signed into.
+
+Evidence limits: the publisher says its scored benchmark spans ten languages, not all 22; human preference/naturalness tests are still ongoing. These are developer-reported evaluations, not independently validated performance. Word-level timestamps are listed as future work, not a shipped feature to promise. Existing studio voice sync should not silently be replaced by an untested model.
+
+Why it fits: non-explicit science/education and multilingual accessibility, no conflict hype or copied clips. No measured viral count/velocity verified and no fresh December release established. Keep as evergreen research, not cleared breaking news. Next check: independent technical evaluation and exact model-card/license version before any tool adoption.
