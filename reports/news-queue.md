@@ -24,7 +24,7 @@ The [official questions portal](https://sansad.in/ls/questions/questions-and-ans
 
 ## NQ-002 — Ankur trainer: why pilot training starts with a basic aircraft
 
-Collected: 2026-12-23 21:21 IST. Priority: medium. Status: independently corroborated; EVENT DATE CORRECTED to 22 December 2026.
+Collected: 2026-12-23 21:21 IST. Priority: medium. Status: PUBLISHED PUBLIC — https://youtube.com/shorts/cQH9SqRuUhU (24 December2026). Independently corroborated; event date22December2026.
 
 The Indian Express published its induction report on 23 December; independent reporting dates the actual HAL-designed HTT-40 Ankur ceremony at Tambaram to 22 December. Its role is initial flying instruction, before pilots move to more advanced aircraft; distinguish a trainer from a combat aircraft and avoid capability hype.
 
