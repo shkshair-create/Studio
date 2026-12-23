@@ -1,0 +1,68 @@
+name: Render Signal Desk
+on:
+  workflow_dispatch:
+    inputs:
+      layout:
+        type: choice
+        options: [vertical, landscape]
+        default: vertical
+      script:
+        description: 'Public English text: first line title, then one short narration line per scene. Blank runs a demo.'
+        type: string
+        required: false
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SCRIPT: ${{ inputs.script }}
+      LAYOUT: ${{ inputs.layout }}
+    steps:
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Render and validate MP4
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, textwrap
+          def run(*args):
+              subprocess.run(args, check=True)
+          lines = [s.strip() for s in os.environ['SCRIPT'].splitlines() if s.strip()]
+          if not lines:
+              lines = ['Render test', 'Signal Desk render test. This demo is not for publication.']
+          if not 2 <= len(lines) <= 9 or len(lines[0]) > 70 or any(len(s) > 150 for s in lines[1:]):
+              raise SystemExit('Use a title of up to 70 characters and 1 to 8 scenes of up to 150 characters each.')
+          w,h = (1080,1920) if os.environ['LAYOUT'] == 'vertical' else (1920,1080)
+          out = pathlib.Path('output'); out.mkdir()
+          pathlib.Path('title.txt').write_text(textwrap.fill(lines[0], 23 if w == 1080 else 42))
+          pathlib.Path('brand.txt').write_text('SIGNAL DESK')
+          font = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          def draw(file, size, y, color):
+              return f'drawtext=fontfile={font}:textfile={file}:expansion=none:fontsize={size}:fontcolor={color}:x=(w-tw)/2:y={y}:line_spacing=12'
+          clips = []
+          for i, line in enumerate(lines[1:]):
+              pathlib.Path('voice.txt').write_text(line)
+              pathlib.Path('scene.txt').write_text(textwrap.fill(line, 30 if w == 1080 else 52))
+              run('espeak-ng','-v','en','-s','150','-f','voice.txt','-w','voice.wav')
+              clip = f'scene{i}.mp4'; clips.append(clip)
+              vf = ','.join([draw('brand.txt',42,'h*0.15','0x5EEAD4'),draw('title.txt',62,'h*0.27','white'),draw('scene.txt',46,'(h-th)*0.65','0xDCE7FA')])
+              run('ffmpeg','-v','error','-y','-f','lavfi','-i',f'color=c=0x0D1730:s={w}x{h}:r=30','-i','voice.wav','-vf',vf,'-af','apad=pad_dur=0.6','-shortest','-c:v','libx264','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-ar','48000',clip)
+          pathlib.Path('concat.txt').write_text(''.join(f'file {c}\n' for c in clips))
+          mp4 = out / 'signal-desk.mp4'
+          run('ffmpeg','-v','error','-f','concat','-safe','1','-i','concat.txt','-c','copy','-movflags','+faststart',str(mp4))
+          info = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(mp4)]))
+          assert mp4.stat().st_size < 100_000_000, 'MP4 must be below 100 MB'
+          assert float(info['format']['duration']) > 0
+          assert any(s['codec_name']=='h264' and (s['width'],s['height'])==(w,h) for s in info['streams'])
+          assert any(s['codec_name']=='aac' for s in info['streams'])
+          PY
+      - name: Save temporary MP4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signal-desk-render
+          path: output/signal-desk.mp4
+          if-no-files-found: error
+          retention-days: 1
