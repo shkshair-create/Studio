@@ -42,7 +42,7 @@ Why it fits: new-to-queue India engineering/education explainer, non-graphic and
 
 Collected: 2026-12-23 21:21 IST. Priority: medium. Status: discrepancy investigated — 9,449 is the supported working total; publisher correction/primary report not obtained.
 
-A new report describes a Wildlife Institute of India nesting assessment and a 2027–2036 conservation action plan, with most nests concentrated along the Chambal. Nest/hatchling counts indicate breeding-site conditions, not a direct total population census; threats discussed include riverbank disturbance and altered flows.
+A new report describes a Wildlife Institute of India nesting assessment and a 2026–2036 conservation action plan (period corrected against PIB), with most nests concentrated along the Chambal. Nest/hatchling counts indicate breeding-site conditions, not a direct total population census; threats discussed include riverbank disturbance and altered flows.
 
 Source read: [Indian Express, updated 23 Dec 2026 11:08 IST](https://indianexpress.com/article/india/wildlife-institute-gharial-nesting-hatchlings-assessment-chambal-river-11017537/).
 
@@ -95,15 +95,15 @@ Why it fits: clean India science/manufacturing literacy, no copied media and no 
 
 Collected 23 December 2026, 23:14 IST. New to queue; dated official policy discussion, NOT a newly enacted nationwide school rule.
 
-The Education Ministry reported a December 23 consultative meeting on holistic assessment, including competency-based approaches and Holistic Progress Cards. An explainer can distinguish a consultation, an assessment framework and the rules actually used by a particular school. Do NOT infer that board exams or marks have been abolished.
+The Education Ministry published a December 23 parliamentary reply on competency-based learning and Holistic Progress Cards. An explainer can distinguish a government reply, an existing framework and the rules actually used by a particular school. Do NOT infer that board exams or marks have been abolished.
 
-[PIB / Ministry of Education, posted 23 Dec 2026, 18:20](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48). Primary government account with policy-advocacy interest, not an independent outcome evaluation. [PARAKH / NCERT middle-stage HPC publication](https://parakh.ncert.gov.in/publications/holistic-progress-card-middle-stage/) lists the existing resource with publication metadata 08/2025: the framework predates today's meeting. The publication listing and initial PDF/imprint sections were subsequently read; the PDF imprint confirms August 2025.
+[PIB / Ministry of Education, posted 23 Dec 2026, 17:32](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48). Primary government account with policy-advocacy interest, not an independent outcome evaluation. [PARAKH / NCERT middle-stage HPC publication](https://parakh.ncert.gov.in/publications/holistic-progress-card-middle-stage/) lists the existing resource with publication metadata 08/2025: the framework predates the parliamentary reply. The publication listing and initial PDF/imprint sections were subsequently read; the PDF imprint confirms August 2025.
 
 Why it fits: clean India education/public-service context. No viral count established. Hold universal implementation, rollout deadlines and claimed learning benefits until the operative state/board/school notice and independent evidence are checked. No student details collected and no personalized admissions advice.
 
 
 ### NQ-006 date correction — primary PDF recheck
-The earlier 18 January 2024 date was not the correct publication date for this middle-stage edition. Current listing metadata and the [official 56-page PDF](https://parakh.ncert.gov.in/media/hpc-files/cards-pdf/Holistic-Progress-Card-%28Middle-Stage%29.pdf) imprint both identify August 2025. This supersedes the earlier date, including the interim chat note. Initial sections cover Grades 6–8, teacher observations, learner self-reflection and peer/parent input. Only imprint and initial sections checked, not a full handbook audit. The point that the resource predates the December 2026 consultation remains; nationwide implementation still unverified.
+The earlier 18 January 2024 date was not the correct publication date for this middle-stage edition. Current listing metadata and the [official 56-page PDF](https://parakh.ncert.gov.in/media/hpc-files/cards-pdf/Holistic-Progress-Card-%28Middle-Stage%29.pdf) imprint both identify August 2025. This supersedes the earlier date, including the interim chat note. Initial sections cover Grades 6–8, teacher observations, learner self-reflection and peer/parent input. Only imprint and initial sections checked, not a full handbook audit. The point that the resource predates the December 2026 parliamentary reply remains; nationwide implementation still unverified.
 
 ## NQ-007 — Pumped storage: why pumping water uphill can help India’s grid
 
@@ -136,3 +136,12 @@ Deeper check: the newspaper says government designation occurred in 2012. The or
 Interest evidence: [public topic search](https://www.youtube.com/results?search_query=National+Mathematics+Day+2026+Ramanujan) displayed DD India at 9.4k views, shown 1 day ago; its direct page reported 9,400 views and 126 likes at this snapshot. This is one item/single observation, not growth, India-wide demand or a viral ranking. Exact upload date/playback were not verified. No footage downloaded or reused.
 
 Why it fits: clean India education/history, non-explicit and non-sectarian. Keep focus on education and documented biography; exclude devotional/supernatural claims, religious comparisons and unsupported genius mythology. No production authorized. Next: exact original government designation record and university biographical archive; keep designation year on HOLD.
+
+
+## Primary-source corrections — 24 December 2026, 03:45 IST
+
+NQ-006: [PIB: Parliament Question: Competency-based Learning](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48) corrects the earlier consultation framing and 18:20 time: this is a Rajya Sabha unstarred-question reply by Jayant Chaudhary, posted 23 December at 17:32. No abolition of board exams or universal implementation is established. The existing August 2025 PARAKH resource covers Grades 6–8, teacher assessment, learner self-assessment, peer assessment and parent/caregiver feedback. Safe angle: what this framework records, not a new nationwide exam rule.
+
+NQ-003: [PIB, 22 December 2026, 15:16](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352999&lang=1&reg=3) explicitly announces the National Action Plan for Gharial **2026–2036**, not 2027–2036, and Progress Report 2026. It describes ecological flows, nesting habitats, captive breeding/reintroduction and interstate coordination. This primary release does not resolve the hatchling-total discrepancy. The exact-total headline remains on hold.
+
+[WII home](https://www.wii.gov.in/) and its linked [digital repository](https://digitalrepository.wii.gov.in/home) became accessible after networking recovery. Home search returned an error. All 11 results in the [repository gharial search](https://digitalrepository.wii.gov.in/search?query=gharial&spc.page=1&spc.rpp=20) were inspected: no 2026 progress report identified among them. This limited search does not prove the report is unpublished or unavailable elsewhere. Earlier failed-access notes describe earlier attempts, not current home-page status.
