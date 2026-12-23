@@ -75,3 +75,17 @@ Sources actually read:
 Evidence limits: the publisher says its scored benchmark spans ten languages, not all 22; human preference/naturalness tests are still ongoing. These are developer-reported evaluations, not independently validated performance. Word-level timestamps are listed as future work, not a shipped feature to promise. Existing studio voice sync should not silently be replaced by an untested model.
 
 Why it fits: non-explicit science/education and multilingual accessibility, no conflict hype or copied clips. No measured viral count/velocity verified and no fresh December release established. Keep as evergreen research, not cleared breaking news. Next check: independent technical evaluation and exact model-card/license version before any tool adoption.
+
+
+## NQ-005 — Faster LFP cathode preparation: what a lab result does (and does not) mean
+
+Collected: 23 December 2026, about 22:56 IST. New to queue; official release posted 22 December, not a launch happening today. Status: primary release and journal abstract checked; lab-scale, no EV/commercial-readiness claim.
+
+Scientists at ARCI report an SPS-based way to prepare carbon-coated lithium iron phosphate cathode material. The useful explainer is the difference between making a battery ingredient faster and proving an affordable, factory-ready EV battery.
+
+- [PIB / Department of Science & Technology release, 22 Dec 2026, 15:28](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353309&lang=1&reg=3): says preparation time reduced from 17 hours to one hour; attributes work to ARCI. Government/institutional publicity is a primary account, not independent performance validation.
+- [Journal of The Electrochemical Society paper, DOI 10.1149/1945-7111/ae1374](https://iopscience.iop.org/article/10.1149/1945-7111/ae1374): abstract says the direct SPS method shortens synthesis time to 1 h, without a post-heat treatment. The record dates acceptance/publication to Dec 16 and identifies the authors/research context. No paywall bypass or full-method replication.
+
+Caution: the paper landing page gives an earlier First Online timestamp (29 October) alongside a December accepted date, so bibliographic chronology is inconsistent on the page; do not call this paper newly published today. The abstract gives about 1.60 mAh/cm² at 2.0 mA/cm² for a particular laboratory thick-electrode configuration, and different performance at higher loading; no simple device-level range/charging/cost claim follows. The one-hour statement concerns synthesis, not charging an EV in one hour. Production throughput, cost, safety validation and deployment remain unverified here.
+
+Why it fits: clean India science/manufacturing literacy, no copied media and no investment advice. Headline should stay on a source-attributed laboratory process, not “India solves EV batteries”. No viral ranking/count established. Next step: independent battery-researcher context and scale-up evidence before any future production.
