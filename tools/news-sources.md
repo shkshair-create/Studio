@@ -140,3 +140,13 @@ Date correction: the initial 2024 date was superseded by the official middle-sta
 - [Trinity search](https://www.trin.cam.ac.uk/?s=Ramanujan) was readable, but results did not settle the observance designation; the attempted biography path returned 404. A successful search is not verification of its result headlines.
 
 This audit supports only NQ-008's narrow source-attributed anniversary framing. Government publication access failure is not proof of public outage or nonexistence. No copyright/media reuse licence inferred. Research only, no channel/style changes.
+
+## Round 007 — CAT primary-source desk (24 December 2026, 05:19 IST)
+
+- [CAT official website](https://iimcat.ac.in/): public homepage read in rendered browser. Advertises CAT 2026 scorecard login; directs users to this official domain and warns against unofficial sites seeking personal information/payments. No candidate authentication or scorecard access attempted.
+- [CAT results release, 23 December 2026](https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Result_Published_23-12-2026.pdf): public primary PDF linked by homepage; full extracted text read. Authority’s own statistics/process, not independent evaluation. Preserve its prospective wording separately from the currently advertised scorecard access.
+- [CAT scoring/equating note, linked as 26 November 2026](https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/Scoring_and_Equating_Process_26-11-2026.pdf): explains session/form normalisation, scaled scores, sections and percentiles. Do not treat explanation of intended process as an audit of fairness or as a guaranteed admission cutoff.
+- [Google Trends India](https://trends.google.com/trending?geo=IN): Past 24 hours cat bucket 50k+, +300%, active, started 19 hours ago. Demand proxy only, not a count of candidates, video views or verified news events.
+- [YouTube CAT results search](https://www.youtube.com/results?search_query=CAT+2026+result): CATKing 8.8k / streamed 10 hr ago; MBA Wallah 17k / streamed 13 hr ago. Rounded snapshots; no playback/download/reuse. Coaching channels have promotional interests; allegations/AI-generated search summaries are not confirmation.
+
+Google News India public front read for discovery. Headlines alone did not clear mine-disaster, cross-border conflict or political-return stories for this clean explainer round; no claims about them stored as verified news. PIB homepage failed with tunnel connection error; no substantive assertion relies on it. This is not proof of a public outage. CAT was already an earlier lead: no duplicate story, no fresh-date relabelling, no automatic 24/7 monitoring claimed.
