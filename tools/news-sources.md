@@ -68,3 +68,28 @@ Discovery: Google News + relevant regional front. Explain/context: Indian Expres
 ## Coverage limits
 
 This pass covers national and selected Hindi/Marathi/Bengali/Tamil/southern regional sources, international India desks, official candidates, fact-checking, environment, sports, technology-policy/security and exams. It is not an exhaustive language/district-level index. Add newly encountered sources here with observed access, role and caution; do not label an untested site usable. No source licences were assumed to permit media reuse.
+
+
+## Source-by-source deeper checks — 23 December 2026, 21:58 IST
+
+### 1. Google News → original reporting, not aggregator assertions
+[Ankur search](https://news.google.com/search?q=Ankur%20HTT-40&hl=en-IN&gl=IN&ceid=IN%3Aen) and [gharial search](https://news.google.com/search?q=gharial%20nesting%20510%209449&hl=en-IN&gl=IN&ceid=IN%3Aen) supplied discovery links. Opened originals and checked article/byline/event dates; “Yesterday” and article publication dates are not ceremony dates. A PTI reprint across many outlets is one underlying newswire chain, not many independent confirmations. Relative age and ranking do not establish truth.
+
+### 2. Digital Sansad — primary parliamentary evidence
+[Questions portal](https://sansad.in/ls/questions/questions-and-answers): no-login search for Gaganyaan yielded question 632 (23 December 2026). Expanded the row and read the complete [Department of Space PDF](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU632_NaCqxn.pdf?source=lsapps). Strong for what a minister told Parliament; not an independent engineering safety audit. Verify House, question number, answer date, answer section and any later correction; preserve target language. The interface search can broaden the session filter, so inspect each result date rather than assume the default session applies.
+
+### 3. HAL — useful official candidate, catalogue limitations
+[HAL media-release archive](https://www.hal-india.co.in/media-release) read without login. Official manufacturer account, useful for product/releases; commercially/institutionally interested, not independent evaluation. No Ankur-specific induction release identified in visible list; this is limited negative evidence, not proof of absence. An IAF home attempt timed out; PIB failed. Do not replace that gap with an invented primary confirmation.
+
+### 4. Deccan Herald — named event reporting
+[Ankur report](https://www.deccanherald.com/india/tamil-nadu/60-indigenous-today-aiming-for-80-air-chief-ashutosh-dixit-sets-target-for-hals-htt-40-ankur-4263925), ETB Sivapriyan, updated 22 December 2026 19:10 IST: named reporting describes Tambaram induction and subsequent press conference. Useful separate corroboration of the event/date, versus [NDTV/PTI](https://www.ndtv.com/india-news/air-force-inducts-indigenous-htt-40-basic-trainer-aircraft-ankur-12497815) which identifies a Defence release and syndication. Public full text readable; opinion, advertising and premium sections still require filtering. Exact product claims should remain attributed or be checked against technical documentation.
+
+### 5. News18 and Mathrubhumi/PTI — conservation evidence audit
+[News18 report](https://www.news18.com/india/chambal-remains-critically-endangered-gharials-nesting-stronghold-records-470-of-510-nests-in-latest-survey-ws-klrt-10478706.html) and [Mathrubhumi/PTI report](https://english.mathrubhumi.com/technology/science/gharial-hatching-survey-510-nests-found-across-four-states-pti051n66oy) both give 9,449 hatchlings. The original Indian Express river subtotals also sum to 9,449. This supports a likely 9,499 headline typo, but does not constitute the publisher’s correction or replace the WII assessment. News18 scope phrasing is inconsistent; Mathrubhumi explicitly discloses PTI syndication. Both readable without login; avoid unscreened entertainment, explicit, lottery/astrology and sponsored modules. Use the clean article text, not a site-wide values endorsement.
+
+[WII](https://wii.gov.in/) / [www route](https://www.wii.gov.in/) and [MoEF](https://moef.gov.in/) / [www route](https://www.moef.gov.in/) failed connections. Keep primary-report verification pending rather than repeatedly retrying or silently claiming a resolved official total.
+
+### 6. PRS — next source deepened
+[PRS homepage](https://prsindia.org/) read: Parliament Today panel dated 23 December 2026 lists Bills for consideration/passing, while nearby blog modules include older 2024/2023 material. Therefore timestamp each item, not the whole site. Agenda listing is NOT proof a Bill passed, received assent or commenced. Use PRS for context and navigation, then the House record and final Gazette/Act for legal status. This is a source-quality finding, not a new queued law claim.
+
+Next research priorities: obtain the WII assessment or publisher correction; retrieve the original Defence induction release; then audit the next directory source against a dated primary document. Research remains manual and collection-only. No video production or channel changes.
