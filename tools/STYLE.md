@@ -57,3 +57,41 @@ Retain the saved 8.32s Hinglish intro, with hook visible, then measured English 
 Use restrained original low-level print/keyboard transients and scene sounds under speech, no cartoon effects or overpowering music. Relevant visuals must be original illustrations/animation clearly labeled, or specific commercially reusable free-license photos/clips with source/creator/license checked and recorded. Never reuse YouTube/social footage or pretend an illustration is actual event footage. No synthetic newsroom badge or invented byline may imply real reporting access.
 
 Mobile readability wins over dense print realism: one readable main text column, short cards, ample contrast and safe margins; secondary columns are concise context, not tiny filler. Test the complete video, not just a static preview. Videos stay out of the Git tree; test videos are release assets only, never published to YouTube.
+
+## Owner's Signal Desk Motion Pack — production integration
+
+Use the owner's [pack](https://github.com/shkshair-create/signal-desk-motion-pack) alongside realistic newsprint, not instead of it. Catalog inspected at commit 1bd6546d0243bb9a06d57d2463d5eda3e5b19ab8; preview build 23 December 2026, 15:56:15 UTC. Recheck main before new productions because the owner is updating it.
+
+- Templates: Breaking Stamp, Lower Third, Source Card, Ticker, Headline Card, Intro Logo, End Card, counters/charts/quotes/timeline. Customize all sample wording. Use BREAKING only for genuinely breaking verified news; LIVE only for genuinely live coverage. Tests must say TEST.
+- Current browser renderer uses Canvas adaptations of the pack's stamp geometry, lower-third wipe, sourceBox checkbox and ticker structure/easing. These are adaptations, not unchanged DOM/CSS renders. Real pack Barlow Condensed fonts and news-pulse, keyboard, page-flip and stamp-thud WAV assets are loaded from the owner's pack Pages files. Preserve the serif masthead, aged paper, rules, readable article column and original illustrative image. No unrelated stock footage or fake event images.
+- Keep topical hook visible immediately (0–3 seconds), independent of intro/animation. Put the small TEST/update stamp beside the section label, lower third BELOW the article, source card below it and ticker in the footer. Do not obscure article typing or crowd mobile safe areas. Only one focal animation at a time.
+- Pack typography offers six motions in four looks (24 exports); prefer subtle typewriter/mask reveal for future scripts. Main article still reveals from the same reviewed word timeline as the recorded English voice. Decorative motion is not a substitute for sync. Backgrounds offer 12 patterns in two palettes (24 exports); use only restrained edge/background motion where it does not diminish real-paper texture. Avoid neon full-frame backgrounds for the newspaper edition.
+- Elements include arrows/checks/labels/stamps/underlines (16). Use relevant, restrained accents only. Pack includes no actual event photo or stock news clip; a diagram is explicitly illustrative. Existing asset-license requirements remain.
+- Audio includes four original generated beds and 20 SFX. Keep pack news-pulse very quiet under the unchanged owner's Hinglish intro; page-flip/stamp/key taps below narration. Never stack two speaking voices. Full exported video must be listened to for intelligibility, clipping and word timing.
+- Exports are 1080×1920/30fps: MP4 full frames, alpha VP9 WebM overlays; WAV mono 48kHz. Editable HTML/CSS/JS and props are available; no AEP/MOGRT. For actual unmodified overlay playback, rebuild with correct text; never display the pack's default fictional dam/LIVE/example.gov content.
+- Storage: link to pack assets; do not duplicate its rendered video library into Studio. Studio contains tools, small shared audio and reports; all test videos remain RELEASE ASSETS only. No YouTube publishing or channel changes under the current owner hold.
+
+### Pack license notice
+
+MIT License
+
+Copyright (c) 2026 Signal Desk
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
