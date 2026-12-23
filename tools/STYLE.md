@@ -132,3 +132,11 @@ Owner has lifted the publishing hold. Reviewed videos may be Public on Signal De
 
 ### Next-video sound design
 Prefer the owner’s Motion Pack audio catalog in tools/motion-pack.md (24 audio exports) before other assets. Use quiet keyboard taps synchronized to typed words, a restrained page-roll whoosh only at opening/ending, and subtle newsroom/print texture where appropriate. Keep speech dominant; no cartoon sounds, constant clatter, clipping or copyrighted third-party music. Any other free audio needs an asset-specific commercial-use license recorded in the round report. The pack’s existing bed/tap/page-flip/stamp WAVs are already integrated at low gain; future story renders must re-check the full mixed export.
+
+
+## Latest owner direction — END ROLL ONLY
+
+Supersedes opening-roll directions above from the current Gaganyaan video onward: start directly on empty approved paper, fill progressively, topical hook within 0–3 seconds. NO opening roll and NO interior-page rolls. The realistic physical paper roll is ONLY at the END. The already-published CAT demo stays unchanged. Do not play a roll whoosh on the now-static opening.
+
+### Music for every new video
+Create a fresh suitable music clip first when the chat’s music-generation capability supplies an actual clip; save every such clip to the owner’s music-collection repo and use it only after listening. Prefer the clip assigned to that specific video. Do not claim a clip was retrieved or saved without an accessible file. The current Gaganyaan chat clip was mentioned but no attachment/audio URL is available to this task; per explicit fallback instruction use the owner’s original Motion Pack news-pulse bed looped quietly under narration. This is NOT the newly generated chat music. Pack bed gain .014; quiet word taps and ending-only soft whoosh. Keep narration dominant, no copyrighted tracks, $0, no fake licensing claims. Record any fallback and actual sources in each video report.
