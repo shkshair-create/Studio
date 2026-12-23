@@ -109,3 +109,14 @@ Owner approved the SECOND close-up generated image: `tools/photo-a46a9c67.jpg` (
 Keep paper edges, fold/fibers, stains, lighting and printed masthead visible. Main headline/typed body stay inside the middle printed column; side-column context stays separate. Keep the hook immediate during the unchanged intro, preserve motion-pack stamp/lower third/source card/ticker/fonts/quiet WAVs, and review the full export for mobile legibility and voice sync. No new YouTube upload or channel changes. Existing English “login” pronunciation remains a known polish item unless a replacement is actually listened to and verified; do not claim it fixed without new audio.
 
 Owner mentioned a future website to rotate newspaper styles but explicitly deferred it until saying “website”. Do NOT build it now. This approval covers only the current test in the existing renderer.
+
+
+## Four-page empty → fill → roll-out / roll-in edition
+
+Owner approved the paper look and requested a new build sequence: FOUR pages per video. Every page begins as bare approved paper (no baked-in masthead, historical date, column rules, image or labels), then fills in progressively. Clear print using samples from unprinted regions of the approved image; retain its actual grain/folds/edges. Do not substitute the rejected image or stock.
+
+Page 1: blank opening, masthead starts about 0.25s, topical hook visible by about 1.15s (always within 0–3s), dateline, column rules, then illustration/context/pack treatments. Intro still starts immediately; main article begins with English narration after it. Split verified story across pages 1–4, rather than replaying the entire article four times.
+
+Transitions: completed page rolls UP/out with a shaded cylindrical curl; NEXT blank page rolls IN/unfurls, not a plain cut. Give the incoming page a visible blank beat before progressively filling. Use short silent transition pauses between sentence-level narration segments so no spoken words disappear behind a roll. The same audio segments and original reviewed word cues drive each page's typing. No overlapping speaking voices. This Canvas roll is a simulated paper curl, not filmed physical paper.
+
+Current test: pages 2–4 each have a 0.55s roll-in followed by a blank beat; compact masthead/dateline/columns/photo/context assembly precedes that page's English segment. Hook, stamp, lower third, source card and ticker appear in separate stages. Review the complete exported video at 0s, every new-page start, every roll-out and roll-in, and all narration boundaries. Readability and truthful TEST/illustration labels remain mandatory. Keep video binaries as release assets, not Git files. No YouTube or channel changes under the publishing hold.
