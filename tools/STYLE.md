@@ -3,7 +3,15 @@
 
 
 
+
+
+
+
 Effective after the first published CAT 2026 scorecard Short (round 004, 2026-12-23). From the NEXT video onward, every studio video must open with a strong hook in the first few seconds: grab attention immediately, then deliver the explainer.
+
+
+
+
 
 
 
@@ -17,7 +25,17 @@ Effective after the first published CAT 2026 scorecard Short (round 004, 2026-12
 
 
 
+
+
+
+
 This rule is prospective: no retroactive change to the already-published first Short. Future local-renderer scripts must use scene 1 for the hook, not merely an administrative update.
+
+
+
+
+
+
 
 
 
@@ -27,10 +45,16 @@ This rule is prospective: no retroactive change to the already-published first S
 ## Competitor analysis — 23 December 2026
 
 
+
+
 Scope: two CAT-result videos plus three established science/news Shorts channels. Watch-page metadata, bounded opening playback analysis and sampled storyboard images were inspected. This is a presentation study, not endorsement of their factual claims or proof of retention. These are visible comparators, NOT a verified global trending leaderboard. View counts are rounded snapshots, not performance guarantees. Storyboard thumbnails support relative placement and contrast, not exact font measurements.
 
 
+
+
 ### Observations and decisions
+
+
 
 
 | Source | Opening, text and structure observed | Signal Desk decision |
@@ -42,10 +66,16 @@ Scope: two CAT-result videos plus three established science/news Shorts channels
 | [BBC News India: What does delimitation mean?](https://www.youtube.com/shorts/P8RiI5o2cOU), about 2m45s; watch page showed 45k views / 3 weeks ago | Spoken opening frames a possible consequence for India's parliament that week. Presenter alternates with parliament, explanatory and archival imagery; compact contrasting caption panels/text over the visuals. Definition and comparisons follow the consequence. | Lead with why it matters, then define the term and show a simple comparison. This older sample is a style comparator, not evidence of a fresh trend. |
 
 
+
+
 Sampling limits: not every frame of the long CAT stream was reviewed. Exact cut intervals, font sizes and retention were not measured. Automated summaries that exceeded a video's player runtime were not used for later timing claims. Colors/layout above are broad visual observations from sampled frames, not copied templates. No competitor media was downloaded into the repo or reused.
 
 
+
+
 ## Original hook formulas — mandatory from the NEXT video
+
+
 
 
 - Consequence → clarification: explain why a verified change matters to the viewer, then clarify it.
@@ -56,27 +86,60 @@ Sampling limits: not every frame of the long CAT stream was reviewed. Exact cut 
 - By roughly eight seconds, start delivering the promised answer. A question mark cannot excuse a misleading implication. Do not recycle competitors' exact hook wording.
 
 
+
+
 ## Background text and caption system
+
+
 
 
 These are original production starting specifications, NOT measured competitor settings. Test the actual export on a phone.
 
 
+
+
 - Keep Signal Desk's own navy background, near-white text and teal accent. Amber may indicate a qualified caution. Do not imitate another channel's branding, logo or signature layout.
 - For 1080×1920: start with hook 72–96 px, main captions 56–72 px, source label 28–36 px. Use a clear bold sans-serif for emphasis and regular/medium for support. Adjust for actual glyph width and readability; no tiny source paragraphs.
-- Conservative safe area: x=80–900, y=180–1520. Keep essential caption blocks approximately y=500–1450, away from right-hand controls and bottom interface. Preview in Shorts UI; these margins are not a platform guarantee. For 1920×1080, redesign the composition rather than squeezing the portrait layout.
-- Prefer 3–7 words per phrase, at most two short lines. One idea per card. Allow enough reading time: usually 2–4 seconds for a short caption-only phrase, longer for unfamiliar terms/numbers. Never flash dense paragraphs to hit an arbitrary duration.
 
-## Owner-supplied voice intro — next video onward
+## Audience engagement — applied and standing rules (23 December 2026)
 
-Verified 23 December 2026 from the [owner's shared intro](https://app.hyv.me/a/wVEdDSymqozcqsqd3-GnKQ/signal-desk-intro), downloaded without a login. Saved audio: [Signal Desk intro.mp3](Signal%20Desk%20intro.mp3), 134,207 bytes. Browser-decoded duration 8.32 seconds, mono, decoded at 44.1 kHz.
+Use genuine editorial interaction, never engagement manipulation. [YouTube's fake-engagement policy](https://support.google.com/youtube/answer/3399767?hl=en) allows ordinary invitations to subscribe, like, share or comment, but not artificial metrics, coercion, deceptive incentives or sub-for-sub. [Comment guidance](https://support.google.com/youtube/answer/6000964?hl=en) covers public interaction.
 
-Actual speech: “Har badi khabar, seedha point par. Yeh hai Signal Desk. Kya hua, aur kyun matter karta hai.” Listening found a confident male news-anchor-style Hinglish delivery, clear and intelligible, with no obvious background noise, distortion or clipping. A faint low rhythmic synthetic thud is already perceptible in the supplied track; this is not a claim that it is raw, unprocessed speech.
+- After delivering the useful answer, end with ONE specific, optional question about the topic or a short follow line such as “Follow for clear, sourced explainers.” Avoid stacking several demands, irrelevant emoji bait, giveaways, fake urgency or guarantees of reach.
+- Add one original useful question on our own video; pin only when the account permits it. Never duplicate comments across unrelated channels, manufacture audience replies, buy views, self-like to fake popularity, or mass-post promotion.
+- Check actual early questions in later rounds and reply helpfully with sources; acknowledge corrections. Do not invent comments or promise individualized admissions/financial outcomes. Never request credentials or personal data.
+- Posts/polls may be used if their real controls are available and the question adds value. No forced identity workaround or paid upgrade.
 
-- From the next video, start this supplied voice at the beginning. It is the owner's approved branding voice, not an impersonation claim.
-- Keep the topic-specific hook TEXT visible on the FIRST frame (0–3s) and start supplying the actual answer/evidence while the 8.32-second voice plays. Never add an eight-second logo-only bumper or postpone the explainer until it ends. This owner-requested generic voice is an explicit exception to the earlier rule that opening narration itself must state the topic hook; all visual-hook and truthful-payoff rules remain.
-- Put a subtle original browser-generated deep pulse underneath, well below speech. local-render.html now synthesizes sine pulses (68→44 Hz, about 0.8-second spacing, peak gain 0.018) and routes voice plus pulse through a 0.8 master gain into an Opus audio track. No borrowed recording or paid library is used. The pulse only spans the intro; preserve clarity and avoid piling loud beats onto the faint pulse already in the source.
-- Keep voice intelligible on a phone and headphones; listen to the actual final export, not just the source. If the bed distracts, lower it further. Do not claim loudness normalization from fixed gain alone. Audio loading failures must stop rendering rather than silently dropping the intro.
-- Source audio is unchanged and stored once. Do not add rendered video exports to Git. The original CAT Short remains unchanged. Budget $0.
+Actually applied: [the CAT Short now has this Signal Desk question](https://www.youtube.com/watch?v=JXuEPVCEEKE&lc=Ugzg8uQFcqVQAlmerWt4AaABAg): “CAT scorecard ke baad kis cheez par short explainer chahiye: percentile ka matlab, ya IIM shortlist ka process? Apna sawal likhiye—login ID, password ya personal details share na karein.” It is NOT pinned: YouTube requires advanced-feature verification. Free fallback: keep the normal comment. The channel Posts route and Create menu showed no post/poll control; no community post was made. There were no audience comments to answer at the initial check before our comment.
 
-Implementation check: the public saved asset decoded as 8.32 seconds / 134,207 bytes; a private browser test successfully generated the pulse and recorded an Opus audio track. Before publishing any NEXT video, inspect that specific full export for audio sync, hook timing, reading time and STYLE compliance. Audio integration does not by itself fix the renderer's older default CAT text, date/source labels or fixed scene layout: replace/adapt them for each new topic.
+## Newspaper typography and typing — latest owner clarifications
+
+This extends/supersedes the earlier preference for only phrase cards: article text itself must type out, over an original newspaper-style background. No scan of a real newspaper, copied layout, competing fake headlines or misleading official branding.
+
+- Draw an off-white paper panel, fine column rules, navy masthead and teal accents. Keep the readable article area clean and opaque; background columns are decorative strokes, not unreadable factual text. Use our own layout.
+- Hook is the largest element and FULLY visible on frame one; never slowly type the hook or hide it behind an intro. The supplied intro may play while the topical hook is visible.
+- Use Barlow 700 for hook/masthead and Barlow 500 for article/source. The [Google Fonts Barlow license](https://fonts.google.com/specimen/Barlow/license) is SIL OFL 1.1. The renderer embeds unmodified Latin fonts and license, avoiding a paid font or a network dependency. Additional scripts require appropriately licensed glyph coverage and testing.
+- At 1080×1920, starting sizes: hook 76px, main article 64px, source 30px. Keep text approximately x100–885 and y365–1525; reserve right/bottom UI margins. Check real phone playback: font size alone does not guarantee legibility.
+- Type the main article character-by-character within short words/phrases, tied to the English voice's reviewed word-onset timestamps, not a constant-rate animation pretending to be synchronized. Hold text long enough to read, then move to the next short card. Limit cards to 140 characters in this renderer; prefer fewer words and shorter lines when possible.
+- Background label can type once gently, subordinate to the article; do not animate multiple competing paragraphs. Restrained cursor/accent only, no flashing or distracting movement.
+
+## English TTS narration and synchronization
+
+The owner's desired route is a free Google English voice, but this browser exposed no speechSynthesis voices. Google Translate's source-listen UI activated; no supported downloadable/recorded audio was obtained from it. Do not claim that hearing a browser voice means it is embedded in a video.
+
+The owner authorized another genuinely free TTS route. [TTSMaker](https://ttsmaker.com/) states free downloadable commercial audio use. A free 788 Alfie US-male test was generated and downloaded, without a paid plan. It is clear but somewhat synthetic, NOT represented as a Google voice. The site showed a 20,000-character weekly allowance plus some unlimited voices and limited fast conversions; re-check current limits and wait or switch free routes when necessary, never pay or evade limits.
+
+- Keep the unchanged 8.32s Hinglish intro. Begin English article narration after it; do not overlap two speaking voices. Main article types in sync with the SAME English wording. The opening topical hook remains visible during the intro.
+- Generate/download actual audio for the verified new script, listen for names, dates and pronunciation, and measure its duration. Do not use speechSynthesis alone as an export source unless recorded audio is demonstrably present.
+- Supply matching article cards and a reviewed word-onset timeline relative to the English file; use one timestamp per spoken word. The renderer reveals each word's letters briefly at its onset, drives text and recording from a shared timeline and records the decoded English file into the video audio track.
+- Demo timings are approximate listening-derived values, NOT a forced-alignment or sample-accurate claim. For every real video, inspect the full export and refine timing until the spoken word and visible reveal are comfortably aligned. Never reuse the test audio for real news.
+- Missing audio, invalid timestamps, mismatched word counts or cues beyond the file duration must stop export. Verify the downloaded VIDEO contains intelligible voice, not merely an audio-preview player. Intro + narration + reading time determine runtime; do not force everything into the old fixed 42 seconds.
+
+## Original SFX, images and clips
+
+- Locally synthesize a soft hook impact/deep intro pulse, sparse quiet keyboard/clack ticks at spoken word reveals and a short filtered-noise whoosh at card transitions. Keep these well below speech; no loud transient, constant rattle or clipping. The renderer generates its own oscillator/noise signals; no paid/copyrighted SFX library is copied.
+- Include a relevant picture/diagram and visual motion in future stories. Preferred $0 route: original Canvas illustration/animation of the actual subject or process. Clearly mark illustrative graphics; never imply that animation or stock is footage of the real event.
+- If stock photos or footage are used, inspect the SPECIFIC asset and license for commercial use, attribution and restrictions. Record asset URL, creator, license URL and checked date in the round report. A site name alone, a search thumbnail or “royalty-free” label is not proof of unrestricted reuse.
+- Never download/reuse another person's YouTube, Shorts or social-media clips, even with edits or captions. No unlicensed newspaper scans, copyrighted news photographs or misleading celebrity imagery. Keep all visuals clean and within Islamic values.
+- The current demo uses a small original document drawing and a moving graphical rule, not third-party photo/video footage. The next actual topic needs its own relevant image/animation or checked free stock; generic decorative motion does not prove that requirement is met.
+- No video files in the Git tree. Keep only small shared audio/font assets and code; YouTube remains the video library. No new public video is implied by these tool/style changes.
