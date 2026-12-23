@@ -77,19 +77,21 @@ Evidence limits: the publisher says its scored benchmark spans ten languages, no
 Why it fits: non-explicit science/education and multilingual accessibility, no conflict hype or copied clips. No measured viral count/velocity verified and no fresh December release established. Keep as evergreen research, not cleared breaking news. Next check: independent technical evaluation and exact model-card/license version before any tool adoption.
 
 
-## NQ-005 — Faster LFP cathode preparation: what a lab result does (and does not) mean
+## NQ-005 — Faster LFP cathode preparation: ingredient processing, not EV charging
 
-Collected: 23 December 2026, about 22:56 IST. New to queue; official release posted 22 December, not a launch happening today. Status: primary release and journal abstract checked; lab-scale, no EV/commercial-readiness claim.
+Rechecked24December2026,05:22IST. Status: original journal identity corrected; NOT yet published. Clean science/manufacturing explainer candidate; institutional claims must remain attributed.
 
-Scientists at ARCI report an SPS-based way to prepare carbon-coated lithium iron phosphate cathode material. The useful explainer is the difference between making a battery ingredient faster and proving an affordable, factory-ready EV battery.
+The DST/PIB release describes ARCI researchers shortening an LFP/C cathode-material processing step from about17hours to about1hour. This is not an EV charging-time claim or proof of a factory-ready full battery.
 
-- [PIB / Department of Science & Technology release, 22 Dec 2026, 15:28](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353309&lang=1&reg=3): says preparation time reduced from 17 hours to one hour; attributes work to ARCI. Government/institutional publicity is a primary account, not independent performance validation.
-- [Journal of The Electrochemical Society paper, DOI 10.1149/1945-7111/ae1374](https://iopscience.iop.org/article/10.1149/1945-7111/ae1374): abstract says the direct SPS method shortens synthesis time to 1 h, without a post-heat treatment. The record dates acceptance/publication to Dec 16 and identifies the authors/research context. No paywall bypass or full-method replication.
+Sources read:
+- Official DST/PIB release,22December2026,15:28: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353309&lang=2&reg=48 — links the research to Journal of Energy Storage,not the earlier IOP citation.
+- Correct original paper: https://doi.org/10.1016/j.est.2026.124278 ; publisher abstract https://www.sciencedirect.com/science/article/abs/pii/S2352152X26039423 — “Rapid, energy-efficient, and scalable production of high-tap-density LiFePO4/C cathodes by spark plasma sintering for enhanced volumetric energy density”,Journal of Energy Storage181PartA,article124278,15December2026. Public abstract read; no paywall bypass.
 
-Caution: the paper landing page gives an earlier First Online timestamp (29 October) alongside a December accepted date, so bibliographic chronology is inconsistent on the page; do not call this paper newly published today. The abstract gives about 1.60 mAh/cm² at 2.0 mA/cm² for a particular laboratory thick-electrode configuration, and different performance at higher loading; no simple device-level range/charging/cost claim follows. The one-hour statement concerns synthesis, not charging an EV in one hour. Production throughput, cost, safety validation and deployment remain unverified here.
+Abstract supports ~1h versus~17h processing and reports a200g batch using a100-ton-capacity SPS system. That is reported batch-scale evidence,not commercial mass production. Powder/electrode energy metrics must not be presented as complete battery-pack metrics. No verified consumer price,EV range,vehicle charging speed,factory throughput or commercial deployment claim.
 
-Why it fits: clean India science/manufacturing literacy, no copied media and no investment advice. Headline should stay on a source-attributed laboratory process, not “India solves EV batteries”. No viral ranking/count established. Next step: independent battery-researcher context and scale-up evidence before any future production.
+Correction: the previous DOI10.1149/1945-7111/ae1374 returned404 on fresh inspection and is not the paper linked by this official release. Withdraw the earlier IOP attribution,its chronology concern and its1.60mAh/cm² thick-electrode comparison from this story; do not combine measurements from different papers. The earlier “lab-scale only/no scale-up evidence” wording is superseded by the correct abstract’s200g batch report. Independent validation/commercial readiness still unverified.
 
+Why it fits: India-relevant materials literacy,truthful distinction between making an ingredient and charging a car. No viral ranking established. Next step: original source-attributed script limited to processing and research-stage caveat; no unverified device claims.
 
 ## NQ-006 — Beyond exam marks: what a Holistic Progress Card is designed to show
 
