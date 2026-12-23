@@ -36,3 +36,12 @@ Upload defaults: title `[Topic] | Signal Desk`, Public, not made for kids, News 
 - Four progressive approved-paper pages, original generic trainer schematic, ending roll only; intro + English narration. Quiet original Motion Pack music/SFX; newly mentioned chat music lacked a retrievable attachment, so authorized pack fallback used.
 - Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-ankur-training.webm
 - No video binary in Git. $0 spent.
+
+
+## Beyond Marks: What a Holistic Progress Card Shows
+
+Public: https://youtube.com/shorts/9dRbOxNd1tA — published 24 December 2026;53.18s,1080x1920,2270067 bytes. News and politics; not made for kids; AI disclosure Yes; no paid promotion; English (India); English/Hindi/Urdu description. Checks: no issues found.
+
+Existing framework explainer, not a new nationwide exam rule. Sources: https://parakh.ncert.gov.in/publications/holistic-progress-card-middle-stage/ and https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48 . Full export reviewed; focused opening confirms stationary blank paper, hook at2s, no opening roll; ending roll49–52s. Four readable pages and intact Hinglish/English narration.
+
+Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-progress-card.webm . English audio: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-progress-card-english.mp3 (32.184s,193148bytes,free ttsMP3 Matthew). Authorized original Motion Pack music/SFX fallback: no retrievable new chat music attachment supplied. No video in Git; $0.
