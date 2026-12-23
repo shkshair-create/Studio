@@ -74,3 +74,14 @@ Release backup: https://github.com/shkshair-create/Studio/releases/download/stud
 - Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-gharial-plan.webm
 - Narration: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-gharial-english.mp3
 - No video binary added to Git. $0 spent.
+
+## 24 December 2026 — Pumped Storage: How Water Stores Energy
+
+- Public YouTube: https://youtube.com/shorts/wwMP_1-u1No
+- Public publication verified 24 December 2026; not made for kids; News and politics; English (India); synthetic-content disclosure; English/Hindi/Urdu description. YouTube checks found no issues at publication.
+- Reviewed export: 46.85 seconds, 1080×1920, 1,230,074 bytes. Four progressive pages, hook in opening seconds, original two-reservoir schematic (not site footage), intact Hinglish intro/English, ending roll only. No clipped main article or audio found.
+- Primary: https://cea.nic.in/api/pdf/view/pumped_storage/pumped_storage.pdf — Chapter 2, printed pp. 7–12 reread: mechanism, grid-balancing role and configuration-dependent water/land/ecological trade-offs. No current-capacity, project-commissioning, clearance or target-number claim used.
+- Narration: free ttsMP3 Matthew, 27.648 seconds, 165,932 bytes; commercial-use permission checked at https://ttsmp3.com/ . Not a Google voice. Saved intro retained. Quiet Motion Pack music/SFX fallback because fresh chat music was not retrievable; no music-collection save claimed.
+- Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-pumped-storage.webm
+- Narration backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-pumped-storage-english.mp3
+- $0 spent; no video or narration export committed to the Git tree.
