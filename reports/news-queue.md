@@ -107,7 +107,7 @@ The earlier 18 January 2024 date was not the correct publication date for this m
 
 ## NQ-007 — Pumped storage: why pumping water uphill can help India’s grid
 
-Collected and researched: 23 December 2026, 23:45 IST. New to queue; underlying Indian Express explainer published 21 December 2026, 12:33 PM IST, not breaking today. Priority: medium. Status: core mechanism and planning context checked against primary CEA roadmap; project-specific and current-total claims held.
+Collected and researched: 23 December 2026, 23:45 IST. New to queue; underlying Indian Express explainer published 21 December 2026, 12:33 PM IST, not breaking today. Priority: medium. Status: narrow mechanism explainer PUBLISHED PUBLIC — https://youtube.com/shorts/wwMP_1-u1No (24 December 2026). Project-specific and current-total claims remain held.
 
 Pumped storage uses electricity to move water from a lower reservoir to a higher one, then releases it through turbines when power is needed. A clean India energy explainer can distinguish storing energy from creating new energy, and explain why evening demand and variable solar/wind output make storage useful. Siting, water and ecological trade-offs still matter; do not frame it as free electricity or zero-impact infrastructure.
 
@@ -119,7 +119,7 @@ Deeper check / discrepancies: CEA explicitly separates on-stream, off-stream ope
 
 Interest evidence at collection: [public YouTube search](https://www.youtube.com/results?search_query=India+pumped+storage+hydro+December+2026) showed [India’s Giant Water Batteries on Mountains Explained](https://www.youtube.com/shorts/4X2vrfNGsn0), 117 views, 2 days ago, and [Gandikota PSP](https://www.youtube.com/shorts/egXsEkdxm2A), 1.1k views, 2 days ago. Single rounded snapshots, not audience velocity, India-wide demand or proof of any video’s factual accuracy. No footage watched, downloaded or reused. No viral claim.
 
-Why it fits: clean India science/public-utility education, no explicit content, gambling, sectarian framing or investment recommendation. The mechanism is suitable for source-attributed research; no production clearance and owner’s production prohibition remains. Next: exact dated CEA status bulletin plus site-specific environmental assessment/clearance before a project or current-capacity headline.
+Why it fits: clean India science/public-utility education, no explicit content, gambling, sectarian framing or investment recommendation. The mechanism is suitable for source-attributed research; historical production hold was subsequently lifted by the owner; the narrow mechanism explainer is now Public. Next: exact dated CEA status bulletin plus site-specific environmental assessment/clearance before a project or current-capacity headline.
 
 ## NQ-008 — National Mathematics Day: Ramanujan's legacy, not a new announcement
 
@@ -135,7 +135,7 @@ Deeper check: the newspaper says government designation occurred in 2012. The or
 
 Interest evidence: [public topic search](https://www.youtube.com/results?search_query=National+Mathematics+Day+2026+Ramanujan) displayed DD India at 9.4k views, shown 1 day ago; its direct page reported 9,400 views and 126 likes at this snapshot. This is one item/single observation, not growth, India-wide demand or a viral ranking. Exact upload date/playback were not verified. No footage downloaded or reused.
 
-Why it fits: clean India education/history, non-explicit and non-sectarian. Keep focus on education and documented biography; exclude devotional/supernatural claims, religious comparisons and unsupported genius mythology. No production authorized. Next: exact original government designation record and university biographical archive; keep designation year on HOLD.
+Why it fits: clean India education/history, non-explicit and non-sectarian. Keep focus on education and documented biography; exclude devotional/supernatural claims, religious comparisons and unsupported genius mythology. Owner subsequently authorized verified production, but this lead still needs the original government designation record. Next: exact original government designation record and university biographical archive; keep designation year on HOLD.
 
 
 ## Primary-source corrections — 24 December 2026, 03:45 IST
@@ -149,3 +149,7 @@ NQ-003: [PIB, 22 December 2026, 15:16](https://www.pib.gov.in/PressReleseDetailm
 ### NQ-003 publication update — 24 December 2026, 04:30 IST
 
 Public: https://youtube.com/shorts/PqrRx9xCnPc — Gharial Conservation: Why Rivers Matter | Signal Desk. The ministry release (22 December 2026, 15:16) was reread; the 2026–2036 plan priorities are source-attributed and explicitly distinguished from completed recovery. No disputed hatchling total appears in narration or text. Full 48.55-second export reviewed; four pages, original illustrative river diagram, ending roll only. This does not lift the exact-total hold. $0.
+
+### NQ-007 publication and primary recheck — 24 December 2026, 04:55 IST
+
+Public: https://youtube.com/shorts/wwMP_1-u1No . CEA Chapter 2 (printed pp. 7–12) reread for pumping/generation and grid-balancing mechanism; comparison table acknowledges water/land/ecology trade-offs. The video explicitly says energy storage is not free electricity and is not a new-project announcement. No dated installed-capacity number, project approval or legislative status is used. Those holds remain. Full export reviewed; four pages, no clipped main article/audio, ending roll only. $0.
