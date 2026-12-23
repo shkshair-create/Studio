@@ -6,7 +6,7 @@ Compared against reports/2026-12-23-round-001.md through round-004.md: the follo
 
 ## NQ-001 — Gaganyaan: government targets uncrewed flight in 2027, crewed mission in 2028
 
-Collected: 2026-12-23 21:21 IST. Priority: high. Status: corroborated media reporting; primary parliamentary reply still to retrieve.
+Collected: 2026-12-23 21:21 IST. Priority: high. Status: PRIMARY REPLY VERIFIED — Lok Sabha unstarred question 632.
 
 Two reports describe a written Lok Sabha reply by Jitendra Singh: the first uncrewed Gaganyaan experiment is targeted for Q1 2027, with the crewed flight targeted for 2028. The explainer angle is why uncrewed testing, escape systems and safe recovery come before astronauts; these are targets, not completed launches or guaranteed dates.
 
@@ -14,27 +14,45 @@ Sources read:
 - [Indian Express live Parliament report, updated 23 Dec 20:33 IST](https://indianexpress.com/article/india/parliament-winter-session-news-live-updates-debate-on-adivasi-gst-delhi-laws-anti-doping-bills-lok-sabha-rajya-sabha-11017397/)
 - [NDTV, published 23 Dec 19:09 IST; updated 19:36 IST](https://www.ndtv.com/india-news/isro-aims-to-launch-indian-astronaut-from-sriharikota-by-2028-gaganyan-12504836)
 
-Why it fits: fresh India-relevant science/engineering and public-interest context; clean, factual, no speculative “launch tomorrow” framing. No measured viral ranking established. Verification next: retrieve original ministry/parliamentary answer or ISRO notice; official sites failed this browser pass. Avoid implying this is India’s first person ever in space; this concerns independent human-spaceflight capability.
+Why it fits: fresh India-relevant science/engineering and public-interest context; clean, factual, no speculative “launch tomorrow” framing. No measured viral ranking established. Verification update below supersedes the earlier primary-source gap. Avoid implying this is India’s first person ever in space; this concerns independent human-spaceflight capability.
+
+### Deeper check — 23 December 2026, 21:58 IST
+
+[Primary answer: Department of Space, Lok Sabha unstarred question 632, 23 December 2026](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU632_NaCqxn.pdf?source=lsapps), answer (a), confirms G1 targeted in Q1 2027, followed by G2/G3 and first crewed H1 targeted by 2028. The reply is signed by Dr Jitendra Singh. It reports two integrated air-drop tests and ongoing integrated simulations/dynamic tests. Treat these as government-stated readiness/targets, not independent certification or proof a mission launched. The answer does not specify November 2028: do not promote that finer media date as verified by this reply.
+
+The [official questions portal](https://sansad.in/ls/questions/questions-and-answers) was searched for Gaganyaan; the exact PDF was opened and all four pages read. This resolves the original missing-primary-source task.
 
 ## NQ-002 — Ankur trainer: why pilot training starts with a basic aircraft
 
-Collected: 2026-12-23 21:21 IST. Priority: medium. Status: single-source reported lead; independent/primary confirmation needed.
+Collected: 2026-12-23 21:21 IST. Priority: medium. Status: independently corroborated; EVENT DATE CORRECTED to 22 December 2026.
 
-The Indian Express reports induction of the HAL-designed HTT-40 Ankur basic trainer at Tambaram on 23 December. Its role is initial flying instruction, before pilots move to more advanced aircraft; distinguish a trainer from a combat aircraft and avoid capability hype.
+The Indian Express published its induction report on 23 December; independent reporting dates the actual HAL-designed HTT-40 Ankur ceremony at Tambaram to 22 December. Its role is initial flying instruction, before pilots move to more advanced aircraft; distinguish a trainer from a combat aircraft and avoid capability hype.
 
 Source read: [Indian Express, 23 Dec 2026 14:11 IST](https://indianexpress.com/article/india/air-force-inducts-indigenous-trainer-aircraft-ankur-11017861/).
 
-Why it fits: new-to-queue India engineering/education explainer, non-graphic and not triumphalist conflict coverage. Verification next: obtain IAF/HAL release and confirm induction details before production; no official confirmation retrieved this pass. Do not infer operational combat readiness.
+Why it fits: new-to-queue India engineering/education explainer, non-graphic and not triumphalist conflict coverage. Independent confirmation found below; primary Defence release still not directly retrieved. Do not infer operational combat readiness.
+
+### Deeper check — 23 December 2026, 21:58 IST
+
+[Deccan Herald, ETB Sivapriyan, updated 22 December 2026 19:10 IST](https://www.deccanherald.com/india/tamil-nadu/60-indigenous-today-aiming-for-80-air-chief-ashutosh-dixit-sets-target-for-hals-htt-40-ankur-4263925) reports three Ankur trainers inducted at Tambaram on Tuesday, describing the ceremony and press conference. This is a named-reporter corroboration, not simply another copy of the same PTI dispatch. [NDTV/PTI, published 22 December 12:48 IST; updated 12:53 IST](https://www.ndtv.com/india-news/air-force-inducts-indigenous-htt-40-basic-trainer-aircraft-ankur-12497815) separately reports induction there on Tuesday and identifies its underlying Defence release; syndicated PTI is one evidence chain, not multiple independent witnesses.
+
+**Correction:** 23 December was the original article publication date, not the ceremony date. Use 22 December 2026 for the event. HAL’s [official media-release list](https://www.hal-india.co.in/media-release) was inspected, but no Ankur-specific release was identified in the visible list; this does not prove one does not exist. IAF home timed out and PIB failed. Focus on training purpose, not exaggerated combat capability.
 
 ## NQ-003 — Gharial survey: why nesting habitat matters more than a viral population number
 
-Collected: 2026-12-23 21:21 IST. Priority: medium. Status: research hold — internal numerical inconsistency in report.
+Collected: 2026-12-23 21:21 IST. Priority: medium. Status: discrepancy investigated — 9,449 is the supported working total; publisher correction/primary report not obtained.
 
 A new report describes a Wildlife Institute of India nesting assessment and a 2027–2036 conservation action plan, with most nests concentrated along the Chambal. Nest/hatchling counts indicate breeding-site conditions, not a direct total population census; threats discussed include riverbank disturbance and altered flows.
 
 Source read: [Indian Express, updated 23 Dec 2026 11:08 IST](https://indianexpress.com/article/india/wildlife-institute-gharial-nesting-hatchlings-assessment-chambal-river-11017537/).
 
 Why it fits: clean Indian wildlife/environment education, clear visual explainer potential without sensational imagery. HOLD exact hatchling totals: headline says 9,499 while body says 9,449; do not silently choose one. Obtain the WII assessment/action plan or correction before any numeric headline; this story is not cleared for production.
+
+### Deeper check — 23 December 2026, 21:58 IST
+
+Working conclusion: **9,449**, not 9,499, is supported by the original article body, its own river subtotals, [News18/Srishti Choudhary](https://www.news18.com/india/chambal-remains-critically-endangered-gharials-nesting-stronghold-records-470-of-510-nests-in-latest-survey-ws-klrt-10478706.html) and [Mathrubhumi/PTI, 23 December 2026 16:01 IST](https://english.mathrubhumi.com/technology/science/gharial-hatching-survey-510-nests-found-across-four-states-pti051n66oy). Arithmetic check: 8,661 Chambal + 501 Girwa + 268 Kuno + 19 Mahanadi = 9,449. The alternative headline total is 50 higher. These are hatchlings recorded, NOT a census of all living gharials.
+
+This supports treating 9,499 as a likely headline error (inference), but no publisher correction or primary WII report was obtained. WII and MoEF home and www routes failed. Keep the exact-total headline on hold pending the report/correction; a source-attributed text note may say “reports give 9,449” with the discrepancy disclosed. Mathrubhumi explicitly labels PTI syndication; do not count its reprints as independent confirmations. News18 itself varies survey-scope phrasing, so use the PTI distinction: several rivers considered, nesting found in four; do not invent a complete national census.
 
 ## Trend observation — not an additional verified news story
 
