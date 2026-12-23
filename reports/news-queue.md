@@ -89,3 +89,14 @@ Scientists at ARCI report an SPS-based way to prepare carbon-coated lithium iron
 Caution: the paper landing page gives an earlier First Online timestamp (29 October) alongside a December accepted date, so bibliographic chronology is inconsistent on the page; do not call this paper newly published today. The abstract gives about 1.60 mAh/cm² at 2.0 mA/cm² for a particular laboratory thick-electrode configuration, and different performance at higher loading; no simple device-level range/charging/cost claim follows. The one-hour statement concerns synthesis, not charging an EV in one hour. Production throughput, cost, safety validation and deployment remain unverified here.
 
 Why it fits: clean India science/manufacturing literacy, no copied media and no investment advice. Headline should stay on a source-attributed laboratory process, not “India solves EV batteries”. No viral ranking/count established. Next step: independent battery-researcher context and scale-up evidence before any future production.
+
+
+## NQ-006 — Beyond exam marks: what a Holistic Progress Card is designed to show
+
+Collected 23 December 2026, 23:14 IST. New to queue; dated official policy discussion, NOT a newly enacted nationwide school rule.
+
+The Education Ministry reported a December 23 consultative meeting on holistic assessment, including competency-based approaches and Holistic Progress Cards. An explainer can distinguish a consultation, an assessment framework and the rules actually used by a particular school. Do NOT infer that board exams or marks have been abolished.
+
+[PIB / Ministry of Education, posted 23 Dec 2026, 18:20](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48). Primary government account with policy-advocacy interest, not an independent outcome evaluation. [PARAKH / NCERT middle-stage HPC publication](https://parakh.ncert.gov.in/publications/holistic-progress-card-middle-stage/) separately lists the existing resource dated 18 January 2024: the framework predates today's meeting. That publication listing was read; the full handbook was NOT reviewed here.
+
+Why it fits: clean India education/public-service context. No viral count established. Hold universal implementation, rollout deadlines and claimed learning benefits until the operative state/board/school notice and independent evidence are checked. No student details collected and no personalized admissions advice.
