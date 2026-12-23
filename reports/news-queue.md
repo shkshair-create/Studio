@@ -1,6 +1,6 @@
 # Signal Desk — collected news queue
 
-Snapshot: 23 December 2026, 21:21 IST (collection started 21:17 IST). COLLECTION ONLY. Do not render, publish or change the channel. $0. Text/links only. Not an autonomous 24/7 monitoring claim.
+Snapshot: 23 December 2026, 21:21 IST (collection started 21:17 IST). Historical collection snapshot; owner subsequently authorized verified Public explainers. $0. Text/links only. Not an autonomous 24/7 monitoring claim.
 
 Compared against reports/2026-12-23-round-001.md through round-004.md: the following topics were not in those reports. CAT result, seasonal/music trends, food-safety Short and ColorOS leads were not re-added. “New” means new to this studio queue, not necessarily newly happening this minute.
 
@@ -93,7 +93,7 @@ Why it fits: clean India science/manufacturing literacy, no copied media and no 
 
 ## NQ-006 — Beyond exam marks: what a Holistic Progress Card is designed to show
 
-Collected 23 December 2026, 23:14 IST. New to queue; dated official policy discussion, NOT a newly enacted nationwide school rule.
+Collected 23 December 2026, 23:14 IST. Status: PUBLISHED PUBLIC — https://youtube.com/shorts/9dRbOxNd1tA (24 December 2026). Existing-framework explainer, NOT a newly enacted nationwide school rule.
 
 The Education Ministry published a December 23 parliamentary reply on competency-based learning and Holistic Progress Cards. An explainer can distinguish a government reply, an existing framework and the rules actually used by a particular school. Do NOT infer that board exams or marks have been abolished.
 
