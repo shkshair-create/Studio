@@ -6,7 +6,7 @@ Compared against reports/2026-12-23-round-001.md through round-004.md: the follo
 
 ## NQ-001 — Gaganyaan: government targets uncrewed flight in 2027, crewed mission in 2028
 
-Collected: 2026-12-23 21:21 IST. Priority: high. Status: PRIMARY REPLY VERIFIED — Lok Sabha unstarred question 632.
+Collected: 2026-12-23 21:21 IST. Priority: high. Status: PUBLISHED PUBLIC — https://youtube.com/shorts/4OT9yB4ZMn8 (24 December 2026). Primary reply verified: Lok Sabha unstarred question 632.
 
 Two reports describe a written Lok Sabha reply by Jitendra Singh: the first uncrewed Gaganyaan experiment is targeted for Q1 2027, with the crewed flight targeted for 2028. The explainer angle is why uncrewed testing, escape systems and safe recovery come before astronauts; these are targets, not completed launches or guaranteed dates.
 
@@ -58,7 +58,7 @@ This supports treating 9,499 as a likely headline error (inference), but no publ
 
 [YouTube Home](https://www.youtube.com/) showed [“India Is 40 Years Late to Rare Earths”](https://www.youtube.com/shorts/-hzypPgM_gs), displayed 3m views. Publication date and headline claim not verified in this pass: research lead ONLY, not proof of a fresh event, velocity or ranking. Trending route redirected to Home. Shorts feed exposed no useful current count. CAT search interest repeats earlier findings. No clips downloaded or reused.
 
-Sources desk: [news-sources.md](../tools/news-sources.md). Every queued item needs a fresh check before any future use. Current owner direction prohibits production/channel changes even if research checks pass.
+Sources desk: [news-sources.md](../tools/news-sources.md). Every queued item needs a fresh check before any future use. Owner subsequently lifted the publishing hold and delegated Public uploads; each story still requires verification and full video review.
 
 
 ## NQ-004 — Why mixed-script speech is hard: Bodhan Indic-Speak (evergreen research lead)
