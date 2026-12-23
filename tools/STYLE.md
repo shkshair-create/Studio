@@ -95,3 +95,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+
+
+## Background approval hold — 23 December 2026, 22:45 IST (supersedes earlier background proposals)
+
+The owner rejected the supplied generated paper image (chat attachment photo-cc781b0f.jpg). Do NOT upload it, incorporate it into the renderer, or render a new paper test with it. Real-paper background redesign is paused until an explicitly APPROVED replacement image arrives. The earlier instruction to use that image and the stock-photo search proposal are superseded. No stock background is approved or to be substituted. Existing motion-pack test remains an earlier rejected-look demonstration, not an approved new visual standard. No YouTube uploads/channel changes. Continue text-only news research while this visual work is paused. No renderer/background changes made during this hold.
