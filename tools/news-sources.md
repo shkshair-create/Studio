@@ -100,3 +100,12 @@ Next research priorities: obtain the WII assessment or publisher correction; ret
 [RBI www](https://www.rbi.org.in/) and [RBI bare domain](https://rbi.org.in/) both failed here with a tunnel connection error before page content could be read. [ISRO](https://www.isro.gov.in/) likewise failed on this check. These are browser-access observations, NOT claims that the sites are down, contain no news or require login. No policy/rate/mission claim was added from inaccessible content. Use an exact dated official release and independently read reporting before promoting any lead. Existing parliamentary Gaganyaan primary evidence remains the source already recorded in the queue. No invented fresh story added merely to fill a round.
 
 Owner separately authorized a motion-pack TEST only; collection-only remains the rule for actual news production and there were no YouTube/channel changes.
+
+
+### 8. Bodhan / Indic-Speak primary release audit — 23 December 2026, 22:45 IST
+
+[Bodhan homepage](https://bodhan.ai/) is useful for project identity/navigation, not launch-date verification: its “Four open Indic models released” banner is undated. [Blog index](https://bodhan.ai/research/blogs) and [original Indic-Speak article](https://bodhan.ai/research/blogs/indic-speak) date the release Sep 5, 2026, not today. Read embedded content via [direct primary article](https://bodhan.ai/indic-speak-post/index.html). Freshness check prevents repackaging an older release as breaking news.
+
+Publisher claims 22 languages/12 scripts and 45 voices, but explicitly scores only ten languages and says naturalness preference testing is ongoing. Treat as developer evidence with promotional interest, not independent verification. Custom [model-license page](https://bodhan.ai/indic-open-model-license/v1) describes no-cost use alongside attribution and hosting restrictions: do not equate open weights with unrestricted open source/free hosted API. No product sign-in, model run or commercial-use clearance performed. Clean education/accessibility research angle; evaluate individual demos rather than endorsing everything on a site.
+
+Routing note: direct fetched SPA child routes returned 404 while navigating from the homepage in the rendered browser succeeded; these initial fetches do not prove the content is unavailable. NQ-004 is explicitly evergreen/launch-date-held, not cleared fresh news.
