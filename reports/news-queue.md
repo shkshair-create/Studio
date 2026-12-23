@@ -123,7 +123,7 @@ Why it fits: clean India science/public-utility education, no explicit content, 
 
 ## NQ-008 — National Mathematics Day: Ramanujan's legacy, not a new announcement
 
-Collected/researched: 24 December 2026, 02:30 IST. New to queue after comparison with reports 001–005 and NQ-001–007. Priority: medium, recent anniversary/background, NOT breaking news today. Status: December 22 observance corroborated by the public broadcaster's own description; original designation-year document NOT retrieved.
+Collected/researched: 24 December 2026, 02:30 IST. New to queue after comparison with reports 001–005 and NQ-001–007. Priority: medium, recent anniversary/background, NOT breaking news today. Status: original 26 December 2011 PIB speech now read; historical declaration/year distinction verified. Prepared for a historical explainer, not breaking news.
 
 India's December 22 mathematics observance provides an education/history explainer about Srinivasa Ramanujan and the importance of supporting mathematical talent. The newspaper's article is dated December 22, 2026; this is a recent anniversary hook, not evidence of a new policy or discovery on December 24.
 
@@ -153,3 +153,7 @@ Public: https://youtube.com/shorts/PqrRx9xCnPc — Gharial Conservation: Why Riv
 ### NQ-007 publication and primary recheck — 24 December 2026, 04:55 IST
 
 Public: https://youtube.com/shorts/wwMP_1-u1No . CEA Chapter 2 (printed pp. 7–12) reread for pumping/generation and grid-balancing mechanism; comparison table acknowledges water/land/ecology trade-offs. The video explicitly says energy storage is not free electricity and is not a new-project announcement. No dated installed-capacity number, project approval or legislative status is used. Those holds remain. Full export reviewed; four pages, no clipped main article/audio, ending roll only. $0.
+
+### NQ-008 primary-source resolution — 24 December 2026, 05:05 IST
+
+Original PIB speech: https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=3&relid=79204 — PM speech at the 125th birth-anniversary celebration, posted 26 December 2011 at 15:40. It declares December 22 National Mathematics Day and separately names 2012 National Mathematical Year. This resolves the earlier missing-primary-document gap and corrects any inference that the day itself was first declared in 2012. The source also identifies December 22 as Ramanujan’s birthday. Preserve the difference between the annual observance date, the speech date and the designated year. Historical education context only; no new 2026 policy or discovery claimed. Other biographical details remain outside this check.
