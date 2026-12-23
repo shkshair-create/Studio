@@ -93,3 +93,10 @@ This pass covers national and selected Hindi/Marathi/Bengali/Tamil/southern regi
 [PRS homepage](https://prsindia.org/) read: Parliament Today panel dated 23 December 2026 lists Bills for consideration/passing, while nearby blog modules include older 2024/2023 material. Therefore timestamp each item, not the whole site. Agenda listing is NOT proof a Bill passed, received assent or commenced. Use PRS for context and navigation, then the House record and final Gazette/Act for legal status. This is a source-quality finding, not a new queued law claim.
 
 Next research priorities: obtain the WII assessment or publisher correction; retrieve the original Defence induction release; then audit the next directory source against a dated primary document. Research remains manual and collection-only. No video production or channel changes.
+
+
+### 7. RBI / next primary-source access check — 23 December 2026, ~22:25 IST
+
+[RBI www](https://www.rbi.org.in/) and [RBI bare domain](https://rbi.org.in/) both failed here with a tunnel connection error before page content could be read. [ISRO](https://www.isro.gov.in/) likewise failed on this check. These are browser-access observations, NOT claims that the sites are down, contain no news or require login. No policy/rate/mission claim was added from inaccessible content. Use an exact dated official release and independently read reporting before promoting any lead. Existing parliamentary Gaganyaan primary evidence remains the source already recorded in the queue. No invented fresh story added merely to fill a round.
+
+Owner separately authorized a motion-pack TEST only; collection-only remains the rule for actual news production and there were no YouTube/channel changes.
