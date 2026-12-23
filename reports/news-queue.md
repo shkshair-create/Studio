@@ -120,3 +120,19 @@ Deeper check / discrepancies: CEA explicitly separates on-stream, off-stream ope
 Interest evidence at collection: [public YouTube search](https://www.youtube.com/results?search_query=India+pumped+storage+hydro+December+2026) showed [India’s Giant Water Batteries on Mountains Explained](https://www.youtube.com/shorts/4X2vrfNGsn0), 117 views, 2 days ago, and [Gandikota PSP](https://www.youtube.com/shorts/egXsEkdxm2A), 1.1k views, 2 days ago. Single rounded snapshots, not audience velocity, India-wide demand or proof of any video’s factual accuracy. No footage watched, downloaded or reused. No viral claim.
 
 Why it fits: clean India science/public-utility education, no explicit content, gambling, sectarian framing or investment recommendation. The mechanism is suitable for source-attributed research; no production clearance and owner’s production prohibition remains. Next: exact dated CEA status bulletin plus site-specific environmental assessment/clearance before a project or current-capacity headline.
+
+## NQ-008 — National Mathematics Day: Ramanujan's legacy, not a new announcement
+
+Collected/researched: 24 December 2026, 02:30 IST. New to queue after comparison with reports 001–005 and NQ-001–007. Priority: medium, recent anniversary/background, NOT breaking news today. Status: December 22 observance corroborated by the public broadcaster's own description; original designation-year document NOT retrieved.
+
+India's December 22 mathematics observance provides an education/history explainer about Srinivasa Ramanujan and the importance of supporting mathematical talent. The newspaper's article is dated December 22, 2026; this is a recent anniversary hook, not evidence of a new policy or discovery on December 24.
+
+Sources read:
+- [Indian Express Explained Desk, December 22, 2026](https://indianexpress.com/article/explained/national-mathematics-day-2026-srinivasa-ramanujan-life-legacy-11016558/): biographical background and anniversary framing; secondary reporting, not an operative declaration.
+- [DD India official video page](https://www.youtube.com/watch?v=jeFQau03hng): verified public-broadcaster channel; its own description independently states December 22 marks Ramanujan's birth anniversary and National Mathematics Day. Description/metadata checked, NOT footage or transcript. This is primary evidence of the broadcaster's statement, not the original government designation.
+
+Deeper check: the newspaper says government designation occurred in 2012. The original announcement/order was NOT successfully read; do not promote that year as primary-verified or claim a correction to 2011. Archive PM speech route returned certificate/fetch errors; PIB release/static-document attempts, PM India and DST failed. No factual claim is based on these inaccessible pages. Detailed biography, quotations, first/only claims and specific mathematical results remain outside this verification; seek university archives/original records before adding them.
+
+Interest evidence: [public topic search](https://www.youtube.com/results?search_query=National+Mathematics+Day+2026+Ramanujan) displayed DD India at 9.4k views, shown 1 day ago; its direct page reported 9,400 views and 126 likes at this snapshot. This is one item/single observation, not growth, India-wide demand or a viral ranking. Exact upload date/playback were not verified. No footage downloaded or reused.
+
+Why it fits: clean India education/history, non-explicit and non-sectarian. Keep focus on education and documented biography; exclude devotional/supernatural claims, religious comparisons and unsupported genius mythology. No production authorized. Next: exact original government designation record and university biographical archive; keep designation year on HOLD.
