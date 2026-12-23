@@ -114,3 +114,8 @@ Routing note: direct fetched SPA child routes returned 404 while navigating from
 ### 9. ARCI battery-process claim — 23 December 2026, 22:58 IST
 
 [PIB/DST release](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353309&lang=1&reg=3), posted 22 Dec 2026 15:28, read alongside the [journal abstract, DOI 10.1149/1945-7111/ae1374](https://iopscience.iop.org/article/10.1149/1945-7111/ae1374). The reported one-hour process is cathode-material synthesis, not EV charging. Institutional publicity and a paper abstract support a source-attributed laboratory story, not factory readiness or cost/range promises. Full methods were not replicated. Paper-page date fields conflict (October First Online versus December acceptance), so do not label it a paper first published today. Separate electrode-level areal-capacity/test-current conditions from whole-cell performance. Added NQ-005; independent scale-up context still pending. No claim of virality.
+
+
+### 10. Education assessment consultation — 23 December 2026, 23:14 IST
+
+Read the [dated Ministry/PIB account](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353937&lang=2&reg=48) and [PARAKH middle-stage HPC publication listing](https://parakh.ncert.gov.in/publications/holistic-progress-card-middle-stage/). The consultation is current; the resource listing dates to 18 January 2024. Distinguish announcement from binding implementation and existing framework from new release. Government policy advocacy is not independent evidence of classroom impact. Full handbook not reviewed; board/state/school rollout remains unverified. Added NQ-006 without claiming exam abolition or nationwide adoption.
