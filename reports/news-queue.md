@@ -40,13 +40,13 @@ Why it fits: new-to-queue India engineering/education explainer, non-graphic and
 
 ## NQ-003 — Gharial survey: why nesting habitat matters more than a viral population number
 
-Collected: 2026-12-23 21:21 IST. Priority: medium. Status: discrepancy investigated — 9,449 is the supported working total; publisher correction/primary report not obtained.
+Collected: 2026-12-23 21:21 IST. Priority: medium. Status: narrow plan explainer PUBLISHED PUBLIC — https://youtube.com/shorts/PqrRx9xCnPc (24 December 2026). Exact hatchling-total headline remains HOLD; no primary total/correction obtained.
 
 A new report describes a Wildlife Institute of India nesting assessment and a 2026–2036 conservation action plan (period corrected against PIB), with most nests concentrated along the Chambal. Nest/hatchling counts indicate breeding-site conditions, not a direct total population census; threats discussed include riverbank disturbance and altered flows.
 
 Source read: [Indian Express, updated 23 Dec 2026 11:08 IST](https://indianexpress.com/article/india/wildlife-institute-gharial-nesting-hatchlings-assessment-chambal-river-11017537/).
 
-Why it fits: clean Indian wildlife/environment education, clear visual explainer potential without sensational imagery. HOLD exact hatchling totals: headline says 9,499 while body says 9,449; do not silently choose one. Obtain the WII assessment/action plan or correction before any numeric headline; this story is not cleared for production.
+Why it fits: clean Indian wildlife/environment education, clear visual explainer potential without sensational imagery. HOLD exact hatchling totals: headline says 9,499 while body says 9,449; do not silently choose one. Obtain the WII assessment/action plan or correction before any numeric headline; the exact-total story is not cleared for production. The separate primary-source action-plan explainer below is cleared and published.
 
 ### Deeper check — 23 December 2026, 21:58 IST
 
@@ -145,3 +145,7 @@ NQ-006: [PIB: Parliament Question: Competency-based Learning](https://www.pib.go
 NQ-003: [PIB, 22 December 2026, 15:16](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352999&lang=1&reg=3) explicitly announces the National Action Plan for Gharial **2026–2036**, not 2027–2036, and Progress Report 2026. It describes ecological flows, nesting habitats, captive breeding/reintroduction and interstate coordination. This primary release does not resolve the hatchling-total discrepancy. The exact-total headline remains on hold.
 
 [WII home](https://www.wii.gov.in/) and its linked [digital repository](https://digitalrepository.wii.gov.in/home) became accessible after networking recovery. Home search returned an error. All 11 results in the [repository gharial search](https://digitalrepository.wii.gov.in/search?query=gharial&spc.page=1&spc.rpp=20) were inspected: no 2026 progress report identified among them. This limited search does not prove the report is unpublished or unavailable elsewhere. Earlier failed-access notes describe earlier attempts, not current home-page status.
+
+### NQ-003 publication update — 24 December 2026, 04:30 IST
+
+Public: https://youtube.com/shorts/PqrRx9xCnPc — Gharial Conservation: Why Rivers Matter | Signal Desk. The ministry release (22 December 2026, 15:16) was reread; the 2026–2036 plan priorities are source-attributed and explicitly distinguished from completed recovery. No disputed hatchling total appears in narration or text. Full 48.55-second export reviewed; four pages, original illustrative river diagram, ending roll only. This does not lift the exact-total hold. $0.
