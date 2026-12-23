@@ -25,3 +25,14 @@ Upload defaults: title `[Topic] | Signal Desk`, Public, not made for kids, News 
 - Four progressive newspaper pages; no opening/interior roll; ending roll only; Hinglish intro and synced English; quiet Motion Pack music/SFX. Chat music attachment unavailable, owner-authorized fallback used.
 - Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-gaganyaan-targets.webm
 - No video binary in Git.
+
+
+## 24 December 2026 — Ankur Trainer: Why Pilots Start with Basics
+
+- Public YouTube: https://youtube.com/shorts/cQH9SqRuUhU
+- 50.80s,1080x1920,2103376 bytes; Public publication verified24Dec2026. Not made for kids, News and politics, AI disclosure Yes, English(India), multilingual description, tags; checks no issues found.
+- Sources: https://indianexpress.com/article/india/air-force-inducts-indigenous-trainer-aircraft-ankur-11017861/ ; https://www.deccanherald.com/india/tamil-nadu/60-indigenous-today-aiming-for-80-air-chief-ashutosh-dixit-sets-target-for-hals-htt-40-ankur-4263925 ; https://www.ndtv.com/india-news/air-force-inducts-indigenous-htt-40-basic-trainer-aircraft-ankur-12497815
+- Event22Dec2026, not article publication23Dec. Basic trainer, not frontline combat aircraft.
+- Four progressive approved-paper pages, original generic trainer schematic, ending roll only; intro + English narration. Quiet original Motion Pack music/SFX; newly mentioned chat music lacked a retrievable attachment, so authorized pack fallback used.
+- Release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-ankur-training.webm
+- No video binary in Git. $0 spent.
