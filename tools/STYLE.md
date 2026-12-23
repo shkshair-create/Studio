@@ -100,3 +100,12 @@ SOFTWARE.
 ## Background approval hold — 23 December 2026, 22:45 IST (supersedes earlier background proposals)
 
 The owner rejected the supplied generated paper image (chat attachment photo-cc781b0f.jpg). Do NOT upload it, incorporate it into the renderer, or render a new paper test with it. Real-paper background redesign is paused until an explicitly APPROVED replacement image arrives. The earlier instruction to use that image and the stock-photo search proposal are superseded. No stock background is approved or to be substituted. Existing motion-pack test remains an earlier rejected-look demonstration, not an approved new visual standard. No YouTube uploads/channel changes. Continue text-only news research while this visual work is paused. No renderer/background changes made during this hold.
+
+
+## Approved close-up paper background — supersedes 22:45 hold for this asset only
+
+Owner approved the SECOND close-up generated image: `tools/photo-a46a9c67.jpg` (462,138 bytes, chat attachment a46a9c6763aa40538abeafb61955d2b7). Use this exact Boba-generated image as the actual background layer, not a freshly drawn Canvas imitation or stock substitute. The earlier desk image photo-cc781b0f.jpg remains rejected and excluded. This is generated imagery, not a photographic historical newspaper or actual CAT event photo. Its building image must be labeled illustrative; replace the baked-in 1954 date with the true test edition using a patch sampled from the approved texture.
+
+Keep paper edges, fold/fibers, stains, lighting and printed masthead visible. Main headline/typed body stay inside the middle printed column; side-column context stays separate. Keep the hook immediate during the unchanged intro, preserve motion-pack stamp/lower third/source card/ticker/fonts/quiet WAVs, and review the full export for mobile legibility and voice sync. No new YouTube upload or channel changes. Existing English “login” pronunciation remains a known polish item unless a replacement is actually listened to and verified; do not claim it fixed without new audio.
+
+Owner mentioned a future website to rotate newspaper styles but explicitly deferred it until saying “website”. Do NOT build it now. This approval covers only the current test in the existing renderer.
