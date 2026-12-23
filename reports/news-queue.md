@@ -157,3 +157,19 @@ Public: https://youtube.com/shorts/wwMP_1-u1No . CEA Chapter 2 (printed pp. 7–
 ### NQ-008 primary-source resolution — 24 December 2026, 05:05 IST
 
 Original PIB speech: https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=3&relid=79204 — PM speech at the 125th birth-anniversary celebration, posted 26 December 2011 at 15:40. It declares December 22 National Mathematics Day and separately names 2012 National Mathematical Year. This resolves the earlier missing-primary-document gap and corrects any inference that the day itself was first declared in 2012. The source also identifies December 22 as Ramanujan’s birthday. Preserve the difference between the annual observance date, the speech date and the designated year. Historical education context only; no new 2026 policy or discovery claimed. Other biographical details remain outside this check.
+
+### NQ-008 publication — 24 December2026,05:18 IST
+
+PUBLISHED PUBLIC: https://youtube.com/shorts/mwEaXNcIv28 — historical Mathematics Day explainer,not new news. Original2011 speech resolved;2012 year distinguished. Full export reviewed; Public/not kids independently verified. 
+
+## Mathematics Day historical explainer — Public, 24 December 2026, 05:18 IST
+
+- Title: Why India Marks Mathematics Day on December 22 | Signal Desk
+- YouTube: https://youtube.com/shorts/mwEaXNcIv28
+- Persistent Studio record independently verified Public and not made for kids. News and politics; English (India); AI disclosure Yes; no paid promotion; multilingual description; copyright checks: no issues found.
+- Original primary speech: https://www.pib.gov.in/newsite/erelcontent.aspx?lang=2&reg=3&relid=79204 (posted26December2011,15:40). December22 is National Mathematics Day/Ramanujan birthday;2012 separately named National Mathematical Year. Historical context,not new2026 news. Corrects earlier declaration-year uncertainty.
+- Full export reviewed: four progressive newspaper pages, audible narration and readable synchronized typing, ending-only roll.1080x1920,925779 bytes.
+- English narration15.600s,93644 bytes;free ttsMP3 Matthew,not Google. Saved8.32s Hinglish intro. Motion Pack quiet music/SFX fallback; fresh chat music inaccessible, no music-collection save claimed.
+- Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mathematics-day.webm
+- Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mathematics-day-english.mp3
+- $0; no video/audio export in Git. Daily TTS usage2903/3000characters; do not evade quota. No unattended scheduler installed.
