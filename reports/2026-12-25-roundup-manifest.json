@@ -1,0 +1,232 @@
+{
+  "diagnostic": false,
+  "hook": "VIRAL CLAIMS, CHECKED",
+  "ticker": "SIGNAL DESK | SPACE: FULL-MOON PEAK ALREADY PAST | VERIFY: CHECK OFFICIAL EARTHQUAKE RECORDS | TECH: MOTOR PERFORMANCE CLAIMS NEED TESTING | AI: US/UK SURVEY, NOT INDIA |",
+  "music": "https://shkshair-create.github.io/signal-desk-motion-pack/audio/files/bed-calm-pad-16s.wav",
+  "segments": [
+    {
+      "label": "SPACE | 25 DEC 2026",
+      "headline": "Moon search interest: the science behind the view",
+      "source": "NASA Moon science / Google Trends India",
+      "credit": "NASA SVS / SCIENTIFIC VISUALIZATION, NOT LIVE",
+      "license": "NASA informational-use policy; NASA SVS Ernie Wright, Noah Petro, James Tralie credited in description",
+      "kind": "video",
+      "media": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a005500/a005588/phases_2026_plain_v_s_1920p30.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-moon-context-2026-12-25.mp3",
+      "captions": [
+        {
+          "at": 0,
+          "until": 4,
+          "lines": [
+            "WHY THE MOON?",
+            "SEARCH INTEREST"
+          ]
+        },
+        {
+          "at": 4,
+          "until": 10,
+          "lines": [
+            "NOT A PERFECT",
+            "CIRCULAR ORBIT"
+          ]
+        },
+        {
+          "at": 10,
+          "until": 17,
+          "lines": [
+            "CLOSER CAN MEAN",
+            "BIGGER + BRIGHTER"
+          ]
+        },
+        {
+          "at": 17,
+          "until": 23,
+          "lines": [
+            "DECEMBER 24",
+            "PEAK ALREADY PAST"
+          ]
+        },
+        {
+          "at": 23,
+          "until": 30,
+          "lines": [
+            "ORBITAL SCIENCE",
+            "NOT A FORECAST"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "VERIFY | 25 DEC 2026",
+      "headline": "Kangra earthquake record: verify before sharing clips",
+      "source": "National Center for Seismology / reviewed record",
+      "credit": "PEXELS / MUSLIM ABBAS / ILLUSTRATIVE PHONE USE, NOT EVENT",
+      "license": "Pexels License; no endorsement implied; not actual earthquake footage or affected person",
+      "kind": "video",
+      "media": "https://videos.pexels.com/video-files/40810693/17437347_2160_3840_60fps.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-kangra-verification-2026-12-25.mp3",
+      "captions": [
+        {
+          "at": 0,
+          "until": 5,
+          "lines": [
+            "BEFORE SHARING",
+            "CHECK THE RECORD"
+          ]
+        },
+        {
+          "at": 5,
+          "until": 11,
+          "lines": [
+            "KANGRA",
+            "MAGNITUDE 4.8"
+          ]
+        },
+        {
+          "at": 11,
+          "until": 17,
+          "lines": [
+            "OFFICIAL RECORD",
+            "NOT DAMAGE PROOF"
+          ]
+        },
+        {
+          "at": 17,
+          "until": 23,
+          "lines": [
+            "OLD CLIPS ARE",
+            "NOT THIS EVENT"
+          ]
+        },
+        {
+          "at": 23,
+          "until": 31,
+          "lines": [
+            "FOLLOW CURRENT",
+            "OFFICIAL UPDATES"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "TECH | 25 DEC 2026",
+      "headline": "Rare-earth-free motor: separate design claims from proof",
+      "source": "Vimag company announcement, July / Reddit discussion",
+      "credit": "PEXELS / MUMTAZ NIAZI / STOCK MOTOR, NOT VIMAG MOTOR",
+      "license": "Pexels License; illustrative industrial motor only, not company affiliation or endorsement",
+      "kind": "video",
+      "media": "https://videos.pexels.com/video-files/36010284/15270205_2160_3840_30fps.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-motor-claims-2026-12-25.mp3",
+      "captions": [
+        {
+          "at": 0,
+          "until": 5,
+          "lines": [
+            "AN INDIAN MOTOR",
+            "DRAWS DISCUSSION"
+          ]
+        },
+        {
+          "at": 5,
+          "until": 10,
+          "lines": [
+            "NO FIXED RARE-EARTH",
+            "PERMANENT MAGNETS"
+          ]
+        },
+        {
+          "at": 10,
+          "until": 17,
+          "lines": [
+            "ELECTRONIC FIELDS",
+            "STILL MAGNETISM"
+          ]
+        },
+        {
+          "at": 17,
+          "until": 22,
+          "lines": [
+            "JULY ANNOUNCEMENT",
+            "NOT NEW THIS WEEK"
+          ]
+        },
+        {
+          "at": 22,
+          "until": 29,
+          "lines": [
+            "RANGE IMPROVEMENT?",
+            "COMPANY CLAIM"
+          ]
+        },
+        {
+          "at": 29,
+          "until": 39,
+          "lines": [
+            "EFFICIENCY + COST",
+            "NEED REAL TESTS"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "AI | 25 DEC 2026",
+      "headline": "AI media trust: survey attitudes are not viewing behavior",
+      "source": "Bain / June 2026 US and UK survey / published Dec 21",
+      "credit": "PEXELS / ANH NGUYEN / ILLUSTRATIVE TYPING, NOT RESPONDENTS",
+      "license": "Pexels License; illustrative stock, no research affiliation or endorsement",
+      "kind": "video",
+      "media": "https://videos.pexels.com/video-files/34771072/14741692_2160_3840_25fps.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-ai-survey-2026-12-25.mp3",
+      "captions": [
+        {
+          "at": 0,
+          "until": 6,
+          "lines": [
+            "DOES EVERYONE",
+            "WANT AI MEDIA?"
+          ]
+        },
+        {
+          "at": 6,
+          "until": 13,
+          "lines": [
+            "1,000 US +",
+            "1,000 UK ADULTS"
+          ]
+        },
+        {
+          "at": 13,
+          "until": 21,
+          "lines": [
+            "POLARIZED VIEWS",
+            "ACROSS CATEGORIES"
+          ]
+        },
+        {
+          "at": 21,
+          "until": 29,
+          "lines": [
+            "REPORTED ATTITUDES",
+            "NOT WATCH TIME"
+          ]
+        },
+        {
+          "at": 29,
+          "until": 35,
+          "lines": [
+            "NOT AN INDIA POLL",
+            "YEARLY CAVEATS"
+          ]
+        },
+        {
+          "at": 35,
+          "until": 45,
+          "lines": [
+            "LABEL AI HONESTLY",
+            "CHECK THE RESEARCH"
+          ]
+        }
+      ]
+    }
+  ]
+}
