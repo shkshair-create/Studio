@@ -411,3 +411,9 @@ Trends India showed the query active at 20K+ searches. The official India homepa
 
 ### Scope and freshness notes
 Google Trends Science filter showed no matching trends at this snapshot; this does not mean nobody is interested in science. Moon search interest remains observable, but the previously recorded full-Moon peak was 24 December, not tonight. Christmas/entertainment leads excluded under the owner's brief. No new video or channel change in this research round.
+### NEW — AI-media trust survey: Western attitudes, not an India-wide verdict
+Collected 25 December 2026, 01:16 IST round. Category candidate: AI Viral / Viral on Other Platforms. Reddit r/technology Top/Today displayed approximately 2.9K score and 173 comments on the Bain-report discussion, shown 21 hours old: https://www.reddit.com/r/technology/top/?t=day . These are one-community discussion metrics, not views or worldwide ranking.
+
+Primary: https://www.bain.com/insights/you-can-trust-us-established-medias-edge-in-the-ai-age/ , published 21 December 2026. The June 2026 Media Consumption Survey covers US n=1,000 and UK n=1,000. It reports stronger polarization/refusal of AI-generated media in several formats; it measures reported attitudes, not observed viewing behavior, and is NOT an Indian-population survey.
+
+Caveats: media-format categories changed between years, averages across formats are unweighted and rounded, and the report distinguishes Western markets from Eastern ones. Do not generalize to all Gen Z or claim AI-content rejection is universal. Discovery: https://www.techradar.com/pro/major-study-finds-the-pushback-against-ai-generated-slop-content-has-truly-begun-with-gen-z-leading-the-fight . Clean AI-literacy angle: transparency, sourcing and creative quality matter. No chart/image copied; media and natural narration still pending.
