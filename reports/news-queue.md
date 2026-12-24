@@ -351,3 +351,13 @@ Source: https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354311
 Fit: clean India-relevant research infrastructure; no investment, selection or technological-success guarantee. New queue angle after checking NQ001–011; no viral ranking claimed.
 Prepared script:
 Forty-three supercomputers does not mean forty-three new launches today. A government update says India's National Supercomputing Mission has deployed forty-three systems, with combined computing capacity above forty petaflops. More than seventeen thousand people have been trained, according to the Ministry of Electronics and Information Technology. The useful distinction is between a cumulative infrastructure count and a new installation announcement. These figures describe the mission's reported progress, not a performance guarantee for every research task.
+
+
+## Primary-source addition — EOS-05 and disaster monitoring
+Researched 25 December 2026, 00:15 IST. Not a verified viral-platform story; discovery/research queue only.
+
+Lok Sabha Unstarred Question 655, answered 23 December 2026, says EOS-05 launched on 26 September 2026. The reply describes X-band synthetic-aperture radar observation by day or night and in all weather, with applications including disaster and ocean monitoring. It also names land use, agriculture, environmental and strategic applications. These are ministry statements about capabilities/applications, not proof of a particular disaster forecast or completed response outcome.
+
+Primary source: https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU655_cXTCKz.pdf?source=lsapps (PDF, pp. 1–2). Exact question number, answer date and launch date checked in the reply. Publication readiness: HOLD pending independent mission-page corroboration, current interest evidence, and separately verified rights/high-resolution footage. Do not imply radar imagery alone guarantees warning accuracy.
+
+Why it fits: clean Indian science/public-service explainer; a bounded distinction between observing a hazard and predicting its impact. No sensational claims, no security-sensitive operational detail. Do not duplicate the existing Mission Mausam equipment entry: that concerns a separate ministry/weather network.
