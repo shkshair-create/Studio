@@ -263,3 +263,12 @@ Prepared narration:
 What keeps a space capsule upright after splashdown? ISRO says its Gaganyaan uprighting system uses gas bottles, floats and flow-control valves. A simulated crew module was used for a functional test in Thiruvananthapuram on December eighteenth. Three secondary floats inflated together, demonstrating inflation timing against the design requirements. ISRO describes the system as capable of keeping a six-tonne module upright. This was a recovery-system test, not a crewed spaceflight. The distinction matters: returning safely involves more than launching a rocket.
 
 IBPS NQ-010 production update: reviewed 33.89s export, 873446 bytes,1080x1920, release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-ibps-vacancy-short.webm . Ready backlog, NOT Public; Consumer Day remains first in publication order. Metadata: reports/2026-12-24-backlog-ibps.md.
+
+
+## NQ-012 — National Supercomputing Mission: cumulative capacity, not 43 launches today
+
+Collected 24 December 2026,15:12 IST. Primary update posted23December2026: MeitY reports43 deployed supercomputers, combined capacity above40petaflops, and over17,000 people trained. Explainer distinguishes cumulative infrastructure from a new-installation event. Government-reported totals, not independently audited benchmarks.
+Source: https://www.pib.gov.in/PressReleseDetail.aspx?PRID=2354311
+Fit: clean India-relevant research infrastructure; no investment, selection or technological-success guarantee. New queue angle after checking NQ001–011; no viral ranking claimed.
+Prepared script:
+Forty-three supercomputers does not mean forty-three new launches today. A government update says India's National Supercomputing Mission has deployed forty-three systems, with combined computing capacity above forty petaflops. More than seventeen thousand people have been trained, according to the Ministry of Electronics and Information Technology. The useful distinction is between a cumulative infrastructure count and a new installation announcement. These figures describe the mission's reported progress, not a performance guarantee for every research task.
