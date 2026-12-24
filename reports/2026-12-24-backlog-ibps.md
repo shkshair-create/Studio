@@ -40,3 +40,19 @@ Earlier discovery scan around 12:07 IST: Google News India and Google Trends Ind
 - https://trends.google.com/trending?geo=IN
 
 Keep reviewing primary sources between exports. This report is a snapshot, not a claim that an autonomous 24/7 scheduler exists.
+
+
+## Capsule recovery follow-up — 12:52 IST
+
+NQ011 was checked against ISRO’s Hindi primary article: https://www.isro.gov.in/ISRO_HINDI/Successful_Development_of_CMUS_Gaganyaan_G1_mission.html . Functional test date is 18 December; no year is visible in the article text read, so no year/breaking claim added. It is a narrow recovery-system follow-up rather than a new crewed mission.
+
+Reviewed full 37.29s,1080x1920 export,968561bytes: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-capsule-uprighting-short.webm . Full narration transcribed; no repeated audio or cutoff, readable progressive text, low owner-pack/renderer audio fallback, original labelled diagram, ending-only paper roll. Proportional word reveal, not sample-accurate alignment. Source and script also saved under NQ011 in news-queue.md.
+
+Title: What Keeps Gaganyaan Upright After Splashdown? | Signal Desk
+English description: ISRO describes the Crew Module Uprighting System: gas bottles, floats and flow-control valves. A simulated-module test demonstrates a recovery subsystem, not a completed crewed spaceflight. Original illustration, not event footage. Source: https://www.isro.gov.in/ISRO_HINDI/Successful_Development_of_CMUS_Gaganyaan_G1_mission.html
+Hindi: यह कैप्सूल रिकवरी प्रणाली की व्याख्या है, मानवयुक्त उड़ान पूरी होने का दावा नहीं।
+Urdu: یہ کیپسول ریکوری نظام کی وضاحت ہے، انسانی خلائی پرواز مکمل ہونے کا دعویٰ نہیں۔
+Keywords: Gaganyaan, ISRO, capsule recovery, uprighting system, splashdown.
+Publication settings: Public, not made for kids, News and Politics. NOT yet published.
+
+Four reviewed backlog exports now preserved; Consumer Day stays first. No channel changes or charges in this continuation.
