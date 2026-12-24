@@ -1,3 +1,13 @@
+# CURRENT PRODUCTION OVERRIDE — Hindi news roundups (24 December 2026)
+
+This section supersedes all older English-narration, paper, four-page and compositor-first rules below.
+
+- Target the owner-reviewed ~49-second demo: two distinct verified news stories, roughly30s then20s as the reporting warrants. Strong truthful hook in the first0–3s; no intro voice. Signal Desk branding only, never the demo brand. The demo subjects are style examples, NOT verified news for reuse.
+- Hindi narration, large mobile-readable scrolling/key-phrase captions aligned with speech, rights-cleared relevant real footage and images per story, premium no-paper backgrounds, subtle SFX/music. Keep under60s and review every export end to end. No clipped words or misleading archival images.
+- Build with the two gift sites AS-IS: https://app.hyv.me/a/4eendUnrnWWfoLLXsBWYIA/3d-typography-studio-news and https://shkshair-create.github.io/signal-desk-motion-pack/ . Retry the Typography Studio native narration/footage/caption/export controls before considering a compositor fallback. The owner demonstrated export works for him; browser-specific capture failure is not proof the site cannot export. Do not change, fix or add to either gift site without owner permission.
+- Remake all five backlog Shorts in this new style; preserve existing paper and English reference exports. Do not publish superseded English references as the requested Hindi remakes. Publish Hindi remakes only after review and when YouTube permits uploads.
+- Keep truthful source attribution, per-asset license checks, $0 and no video binaries in the Git tree. Native export resolution must be measured honestly; never call720x1280 output1080x1920. Record a genuine tool limitation if the app cannot supply a requested setting.
+
 # Signal Desk — standing editorial style
 
 ## CURRENT OVERRIDE — premium gift-resource style, 24 December 2026
