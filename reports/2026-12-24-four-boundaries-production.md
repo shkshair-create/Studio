@@ -35,3 +35,10 @@ Read the original sources. Signal Desk: the update, and what it does not prove.
 TTSMaker text CAPTCHA solved but first-use GeeTest stayed Verifying; supported solver returned unsupported. No paid upgrade or quota bypass. Trying https://www.msgvibe.com/video-tools/text-to-speech : page states3,000-character browser-local English generation, no signin/watermark, free commercial video/ad use. Michael US male, normal speed,1,850characters. Generation still running at this record; do not claim a usable output before download/listening. Earlier ttsMP3 daily quota is not reset or evaded. Chat music unavailable; owner Motion Pack bed/SFX fallback will be documented per export.
 
 All exports remain outside Git; repo stores tools/reports/links only.
+
+
+## 21:06 IST production update
+
+MsgVibe browser-local Michael English MP3 successfully downloaded: 149.51 seconds. Full listening found no repeated sections, truncation, severe pronunciation defects or excessive silence/noise. See tools/free-local-tts.md for the free-route assessment. Narration and all media are held outside Git.
+
+The four-boundaries-review.html renderer is deployed and recording a 1080×1920 export, expected approximately 151 seconds including the source ending. All five inputs loaded: narration, CC0 typing, credited ISRO test footage, Sevenethics CC0 battery illustration, and Cliff CC BY 2.0 archival gharial photo. Motion Pack bed and soft whoosh are mixed low because the chat music attachment is unavailable. No second export is yet reviewed or published. Gift sites unchanged.
