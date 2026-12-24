@@ -17,3 +17,13 @@ Added a bounded EOS-05 parliamentary-reply research entry to reports/news-queue.
 
 ## Changes and boundaries
 No new YouTube upload/publication; existing videos untouched. No WhatsApp linking retry or personal-chat access. No changes to either gift site. No paid tool or API model used in this checkpoint. Public practical website work is authorized only in spare time; none built here. No unattended 24/7 scheduler is installed by this checkpoint.
+
+
+## Follow-up — 25 December 2026, 00:36 IST
+Second diagnostic cancelled after 14m20s while downloading packages; no export. Third diagnostic https://github.com/shkshair-create/Studio/actions/runs/51648459093 failed with `EncodingError: The source image cannot be decoded.` An SVG MIME fix had been overwritten by a stale-source edit; corrected again and the committed page checked for SVG/WAV MIME handling and minimal package installation.
+
+Fourth diagnostic https://github.com/shkshair-create/Studio/actions/runs/51649425711 completed the browser recording stage (32 seconds) and entered H.264 encoding at this checkpoint. No final artifact or audio approval yet.
+
+Research correction: the new EOS-05 parliamentary entry conflicts with ISRO mission history (18 May 2025, mission could not be accomplished). The queue now has an explicit unresolved-conflict hold; no successful-launch news video should be made from it.
+
+Cross-post readiness: an Instagram login is present in vault metadata; no Instagram sign-in or cross-post attempted during this render checkpoint. No Facebook login was listed; a reachable authorized account has not been checked. Watermark remains unapplied because channel-wide application could affect existing videos, which must remain untouched.
