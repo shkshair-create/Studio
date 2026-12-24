@@ -1,3 +1,19 @@
+## Current operating rules — 24 December 2026 (supersedes conflicting rules below)
+
+- OLD UPLOADS ARE FROZEN: do not replace, unlist, edit, or backfill playlists on existing uploads, including 1a6H9tRNBv0 and ylQIOeo-YZw. Quality repairs apply to NEW videos only.
+- New categories are platform-evidenced: Viral in Instagram; Viral in Facebook; Viral in TikTok; Viral on Other Platforms; AI Viral. Verify original post metrics, observation time and geography. Search interest is not a platform view count. Never claim virality without evidence.
+- All text and narration in English; Signal Desk branding; no spoken intro and no paper backgrounds. Follow the approved approximately two-minute, four-story reference format: red-ripple logo opener, tinted full-screen licensed footage, large extruded captions, crimson/gold source cards, continuous ticker and source slate. Hook in 0–3 seconds.
+- Quality gate: Noto Sans 900 heavy captions, clean down-right extrusion and gold/red/silver faces; 1080x1920, 30 fps, high-bitrate H.264 MP4 where supported. Verify actual export metadata and watch the entire finished file. Never upscale low-resolution inserts or lower quality to bypass transfer limits. Unsupported render settings are not verified output.
+- Use both owner gift sites as resources without modifying either. Copyright-safe source footage/images only with recorded licenses; never reuse social clips merely because they are viral. Truthful illustrative/archive labels.
+- New uploads only: standard English description and tags from tools/upload-playbook.md, source links, matching platform playlist, News and Politics, not made for kids, Public after full review; pinned comment with sources. Relevant title keywords only, no misleading bait.
+- Target daily 19:00 IST slot; Sunday Top 5 Viral special; category community polls when available; analytics review after one week of implementation. These are operating targets, not proof that automation is installed.
+- Fresh owner/Boba music when accessible; otherwise authorized quiet Motion Pack music/SFX with fallback documented. Consistent short signature sting; narration remains clearly audible.
+- Screen every topic against owner Islamic values: no explicit material and no Christmas special. January 1 year-ender remains on hold.
+- Cross-post only to existing authorized Instagram/Facebook accounts; never create invented accounts. After a new video is live, share its link and a short English caption to the owner Signal Desk WhatsApp Channel if linked. WhatsApp access is CHANNEL ONLY: no personal chats. If linking fails, record the limitation and continue YouTube work.
+- Keep repository small: reports, tools and links; no video binaries in the Git tree. Store necessary video files as release assets. Budget remains $0.
+
+---
+
 ## Quality replacement rule — 24 December 2026 (latest)
 
 Owner rejected caption and video quality in the first two English roundups. Public replacement uploads are authorized WITHOUT a chat preview checkpoint, but only after a successful full render and end-to-end technical/visual review. Existing uploads stay Public until the corresponding replacement is live and verified, then UNLIST the old upload; never delete. Do not publish the unvalidated repair below.
