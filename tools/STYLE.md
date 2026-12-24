@@ -1,3 +1,15 @@
+## Quality replacement rule — 24 December 2026 (latest)
+
+Owner rejected caption and video quality in the first two English roundups. Public replacement uploads are authorized WITHOUT a chat preview checkpoint, but only after a successful full render and end-to-end technical/visual review. Existing uploads stay Public until the corresponding replacement is live and verified, then UNLIST the old upload; never delete. Do not publish the unvalidated repair below.
+
+Caption target: match the owner reference's dense heavy display lettering, compact leading, distinct gold/red/silver faces and down-right extrusion, clean edges, minimal halo, smooth speech-aligned entries and readable footage separation. Font identity and exact demo preset are not established by visual inference alone. The Typography Studio offers Noto Sans 900 and several other display fonts; the repair uses explicit Noto Sans 900 rather than synthetic Arial 900, color-specific shaded extrusion, fine bevel, richer gradients and restrained shadow. This is a candidate, NOT a claim of an indistinguishable match.
+
+Encoding target: 1080x1920, 30fps, requested 8 Mb/s video and 128 kb/s audio. Prefer browser-supported MP4; verify actual encoded video/audio codecs and duration after export, since MIME support alone does not prove H.264/AAC success. VP9/Opus is fallback. Do not silently reduce to the old 310 kb/s/20fps pipeline to fit a transfer limit. Inspect text edges, banding, moving footage, sync, dropped frames and full playback. Source resolution matters: the present ISRO insert is only 384x368; upscaling cannot restore lost detail. Obtain a licensed better original when available or constrain its display size with honest labeling.
+
+STATUS: tools/four-boundaries-review.html contains the unvalidated candidate. Browser refused the attempted runtime update: "Not run: this code reads page pixels (captureStream), which is withheld after private details were entered on this page." No new quality export or replacement upload completed. Do not bypass that privacy restriction. The 20 MB file-transfer ceiling may also affect high-bitrate exports; actual new export size is not known. Gift sites unchanged. $0.
+
+---
+
 ## First-format review gate satisfied — 24 December 2026
 
 The owner reviewed and approved the first approximately two-minute English four-story roundup, then approved its exact Public publication: https://youtube.com/shorts/1a6H9tRNBv0 . Historical first-video hold notes below are satisfied for this export. Preserve the approved reference-format standard: red ripple/logo opener, four original verified story segments, full-screen licensed media with honest archive/illustrative labels, large gold/red/cream extruded English captions, crimson/gold source cards, continuous ticker and source slate. All narration/text English; no paper background or old intro. Review every export end to end, inspect every source label and fix defects before publishing. Gift sites remain unchanged.
