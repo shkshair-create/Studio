@@ -1,3 +1,15 @@
+## Research update — 24 December 2026, 19:05 IST
+
+### Telangana RTI portal: court direction is not completed implementation
+
+New queue angle after checking existing queue: WP(PIL)18/2026, order dated19December2026, directs an effective Telangana RTI portal with complete and periodically updated PIO/First Appellate Authority details. It records the parties’ virtual-hearing statements and disposes the petition. This is an order to act, not proof that the portal is now fully effective.
+
+Primary document read in full: https://images.assettype.com/barandbench/2026-12-24/rbw0477o/BV_Reddy_v_The_state_of_Telangana.pdf . Discovery/report: https://www.barandbench.com/news/litigation/telangana-high-court-directs-state-to-make-right-to-information-portal-fully-operational (published24December). Fit: clean public-service/digital-access explainer. No personal legal advice; do not turn petition allegations about disposal rates into court findings. Status: primary-document verified, NOT rendered or Public. No viral ranking claimed.
+
+Production correction: the old-style IBPS Hindi export is saved as a YouTube Draft, not Public. Owner supplied demo frames and authorized full-bleed red/gold/extruded-caption remakes. Consumer/CAT remains Public unchanged pending an explicit unlisting decision. Details: reports/2026-12-24-demo-frame-audit.md.
+
+---
+
 ## Publication update — 24 December 2026, 18:30 IST
 
 Consumer Day and CAT normalization were remade together as a reviewed Hindi two-story roundup and published Public: https://youtube.com/shorts/dXtuAiGcnuI . Title: उपभोक्ता दिवस और CAT स्कोर: घोषणा बनाम नतीजा | Signal Desk. No paper background or intro; 1080x1920, 56.72 seconds. The old paper exports remain backups, not the requested final premium remakes. IBPS, capsule uprighting and supercomputing still need their Hindi roundup remakes; do not mark those complete. Consumer Day official-stream metadata now shows the event ended on 24 December; earlier upcoming notes below are historical snapshots. Full sources, asset credits and review details: reports/2026-12-24-news-1507.md. $0.
