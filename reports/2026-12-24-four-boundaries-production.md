@@ -47,3 +47,12 @@ The four-boundaries-review.html renderer is deployed and recording a 1080×1920 
 ## Export review and correction
 
 The first second-roundup export completed at 151.07 seconds, 1080×1920, 6,883,315 bytes. Full audiovisual review confirmed complete distinct English narration, but rejected the wildlife framing because the gharial head/snout was cropped out. It was NOT published. The renderer now adds a full-subject landscape inset for wildlife, raises its captions, and slows the ticker. Corrected source was read back from its commit and matched (apart from final newline); one HTML document confirmed. Corrected export recording is underway. No final quality or publication claim yet.
+
+
+## Published corrected export — 24 December 2026
+
+Public video: https://youtube.com/shorts/ylQIOeo-YZw
+
+Consumer Rights, Gaganyaan, Batteries and Gharials: Four Updates | Signal Desk. Corrected 1080×1920 export, approximately 151 seconds, 7,118,197 bytes. Full end-to-end review found complete distinct English narration, readable synced captions, full gharial including snout visible in the inset, clearly visible ISRO apparatus, and normal ticker entry/exit without vertical clipping. Minor momentary caption artifacts did not obscure meaning.
+
+YouTube checks returned no issues found (not a guarantee against future claims). Public visibility independently verified in Studio for ylQIOeo-YZw. Not made for kids; News and politics; English language; synthetic-content disclosure Yes; no paid promotion. Source and license links plus multilingual summary included. Link-only record: videos/four-boundaries-english-roundup.md. No media added to Git, no gift-site changes, no payment.
