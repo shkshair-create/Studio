@@ -1,3 +1,7 @@
+## First-format review gate satisfied — 24 December 2026
+
+The owner reviewed and approved the first approximately two-minute English four-story roundup, then approved its exact Public publication: https://youtube.com/shorts/1a6H9tRNBv0 . Historical first-video hold notes below are satisfied for this export. Preserve the approved reference-format standard: red ripple/logo opener, four original verified story segments, full-screen licensed media with honest archive/illustrative labels, large gold/red/cream extruded English captions, crimson/gold source cards, continuous ticker and source slate. All narration/text English; no paper background or old intro. Review every export end to end, inspect every source label and fix defects before publishing. Gift sites remain unchanged.
+
 ## Approved reference-format production — 24 December 2026
 
 Owner approved roughly two-minute English four-story format based on https://youtube.com/shorts/y4AHO2jXHm8. This supersedes the earlier under-60-second limit, Hindi directions and production hold below. Use the actual red-ripple/logo opener (no screenshot-annotation arrow), four story segments, full-screen warm-tinted licensed media, large gold/red/cream extruded captions, crimson/gold category/headline/source cards, continuous cream-on-maroon ticker, and source-slate ending. All branding is Signal Desk. All narration, labels, captions and ticker are English. No paper backgrounds.
