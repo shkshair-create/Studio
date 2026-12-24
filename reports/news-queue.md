@@ -205,3 +205,15 @@ Why it fits: clean India education/public-service context; avoid stress-inducing
 Old https://bodhan.ai/research/blogs/indic-speak returned404. Working original https://bodhan.ai/indic-speak-post/index.html and institutional mirror https://ai4bharat.iitm.ac.in/static-blogs/bodhan-tts/indic-speak.html read; release date5September2026,not a new December launch. Current publisher model card https://huggingface.co/bodhan-ai/indic-speak read:23languages includes English; describes production/preview tiers and warns unusual words can be mispronounced. Blog advertises45voices and3.36Bparameters; current card says95voices and3.78B in its file table. Do not combine these version-dependent counts into one product specification or claim independent validation. Blog human preference study remains ongoing; developer scores are not independent review.
 
 Original license https://github.com/Bodhan-AI/bodhan-model-info/blob/main/licenses/indic-open-model-license/v1/Indic_Open_Model_License.md — version1.0,updated5September2026,custom conditions including attribution/third-party hosting. Model files have a login/conditions gate. No account access,license acceptance,download,model installation or API use attempted. Reporting about a model is not adopting it. A safe evergreen explainer can attribute the mixed-script goal to developers and explicitly recommend pronunciation review,without performance scores/counts or a fresh-launch claim.
+
+## Mixed-script speech explainer — Public verified24December2026,07:29IST
+
+- Title: How AI Reads Mixed-Script Indian Text | Signal Desk
+- YouTube: https://youtube.com/shorts/9r16qpVk9b4
+- Persistent Studio record independently verified Public and not made for kids. News and politics;English(India);AI disclosure Yes;no paid promotion;multilingual description/keywords;checks:no issues found.
+- Developer sources: https://ai4bharat.iitm.ac.in/static-blogs/bodhan-tts/indic-speak.html and https://huggingface.co/bodhan-ai/indic-speak . September5release,not new today;attributed mixed-script design goal and pronunciation-review warning. No performance superiority,count harmonization or model adoption claimed.
+- Complete39.94s/1080x1920/1453702byte export reviewed: four readable progressive pages,correct labels,clear intro/English,ending-only roll. This final already-rendered video retains8.32s intro and four pages by owner clarification. NEXT videos use one full progressive page and no intro voice;STYLE updated.
+- English17.740s/107085bytes,free TTSMaker Alfie788,not Google. Quiet Motion Pack music/SFX fallback;fresh chat music inaccessible,no music-collection save claimed.
+- Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mixed-script.webm
+- Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mixed-script-english.mp3
+- $0;no render binaries in Git. No unattended24/7scheduler installed.
