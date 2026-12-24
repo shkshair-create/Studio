@@ -1,3 +1,7 @@
+## NQ-011 primary-source correction — 24 December 2026, 20:40 IST
+
+Fresh full read of https://www.isro.gov.in/ISRO_HINDI/Successful_Development_of_CMUS_Gaganyaan_G1_mission.html explicitly shows publication 20 December 2026 and functional validation on 18 December 2026 at Liquid Propulsion Systems Centre, Thiruvananthapuram, with VSSC. This supersedes the earlier missing-year caveat and TERLS location: use LPSC, not TERLS. ISRO reports simultaneous inflation of three 400-litre secondary floats on a simulated crew module, and describes six-tonne uprighting capability. Treat as ISRO-reported subsystem validation, not crewed flight or independent safety certification. Embedded webm is listed as 19 seconds/1.62 MB; rights must be checked before reuse, government hosting alone is not a license. No new render or upload made during this correction.
+
 ## Publication coverage — 24 December 2026, 20:33 IST
 
 IBPS indicative vacancies, CAT normalization, Telangana RTI portal direction and government-reported supercomputing deployment are covered in the reviewed Public English roundup: https://youtube.com/shorts/1a6H9tRNBv0 . This supersedes older ready/not-Public labels for those angles, not the underlying cautions. Full source, rights and review record: reports/2026-12-24-english-reference-review.md. Consumer Day and capsule-uprighting remain candidates for fresh verification; old paper exports are backups, not the current production style. No media binaries in Git.
