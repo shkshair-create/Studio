@@ -150,3 +150,10 @@ This audit supports only NQ-008's narrow source-attributed anniversary framing. 
 - [YouTube CAT results search](https://www.youtube.com/results?search_query=CAT+2026+result): CATKing 8.8k / streamed 10 hr ago; MBA Wallah 17k / streamed 13 hr ago. Rounded snapshots; no playback/download/reuse. Coaching channels have promotional interests; allegations/AI-generated search summaries are not confirmation.
 
 Google News India public front read for discovery. Headlines alone did not clear mine-disaster, cross-border conflict or political-return stories for this clean explainer round; no claims about them stored as verified news. PIB homepage failed with tunnel connection error; no substantive assertion relies on it. This is not proof of a public outage. CAT was already an earlier lead: no duplicate story, no fresh-date relabelling, no automatic 24/7 monitoring claimed.
+
+## Indic-Speak source/version audit —24December2026,06:02IST
+
+- https://ai4bharat.iitm.ac.in/static-blogs/bodhan-tts/indic-speak.html — public institutional developer article,release5September2026; useful for attributed mixed-script design claims,not independent performance evidence. Human-preference evaluation described as ongoing.
+- https://bodhan.ai/indic-speak-post/index.html — working original route; old /research/blogs/indic-speak path404. September release must not be framed as fresh December news.
+- https://huggingface.co/bodhan-ai/indic-speak — public current model card; acknowledges unusual-word pronunciation errors. Voice/language/parameter counts differ from the older blog; keep versions separate. Files require login/conditions,not accessed.
+- https://github.com/Bodhan-AI/bodhan-model-info/blob/main/licenses/indic-open-model-license/v1/Indic_Open_Model_License.md — custom license,not a blanket unrestricted-use inference. Reporting only;no acceptance,download or adoption.
