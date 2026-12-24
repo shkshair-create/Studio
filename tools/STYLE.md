@@ -169,3 +169,8 @@ Today’s next two publications are approximately10-minute regular vertical vide
 
 - Signal Desk produces Shorts only: no new long-form videos. Export vertical 1080 × 1920, strictly under 60 seconds, and target a few MB.
 - This overrides older long-form and spoken-intro directions: one full newspaper page fills progressively; hook within 0–3 seconds; no intro voice; distinct English narration segments verified before rendering and synced to typing; subtle SFX, low Motion Pack audio, and an ending paper roll. Log any music fallback. Use only copyright-free clips if needed.
+
+
+## Mobile layout quality gate — 24 December 2026
+
+Measure the complete script with the actual loaded font before rendering. Keep every final line inside the article rectangle; no clipping mask may hide words, and no emergency auto-scroll may push unfinished sentences away. Shorten lower-third section labels to fit, rather than cutting their last letters. For the supercomputing Short, 36px serif body,44px leading,900px line width and a short SCIENCE EXPLAINED label fixed the first draft. These values are tested for that script only, not a universal fit guarantee. Watch the entire exported file again after any layout fix. Keep one full progressive page, no intro voice, and ending-only roll.
