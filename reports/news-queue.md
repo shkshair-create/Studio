@@ -1,3 +1,7 @@
+## Publication coverage — 24 December 2026, 20:33 IST
+
+IBPS indicative vacancies, CAT normalization, Telangana RTI portal direction and government-reported supercomputing deployment are covered in the reviewed Public English roundup: https://youtube.com/shorts/1a6H9tRNBv0 . This supersedes older ready/not-Public labels for those angles, not the underlying cautions. Full source, rights and review record: reports/2026-12-24-english-reference-review.md. Consumer Day and capsule-uprighting remain candidates for fresh verification; old paper exports are backups, not the current production style. No media binaries in Git.
+
 ## Research update — 24 December 2026, 19:05 IST
 
 ### Telangana RTI portal: court direction is not completed implementation
