@@ -1,3 +1,19 @@
+## Latest visual benchmark — owner demo frames, 24 December 2026
+
+This supersedes the earlier teal boxed-card/grid compositor and all newspaper rules. Rebuild the five remakes from the inspected owner frames; the Consumer/CAT live upload remains unchanged until an explicit unlisting instruction. The old-style IBPS upload is Draft, not Public, and must not be published as the approved remake.
+
+- Full-bleed licensed story-related footage/photo, darkened amber/red or blue tint; no inset media dashboard or paper.
+- Huge centered uppercase Roman-Hindi/English phrase bursts matching spoken Hindi. Use cream, yellow/gold and red words with convincing extruded shadow/depth, plus a thin red horizontal rule. Keep captions mobile-safe and speech-aligned, not long boxed Devanagari paragraphs.
+- Top-right compact red Signal Desk badge; requested green arrow toward it in opener. Never retain Hyv News branding.
+- Deep-red lower information strap with thin gold top border: CATEGORY | Signal Desk, date in yellow; factual white headline; smaller accurate source credit.
+- Separate scrolling red/gold ticker with other verified headlines. Do not copy the screenshots’ news claims without checking sources. Phone status indicators and player/app controls are outside the video; omit them.
+- Hindi narration, immediate0–3s hook, no intro voice, subtle licensed/generated SFX and quiet music. Shorts1080x1920,<60s. Gift sites unchanged. Copyright-safe footage only; factual source credit is not a footage license. Explicitly label archive/illustrative media.
+- Review the complete export against the reference frames for layout, caption scale/depth, full-bleed footage, red/gold panels and ticker, as well as audio/accuracy. Still frames cannot establish exact easing or narration tempo; do not claim pixel-perfect motion matching.
+
+Audit: ../reports/2026-12-24-demo-frame-audit.md
+
+---
+
 ## Latest routing clarification — owner-approved compositor (24 December 2026)
 
 The owner chose the Studio compositor route after native Typography Studio export retrieval failed in this browser. Build the Hindi roundup demo style at 1080x1920 in tools/premium-short-draft.html using Motion Pack assets. Typography Studio remains a style reference; do not block on its native download. Neither gift site may be modified. Keep Hindi key-phrase captions aligned with reviewed narration, two distinct verified stories as appropriate, explicit archival-media labels, no paper, no intro, under60s and end-to-end export review. Preserve earlier versions as backups.
