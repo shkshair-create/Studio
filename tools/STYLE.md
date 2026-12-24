@@ -163,3 +163,9 @@ Today’s next two publications are approximately10-minute regular vertical vide
 - Prefer owner-pack SFX, quiet typing and realistic newsroom/roll sounds. Keep voice intelligible. Fresh chat music is assigned per video; retrieve and save to the owner music collection when an actual attachment is available. If inaccessible, use the explicitly permitted owner-pack fallback and disclose it; never claim a chat clip was recovered without the file.
 - Review the FULL rendered export before publication, including audio, reading pace, actual footage, ending and every literal citation/card/ticker label. The mixed-script source-card erratum demonstrates that a general review is not a substitute for a literal source audit.
 - Never pad a short script to ten minutes with silence or decorative repetition. Measure the actual narration; add only primary-source-supported explanatory detail.
+
+
+## Shorts only — December 24, 2026
+
+- Signal Desk produces Shorts only: no new long-form videos. Export vertical 1080 × 1920, strictly under 60 seconds, and target a few MB.
+- This overrides older long-form and spoken-intro directions: one full newspaper page fills progressively; hook within 0–3 seconds; no intro voice; distinct English narration segments verified before rendering and synced to typing; subtle SFX, low Motion Pack audio, and an ending paper roll. Log any music fallback. Use only copyright-free clips if needed.
