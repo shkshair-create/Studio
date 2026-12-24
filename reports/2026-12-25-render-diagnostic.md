@@ -39,3 +39,9 @@ Run https://github.com/shkshair-create/Studio/actions/runs/51651394324 succeeded
 Inspection workflow first failed on stale apt package404s: https://github.com/shkshair-create/Studio/actions/runs/51653132191 . Package-index refresh fixed it; https://github.com/shkshair-create/Studio/actions/runs/51653446610 succeeded and exposed readable TXT metadata and timed full-resolution frames without rerendering.
 
 A deterministic exact-time frame path is now committed in tools/media-offline.html and .github/workflows/media-render.yml: seek each source at frame time, feed lossless PNG frames to H.264 at30fps,then mix original timed narration, optional quiet music and subtle transition tones. New diagnostic dispatched once: https://github.com/shkshair-create/Studio/actions/runs/51654168054 . Outcome pending; not production-approved. No new YouTube upload,old uploads untouched,media remains outside Git tree.
+## Exact-frame diagnostic completed — 25 December 2026 IST
+Run https://github.com/shkshair-create/Studio/actions/runs/51654168054 succeeded. Release: https://github.com/shkshair-create/Studio/releases/tag/media-review-51654168054 . Diagnostic only, never publish as news.
+
+Export: H.264 High, 1080x1920, 30 fps, yuv420p limited-range BT.709, 29.866667 seconds, 896 frames, 3,783,790 bytes; AAC 48 kHz stereo. CRF16 encoding retained without a file-size quality reduction. Full playback review found complete distinct diagnostic narration, changing lunar imagery, smooth ticker, no black frames or clipped text, and no obvious compression artifacts. Contact sheet confirms gold/red extruded captions; the automated color description was inaccurate.
+
+This validates the exact-frame technical path, not editorial readiness. A real production still needs current interest evidence, primary-source fact checks, appropriate licensed high-resolution media, distinct natural narration, and final full playback review. No new news video uploaded; old uploads untouched.
