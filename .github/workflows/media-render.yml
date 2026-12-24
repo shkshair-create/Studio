@@ -12,7 +12,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       MANIFEST: ${{ inputs.manifest }}
     steps:
@@ -42,11 +42,18 @@ jobs:
           let hashes=new Set();for(let i=0;i<m.segments.length;i++){const s=m.segments[i];if(s.media&&!m.diagnostic){s.media=(await get(s.media,'media-'+i)).url}if(s.narration&&!m.diagnostic){const a=await get(s.narration,'voice-'+i);if(hashes.has(a.hash))throw Error('Duplicate narration segments');hashes.add(a.hash);s.narration=a.url}if(!m.diagnostic&&(!s.license||!s.source||!s.credit||!s.media||!s.narration))throw Error('Incomplete licensed segment');}
           if(m.music)m.music=(await get(m.music,'music')).url;
           const root=process.cwd();const server=http.createServer(async(req,res)=>{try{let p=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));if(!p.startsWith(root+path.sep))throw Error('path');let b=await fs.readFile(p);res.setHeader('Content-Type',p.endsWith('.html')?'text/html':p.endsWith('.svg')?'image/svg+xml':p.endsWith('.wav')?'audio/wav':p.endsWith('.woff2')?'font/woff2':'application/octet-stream');res.end(b)}catch{res.writeHead(404);res.end()}});await new Promise(r=>server.listen(8765,'127.0.0.1',r));
-          const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1200,height:2100},deviceScaleFactor:1,acceptDownloads:true});let errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765/tools/media-offline.html');const info=await page.evaluate(m=>window.prepare(m),m);await fs.writeFile(out+'/prepared.json',JSON.stringify({diagnostic:!!m.diagnostic,...info},null,2));await page.evaluate(()=>window.startRender());await page.waitForFunction(()=>window.renderDone===true,{},{timeout:240000});if(errors.length)throw Error(errors.join('; '));const dl=page.waitForEvent('download');await page.locator('#download').click();await(await dl).saveAs(out+'/capture.webm');await browser.close();server.close();await fs.writeFile(out+'/EDITORIAL-REVIEW-REQUIRED.txt','No automatic upload. Verify all source claims, media rights, readable captions, distinct narration, synchronisation and complete exported playback. Diagnostic exports MUST NOT be published.');
+          const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1200,height:2100},deviceScaleFactor:1,acceptDownloads:true});let errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765/tools/media-offline.html');const info=await page.evaluate(m=>window.prepare(m),m);await fs.writeFile(out+'/prepared.json',JSON.stringify({diagnostic:!!m.diagnostic,mode:'deterministic-frame-seek',...info},null,2));
+          const {spawn,execFileSync}=await import('node:child_process');const {once}=await import('node:events');
+          const encoder=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-vcodec','png','-framerate','30','-i','pipe:0','-an','-c:v','libx264','-preset','slow','-crf','16','-vf','scale=in_range=auto:out_range=tv:out_color_matrix=bt709,format=yuv420p','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r','30','-movflags','+faststart',out+'/picture.mp4'],{stdio:['pipe','inherit','inherit']});
+          const encoded=new Promise((res,rej)=>{encoder.on('error',rej);encoder.on('exit',code=>code===0?res():rej(Error('Frame encoder exit '+code)))});
+          const frames=Math.ceil(info.duration*30);for(let f=0;f<frames;f++){const png=await page.evaluate(t=>window.renderOfflineFrame(t),f/30);if(!encoder.stdin.write(Buffer.from(png,'base64')))await once(encoder.stdin,'drain');if(f%300===0)console.log('Exact frame',f,'of',frames)}encoder.stdin.end();await encoded;
+          let args=['-v','error','-y','-i',out+'/picture.mp4'],filters=[],mix=[],idx=1;for(let i=0;i<info.timeline.length;i++){const s=info.timeline[i];args.push('-i',s.narration.replace(/^\//,''));const delay=Math.round(s.start*1000);filters.push('['+idx+':a]adelay='+delay+':all=1[voice'+i+']');mix.push('[voice'+i+']');idx++;filters.push('sine=frequency=320:duration=0.2,afade=t=out:st=0:d=0.2,volume=0.006,adelay='+delay+':all=1[fx'+i+']');mix.push('[fx'+i+']')}
+          if(m.music){args.push('-stream_loop','-1','-i',m.music.replace(/^\//,''));filters.push('['+idx+':a]volume=0.025[bed]');mix.push('[bed]')}
+          filters.push(mix.join('')+'amix=inputs='+mix.length+':duration=longest:normalize=0,apad,atrim=duration='+info.duration+'[audio]');args.push('-filter_complex',filters.join(';'),'-map','0:v','-map','[audio]','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t',String(frames/30),'-movflags','+faststart',out+'/signal-desk-HQ.mp4');execFileSync('ffmpeg',args,{stdio:'inherit'});if(errors.length)throw Error(errors.join('; '));await browser.close();server.close();await fs.writeFile(out+'/EDITORIAL-REVIEW-REQUIRED.txt','No automatic upload. Verify all source claims, media rights, readable captions, distinct narration, synchronisation and complete exported playback. Diagnostic exports MUST NOT be published.');
           NODE
       - name: Encode and validate full-quality H.264 MP4
         run: |
-          ffmpeg -v error -y -i output/capture.webm -c:v libx264 -preset slow -crf 16 -r 30 -vf "scale=in_range=auto:out_range=tv:out_color_matrix=bt709,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart output/signal-desk-HQ.mp4
+          test -s output/signal-desk-HQ.mp4
           ffprobe -v error -show_streams -show_format -of json output/signal-desk-HQ.mp4 > output/ffprobe.json
           python3 - <<'PY'
           import json,pathlib
@@ -56,7 +63,10 @@ jobs:
           print('Validated container/codec/dimensions/rate, NOT editorial approval. Bytes:',pathlib.Path('output/signal-desk-HQ.mp4').stat().st_size)
           PY
           ffmpeg -v error -y -i output/signal-desk-HQ.mp4 -vf 'fps=1/3,scale=270:480,tile=3x2' -frames:v 1 output/contact-sheet.jpg
-          rm output/capture.webm
+          cp output/ffprobe.json output/export-metadata.txt
+          cp output/prepared.json output/prepared-metadata.txt
+          test ! -f output/source-ffprobe.json || cp output/source-ffprobe.json output/source-metadata.txt
+          rm -f output/picture.mp4
       - name: Save output outside the Git tree
         uses: actions/upload-artifact@v4
         with:
