@@ -1,3 +1,19 @@
+## Latest owner direction — reference study / production HOLD (24 December 2026)
+
+Supersedes earlier Hindi and newspaper directions: all future narration, captions, tickers and labels must be English, with Signal Desk branding. No paper backgrounds or intro voice.
+
+Reference studied end to end: https://youtube.com/shorts/y4AHO2jXHm8 — uploaded by Signal Desk (@SignalDeskExplains; channel UCDJpmF2QFK0VEZTcbcJZuJw), duration 1:57. Format study is not verification of its news claims or media licenses.
+
+Observed structure: 0:00–0:04 red ripple title opener; banking approximately 0:05–0:46; UN 0:47–1:06; ISS 1:07–1:28; cricket 1:29–1:47; red ripple source/thank-you ending 1:48–1:57. A continuous right-to-left ticker and top-right brand bug persist. Short central word/phrase bursts pulse/zoom to narration; full-bleed footage supports large extruded text. Lower cards update story category, date, headline and source. Low percussion and occasional whooshes support punchy narration.
+
+Palette: warm rust/orange footage with dark-maroon upper vignette; gold/yellow, red and cream/silver extruded captions; thin red divider; deep-crimson lower card with gold top strip, gold category, white headline and muted pink-gray source line; brown-maroon ticker with gold rule and cream text; white brand name on rounded red badge.
+
+Differences requiring foreground plan confirmation: reference is 117 seconds versus standing under-60-second target; Hindi/Hyv News versus requested English/Signal Desk; reference has a four-second brand-led opener versus hook within 0–3 seconds/no intro voice. No green arrow is visible in the actual opener, although one appears in the supplied annotated still. Phone status/navigation bars and player controls are not video elements.
+
+HOLD rendering and publishing until Boba confirms the plan with the owner. Keep the rejected public remake unchanged. Do not alter either gift site. Reuse format only, with independently verified stories and separately licensed footage.
+
+---
+
 ## Latest visual benchmark — owner demo frames, 24 December 2026
 
 This supersedes the earlier teal boxed-card/grid compositor and all newspaper rules. Rebuild the five remakes from the inspected owner frames; the Consumer/CAT live upload remains unchanged until an explicit unlisting instruction. The old-style IBPS upload is Draft, not Public, and must not be published as the approved remake.
