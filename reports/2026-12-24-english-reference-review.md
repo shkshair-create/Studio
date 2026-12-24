@@ -1,3 +1,13 @@
+## Publication verified — 24 December 2026, 20:33 IST
+
+Public: https://youtube.com/shorts/1a6H9tRNBv0 — **IBPS, CAT, RTI and Supercomputing: Four Updates Explained | Signal Desk**. First-video style review approved, followed by the exact publication approval. Independent provider-record verification confirms Public, not made for kids, News and politics. English(India), AI use Yes, no paid promotion, multilingual description, source/license links and tags set. Checks displayed no issues. This supersedes the historical publishing-hold status below for THIS video.
+
+Export107.77seconds,1080x1920,4,880,144bytes. Link recorded in videos/four-updates-english-roundup.md; no media binary in Git. Live link reported in chat. Earlier rejected public video and old backups unchanged; both gift sites unchanged. $0.
+
+Studio initially failed with HTTP407/network credential errors, not a rejected account password. Existing-profile direct-connection recovery restored authenticated Signal Desk access; upload was not repeated. GitHub editor then stalled on direct routing; default-profile reconnect restored it. No credentials requested and no account reset.
+
+---
+
 ## Export review completed — 24 December 2026
 
 First owner-review export saved: signal-desk-four-updates-english-review.webm, 107.77seconds, 1080x1920, 4,880,144bytes. Task attachment 8726eb79-37a5-43a1-887f-2ca33c3ee4dc; delivered in chat for review, NOT Public. Full export playback checked: clear complete English narration, four distinct segments, readable main captions, story/source cards and archive credits; no clipping identified. Ripple opener, upper-right Signal Desk badge, continuous ticker and source ending present. Timings are approximate narration-led cues, not forced alignment.
