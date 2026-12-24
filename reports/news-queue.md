@@ -199,3 +199,9 @@ Why it fits: clean India education/public-service context; avoid stress-inducing
 - Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing.webm
 - Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing-english.mp3
 - $0;no render binary in Git.
+
+### NQ-004 source/version check —24December2026
+
+Old https://bodhan.ai/research/blogs/indic-speak returned404. Working original https://bodhan.ai/indic-speak-post/index.html and institutional mirror https://ai4bharat.iitm.ac.in/static-blogs/bodhan-tts/indic-speak.html read; release date5September2026,not a new December launch. Current publisher model card https://huggingface.co/bodhan-ai/indic-speak read:23languages includes English; describes production/preview tiers and warns unusual words can be mispronounced. Blog advertises45voices and3.36Bparameters; current card says95voices and3.78B in its file table. Do not combine these version-dependent counts into one product specification or claim independent validation. Blog human preference study remains ongoing; developer scores are not independent review.
+
+Original license https://github.com/Bodhan-AI/bodhan-model-info/blob/main/licenses/indic-open-model-license/v1/Indic_Open_Model_License.md — version1.0,updated5September2026,custom conditions including attribution/third-party hosting. Model files have a login/conditions gate. No account access,license acceptance,download,model installation or API use attempted. Reporting about a model is not adopting it. A safe evergreen explainer can attribute the mixed-script goal to developers and explicitly recommend pronunciation review,without performance scores/counts or a fresh-launch claim.
