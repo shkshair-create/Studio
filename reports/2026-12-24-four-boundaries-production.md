@@ -1,0 +1,37 @@
+# Four boundaries roundup — production record
+
+24 December 2026, 20:55 IST. Work in progress; no second export published. Original follow-up/remake set, not four breaking events. First English format approved; next export still requires end-to-end review. $0. Gift sites unchanged.
+
+## Script
+
+Four updates, and four limits to remember. An awareness theme is not a new law. A capsule test is not a crewed flight. Faster material processing is not faster car charging. And a conservation plan is not a completed recovery.
+
+First, consumer protection. India's Department of Consumer Affairs listed the National Consumer Day theme as Technology Enabled Consumer Protection: Safe Products and Smart Governance. Its December twenty-fourth broadcast has ended. That establishes the publisher's event record, not a new legal right. Check an actual official rule before sharing claims about changed protections.
+
+Next, capsule recovery. ISRO reports a December eighteenth test at the Liquid Propulsion Systems Centre in Thiruvananthapuram. Three secondary floats inflated together on a simulated crew module. The system uses gas bottles, floats and control valves. ISRO describes capacity to keep a six-tonne module upright. This is recovery-system validation, not a crewed mission.
+
+Third, battery research. A government science release says ARCI researchers reduced an LFP cathode-material processing step from about seventeen hours to one hour. The technique combines electrical current, heat and pressure. A two-hundred-gram scale-up is reported. These are manufacturing research results, not proof that an electric car now charges in one hour or that commercial production has begun.
+
+Finally, gharial conservation. The environment ministry announced a twenty-twenty-six to twenty-thirty-six action plan. Its priorities include river flows, nesting habitats, captive breeding, reintroduction and coordination between states. A published plan describes intended work. It does not establish that the species has recovered. We are leaving disputed hatchling totals out.
+
+Read the original sources. Signal Desk: the update, and what it does not prove.
+
+## Sources and limits
+
+- Consumer Day publisher: https://www.youtube.com/watch?v=WOEbA4h3c6s — ended broadcast, 2:20:02, 1,207 views at check; theme verified in description. No law/outcome inferred; no source YouTube footage reused.
+- ISRO: https://www.isro.gov.in/ISRO_HINDI/Successful_Development_of_CMUS_Gaganyaan_G1_mission.html — published20December2026; test18December2026 at LPSC with VSSC. Three400-litre secondary floats; simulated module; six-tonne capacity attributed to ISRO.
+- DST/PIB: https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353309&lang=2&reg=48 — reread;17h to1h material processing;200g scale-up; not EV charging or commercial production proof. Paper https://doi.org/10.1016/j.est.2026.124278 .
+- MoEFCC/PIB: https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2352999&lang=1&reg=3 — reread;2026–2036 plan priorities, not completed recovery. Disputed hatchling totals excluded.
+
+## Media provenance
+
+- ISRO test: https://www.isro.gov.in/media_isro/video/VID_20261220_WA0005.webm . Saved/reviewed entire clip; stationary apparatus/three orange floats, Gaganyaan mark, no flight or crew. https://www.isro.gov.in/ISRO_HINDI/Copyright_Policy.html allows accurate non-misleading reproduction with prominent source credit, excluding marked third-party material. Preserve apparatus/context; not public-domain claim.
+- Gharial archive: https://commons.wikimedia.org/wiki/File:Gavialis_gangeticus.jpg — Cliff, CC BY2.0 https://creativecommons.org/licenses/by/2.0/ ;2007 Honolulu Zoo image, not current Chambal footage. Cropping/tint to be disclosed. Visually reviewed/saved.
+- Battery illustration: https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg — Sevenethics, CC0; commercial cells, NOT ARCI cathode sample or research footage. Visually reviewed/saved.
+- Consumer illustration: https://commons.wikimedia.org/wiki/File:Speed_typing_with_dvorak.webm — CC0 typing archive, not event footage.
+
+## Narration fallback
+
+TTSMaker text CAPTCHA solved but first-use GeeTest stayed Verifying; supported solver returned unsupported. No paid upgrade or quota bypass. Trying https://www.msgvibe.com/video-tools/text-to-speech : page states3,000-character browser-local English generation, no signin/watermark, free commercial video/ad use. Michael US male, normal speed,1,850characters. Generation still running at this record; do not claim a usable output before download/listening. Earlier ttsMP3 daily quota is not reset or evaded. Chat music unavailable; owner Motion Pack bed/SFX fallback will be documented per export.
+
+All exports remain outside Git; repo stores tools/reports/links only.
