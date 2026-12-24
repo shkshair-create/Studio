@@ -1,3 +1,7 @@
+## Latest routing clarification — owner-approved compositor (24 December 2026)
+
+The owner chose the Studio compositor route after native Typography Studio export retrieval failed in this browser. Build the Hindi roundup demo style at 1080x1920 in tools/premium-short-draft.html using Motion Pack assets. Typography Studio remains a style reference; do not block on its native download. Neither gift site may be modified. Keep Hindi key-phrase captions aligned with reviewed narration, two distinct verified stories as appropriate, explicit archival-media labels, no paper, no intro, under60s and end-to-end export review. Preserve earlier versions as backups.
+
 # CURRENT PRODUCTION OVERRIDE — Hindi news roundups (24 December 2026)
 
 This section supersedes all older English-narration, paper, four-page and compositor-first rules below.
