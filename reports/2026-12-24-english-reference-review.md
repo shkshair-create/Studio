@@ -1,3 +1,11 @@
+## Export review completed — 24 December 2026
+
+First owner-review export saved: signal-desk-four-updates-english-review.webm, 107.77seconds, 1080x1920, 4,880,144bytes. Task attachment 8726eb79-37a5-43a1-887f-2ca33c3ee4dc; delivered in chat for review, NOT Public. Full export playback checked: clear complete English narration, four distinct segments, readable main captions, story/source cards and archive credits; no clipping identified. Ripple opener, upper-right Signal Desk badge, continuous ticker and source ending present. Timings are approximate narration-led cues, not forced alignment.
+
+Remaining creative limitation for owner review: IBPS and RTI share generic CC0 typing footage; CAT uses a labelled 2013 Howrah archive photo; science uses labelled NASA USA2006 archive. None is claimed to depict the current events. The RTI card identifies Telangana HC even when the large short phrase says COURT DIRECTS. This is a format review candidate, not a claim of an exact shot-for-shot match or owner approval. Publishing and remaining remakes stay held for first-video approval. Older exports and rejected live video unchanged.
+
+---
+
 # English reference-format first review — 24 December 2026
 
 Owner approved approximately two minutes, four stories, all English, Signal Desk branding. First export is REVIEW ONLY; no publishing until owner approves. Source reference: https://youtube.com/shorts/y4AHO2jXHm8 (Signal Desk, 1:57). No reference stories or footage reused.
