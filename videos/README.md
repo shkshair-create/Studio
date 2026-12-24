@@ -109,3 +109,7 @@ Release backup: https://github.com/shkshair-create/Studio/releases/download/stud
 - Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing.webm
 - Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing-english.mp3
 - $0;no render binary in Git.
+
+## Mixed-script Indian text — Public
+
+[How AI Reads Mixed-Script Indian Text | Signal Desk](https://youtube.com/shorts/9r16qpVk9b4)
