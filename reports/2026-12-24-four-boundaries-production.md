@@ -56,3 +56,10 @@ Public video: https://youtube.com/shorts/ylQIOeo-YZw
 Consumer Rights, Gaganyaan, Batteries and Gharials: Four Updates | Signal Desk. Corrected 1080×1920 export, approximately 151 seconds, 7,118,197 bytes. Full end-to-end review found complete distinct English narration, readable synced captions, full gharial including snout visible in the inset, clearly visible ISRO apparatus, and normal ticker entry/exit without vertical clipping. Minor momentary caption artifacts did not obscure meaning.
 
 YouTube checks returned no issues found (not a guarantee against future claims). Public visibility independently verified in Studio for ylQIOeo-YZw. Not made for kids; News and politics; English language; synthetic-content disclosure Yes; no paid promotion. Source and license links plus multilingual summary included. Link-only record: videos/four-boundaries-english-roundup.md. No media added to Git, no gift-site changes, no payment.
+
+
+## Post-publication research — 24 December 2026, 21:28 IST
+
+The queue now records this Public roundup and four new official-source leads: NH65 six-laning approval (PIB 2354579), Odisha freight rail approvals (2354574), urban weather monitoring (2354536), and Deep Ocean Mission trial-versus-target status (2354537). Full links, summaries, fit and caveats are in [news-queue.md](news-queue.md). Existing queue checked for duplicate names before insertion. No new video has been rendered from these leads. They are attributed government releases, not independently certified outcomes or evidence of a viral ranking. Independent corroboration and copyright-safe media selection remain before production. A follow-up open-web search for the highway cost and MATSYA December trial did not return useful corroboration in this check; this is not evidence the claims are false.
+
+No gift sites changed, no new media binaries in Git, no charges.
