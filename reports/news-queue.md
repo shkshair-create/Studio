@@ -79,7 +79,7 @@ Why it fits: non-explicit science/education and multilingual accessibility, no c
 
 ## NQ-005 — Faster LFP cathode preparation: ingredient processing, not EV charging
 
-Rechecked24December2026,05:22IST. Status: original journal identity corrected; NOT yet published. Clean science/manufacturing explainer candidate; institutional claims must remain attributed.
+Rechecked24December2026,05:22IST. Status: PUBLISHED PUBLIC — https://youtube.com/shorts/KvyVftKPdeQ (24December2026). Original journal identity corrected before production. Clean science/manufacturing explainer candidate; institutional claims must remain attributed.
 
 The DST/PIB release describes ARCI researchers shortening an LFP/C cathode-material processing step from about17hours to about1hour. This is not an EV charging-time claim or proof of a factory-ready full battery.
 
@@ -187,3 +187,15 @@ The release reports 2.84 lakh registered eligible candidates and 2.44 lakh appea
 Interest snapshot: [Google Trends India](https://trends.google.com/trending?geo=IN), Past 24 hours, displayed cat at 50k+ searches, +300%, active, started 19 hours ago. [YouTube topic search](https://www.youtube.com/results?search_query=CAT+2026+result) displayed CATKing 8.8k (streamed 10 hr ago) and MBA Wallah 17k (streamed 13 hr ago). Single public search-page snapshots, rounded video views vs search-volume buckets; not comparable units, growth measurements, a viral ranking, exact upload dates or factual confirmation. No playback, downloads, subscriptions, candidate login or score submission. Coaching marketing/conflict interest noted; allegations about objections/fairness are NOT verified.
 
 Why it fits: clean India education/public-service context; avoid stress-inducing guarantees, coaching promotion, gambling, explicit content or speculative rank-to-admission promises. HOLD institution-specific cutoffs, personal outcomes, individual score verification and claims of unfairness. Existing NQ-001–008 and their holds remain unchanged. Next: check dated individual IIM admission policies only if pursuing that narrower question.
+
+## LFP processing explainer — Public,24December2026,05:54IST
+
+- Title: Battery Research: Faster Processing, Not Faster Charging | Signal Desk
+- YouTube: https://youtube.com/shorts/KvyVftKPdeQ
+- Public/not kids independently verified on persistent Studio record. News and politics;English(India);AI disclosure Yes;no paid promotion;multilingual description;checks:no issues found.
+- Correct original research: https://doi.org/10.1016/j.est.2026.124278 ; official https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353309&lang=2&reg=48 . About1h versus17h cathode-material processing and reported200g batch,not faster EV charging or commercial-readiness proof. Earlier IOP citation withdrawn before production.
+- Final export42.11s,1080x1920,1167567bytes;full review confirmed corrected labels,intact intro/English,four progressive pages,complete-sentence dwell,no permanent clipping,no opening/interior roll,ending roll only. Initial39.11s stale-label candidate was rejected and never published.
+- English19.906s/120045bytes,TTSMaker Alfie788,free lawful commercial-use route,not Google. Saved8.32s Hinglish intro;quiet Motion Pack music/SFX fallback because chat music inaccessible;no music-collection save claimed.
+- Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing.webm
+- Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing-english.mp3
+- $0;no render binary in Git.
