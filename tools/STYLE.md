@@ -1,3 +1,11 @@
+## Approved reference-format production — 24 December 2026
+
+Owner approved roughly two-minute English four-story format based on https://youtube.com/shorts/y4AHO2jXHm8. This supersedes the earlier under-60-second limit, Hindi directions and production hold below. Use the actual red-ripple/logo opener (no screenshot-annotation arrow), four story segments, full-screen warm-tinted licensed media, large gold/red/cream extruded captions, crimson/gold category/headline/source cards, continuous cream-on-maroon ticker, and source-slate ending. All branding is Signal Desk. All narration, labels, captions and ticker are English. No paper backgrounds.
+
+FIRST-VIDEO REVIEW GATE: render and review the first complete export, deliver it to the owner, and hold ALL publishing until approval. No reference stories or footage copied. Distinguish illustrative/archive assets on screen and credit licenses. Government totals are attributed, court directions are not implementation claims, exam scores/vacancies are not outcome guarantees. Motion Pack quiet audio is an explicit fallback when fresh chat music is inaccessible; do not claim that unavailable clip was saved. Gift sites stay unchanged.
+
+---
+
 ## Latest owner direction — reference study / production HOLD (24 December 2026)
 
 Supersedes earlier Hindi and newspaper directions: all future narration, captions, tickers and labels must be English, with Signal Desk branding. No paper backgrounds or intro voice.
