@@ -1,0 +1,24 @@
+name: Expose diagnostic media assets
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  expose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signal-desk-media-render
+          run-id: 51644127986
+          github-token: ${{ github.token }}
+          path: output
+      - name: Publish individual diagnostic files outside Git tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: shkshair-create/Studio
+        run: |
+          gh release create diagnostic-media-51644127986 output/* --title "Offline renderer diagnostic - not for publication" --notes "Original generated diagnostic only. Not a news video. Encoding and visual review pending. Video binaries are release assets, never Git tree files." --prerelease
+          
