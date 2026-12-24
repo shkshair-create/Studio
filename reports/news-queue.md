@@ -248,3 +248,18 @@ HOLD personal scores,cutoffs,eligibility/deadline claims,precise vacancies and f
 
 ### CAT process follow-up backlog —24December2026
 A narrower scoring-process follow-up to round007,not a new result announcement. Official scoring/equating PDF reread; distinct narration and complete38.83second/974211byte Short reviewed. Ready after Consumer Day,not Public; see reports/2026-12-24-publication-backlog.md. No new YouTube link exists.
+
+
+## NQ-011 — Capsule recovery: how Gaganyaan stays upright after splashdown
+
+Collected: 24 December 2026, 12:42 IST. Primary-source engineering follow-up, not a newly announced crewed flight. ISRO describes gas bottles, floats and flow-control valves for the Crew Module Uprighting System. Its article reports a simulated-module test on 18 December at TERLS and simultaneous inflation of three secondary floats; it describes capability for a six-tonne module.
+
+Source: https://www.isro.gov.in/ISRO_HINDI/Successful_Development_of_CMUS_Gaganyaan_G1_mission.html
+
+Fit: clean India-relevant science, concrete recovery mechanism; distinguishes subsystem test from a completed crewed mission. Earlier Gaganyaan coverage discussed targets and broad recovery; this is a narrow subsystem follow-up, not claimed as a wholly new mission. The page does not visibly establish the test year in the read article; do not invent a year or call it breaking/today. Original diagram only; no event-footage claim.
+
+Prepared narration:
+
+What keeps a space capsule upright after splashdown? ISRO says its Gaganyaan uprighting system uses gas bottles, floats and flow-control valves. A simulated crew module was used for a functional test in Thiruvananthapuram on December eighteenth. Three secondary floats inflated together, demonstrating inflation timing against the design requirements. ISRO describes the system as capable of keeping a six-tonne module upright. This was a recovery-system test, not a crewed spaceflight. The distinction matters: returning safely involves more than launching a rocket.
+
+IBPS NQ-010 production update: reviewed 33.89s export, 873446 bytes,1080x1920, release backup: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-ibps-vacancy-short.webm . Ready backlog, NOT Public; Consumer Day remains first in publication order. Metadata: reports/2026-12-24-backlog-ibps.md.
