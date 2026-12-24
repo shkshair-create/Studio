@@ -1,3 +1,9 @@
+## Publication update — 24 December 2026, 18:30 IST
+
+Consumer Day and CAT normalization were remade together as a reviewed Hindi two-story roundup and published Public: https://youtube.com/shorts/dXtuAiGcnuI . Title: उपभोक्ता दिवस और CAT स्कोर: घोषणा बनाम नतीजा | Signal Desk. No paper background or intro; 1080x1920, 56.72 seconds. The old paper exports remain backups, not the requested final premium remakes. IBPS, capsule uprighting and supercomputing still need their Hindi roundup remakes; do not mark those complete. Consumer Day official-stream metadata now shows the event ended on 24 December; earlier upcoming notes below are historical snapshots. Full sources, asset credits and review details: reports/2026-12-24-news-1507.md. $0.
+
+---
+
 # Signal Desk — collected news queue
 
 Snapshot: 23 December 2026, 21:21 IST (collection started 21:17 IST). Historical collection snapshot; owner subsequently authorized verified Public explainers. $0. Text/links only. Not an autonomous 24/7 monitoring claim.
