@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           [[ "$REVIEW_RUN" =~ ^[0-9]+$ ]] || exit 1
-          command -v ffmpeg >/dev/null || sudo apt-get install -y --no-install-recommends ffmpeg
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; }
           mkdir audit
           gh release download "media-review-$REVIEW_RUN" -p signal-desk-HQ.mp4 -p ffprobe.json -p source-ffprobe.json -D audit
           cp audit/ffprobe.json audit/export-metadata.txt
