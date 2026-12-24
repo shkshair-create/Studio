@@ -42,3 +42,8 @@ All exports remain outside Git; repo stores tools/reports/links only.
 MsgVibe browser-local Michael English MP3 successfully downloaded: 149.51 seconds. Full listening found no repeated sections, truncation, severe pronunciation defects or excessive silence/noise. See tools/free-local-tts.md for the free-route assessment. Narration and all media are held outside Git.
 
 The four-boundaries-review.html renderer is deployed and recording a 1080×1920 export, expected approximately 151 seconds including the source ending. All five inputs loaded: narration, CC0 typing, credited ISRO test footage, Sevenethics CC0 battery illustration, and Cliff CC BY 2.0 archival gharial photo. Motion Pack bed and soft whoosh are mixed low because the chat music attachment is unavailable. No second export is yet reviewed or published. Gift sites unchanged.
+
+
+## Export review and correction
+
+The first second-roundup export completed at 151.07 seconds, 1080×1920, 6,883,315 bytes. Full audiovisual review confirmed complete distinct English narration, but rejected the wildlife framing because the gharial head/snout was cropped out. It was NOT published. The renderer now adds a full-subject landscape inset for wildlife, raises its captions, and slows the ticker. Corrected source was read back from its commit and matched (apart from final newline); one HTML document confirmed. Corrected export recording is underway. No final quality or publication claim yet.
