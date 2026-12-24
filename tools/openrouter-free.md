@@ -1,3 +1,11 @@
+## Verified integration update — 24 December 2026, 23:48 IST
+
+This update supersedes the earlier integration-status limitation below. The official API reference Try it / API playground exposes a bearer-token field; the vault injected the key there without revealing it. Two requests used only `openrouter/free`, no fallback and `plugins: []`. Both returned usage cost 0. The first exhausted a 150-token limit without final caption text; no draft from it was used. The second used a 500-token limit with reasoning disabled/excluded and returned final captions with finish_reason stop; independent outcome verification passed. Caption ideas “Is this source real?” and “Can we trust the link?” are usable drafts. “Source checked for accuracy” was rejected because it implies a completed verification that the research lead has not passed. No model response is evidence. No paid models, add-ons, top-ups or billing changes were used.
+
+Secure route: https://openrouter.ai/docs/api/api-reference/chat/create-a-chat-completion?playground=open . The key remains vault-only; never copy the generated authorization snippet to reports or Git. For later calls inspect the current form and inject through the vault again if needed.
+
+---
+
 # OpenRouter — free-only studio assistance
 
 24 December 2026. The owner-provided key is saved privately in the vault. Never put it in this repository, client-side source, reports, screenshots or chat. No API invocation has yet been verified.
