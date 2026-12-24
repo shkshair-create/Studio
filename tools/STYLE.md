@@ -1,5 +1,11 @@
 # Signal Desk — standing editorial style
 
+## CURRENT OVERRIDE — after mixed-script explainer,24December2026
+
+The Public mixed-script explainer https://youtube.com/shorts/9r16qpVk9b4 keeps its already-rendered intro and four-page structure. Every video made AFTER it uses **ONE FULL newspaper page**,not four pages,with **NO Urdu/Hinglish intro voice**. Start directly with English narration and a truthful hook in the first0–3seconds. The approved blank paper is on screen immediately and fills progressively: masthead,dateline,headline,article,source and relevant illustration. Keep the full page readable on mobile;limit script length or extend dwell rather than overcrowding or adding pages. No opening roll or interior roll/page sequence. Retain only the ending realistic roll-out.
+
+These latest owner instructions supersede ALL older four-page and saved8.32s-intro requirements below. Those sections document historical iterations,not current production requirements. Keep the existing intro asset for history;do not play it in future videos. Narration/word timings start at the beginning of each new video;verify the actual export has no intro audio. Preserve approved-paper background,Motion Pack elements,subtle licensed/original music and SFX,source attribution,$0 and no render binaries in Git.
+
 
 
 
