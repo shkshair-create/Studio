@@ -1,5 +1,34 @@
 ## Next-roundup research and asset check — 24 December 2026, 20:43 IST
 
+## Publication and research update — 24 December 2026, 21:28 IST
+
+PUBLIC: [Consumer Rights, Gaganyaan, Batteries and Gharials: Four Updates | Signal Desk](https://youtube.com/shorts/ylQIOeo-YZw). Corrected 151-second English export reviewed end to end; Public confirmed. These four angles are now used, not unproduced backlog. Details: [production report](2026-12-24-four-boundaries-production.md).
+
+### NEW — NH65 six-laning approved, not opened
+Collected 24 December 2026, 21:28 IST. [Primary CCEA release, 24 Dec 15:20 IST](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2354579&lang=1&reg=3).
+Cabinet approved the 226.30-km Hyderabad–Vijayawada six-laning project at a capital cost of Rs 10,287.08 crore. The stated reduction from about 4.5 hours to 3 hours is an expected benefit, not an observed travel time on a completed project.
+Fit: clean, locally relevant transport explainer. Attribution: government approval and projections; no opening-date or guaranteed journey claim. Status: researched primary release; independent corroboration and media clearance pending.
+
+### NEW — Deep Ocean Mission: trial depth versus target depth
+Collected 24 December 2026, 21:28 IST. [MoES parliamentary-update release, 24 Dec 14:28 IST](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2354537&lang=1&reg=3).
+The ministry reports uncrewed 500-metre MATSYA trials in the Bay of Bengal in December 2026 with a steel personnel sphere. Crewed 500-metre trials and exploratory trials up to 6,000 metres appear in the Phase-II target column; the titanium hull is being fabricated.
+Fit: science explainer distinguishing achievement from ambition. Do not say people have already descended 6,000 metres. Status: primary release checked; trial footage/independent corroboration pending.
+
+### NEW — Weather monitoring: installed equipment and future plans differ
+Collected 24 December 2026, 21:28 IST. [MoES written-reply release, 24 Dec 14:26 IST](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2354536&lang=1&reg=3).
+The ministry distinguishes installed weather stations from planned additions under Mission Mausam. It says 12 X-band radars are being established, with Varanasi and Azamgarh already commissioned, and plans 46 AWS and 160 automatic rain gauges across 20 cities.
+Fit: public-service weather infrastructure explainer. Not a live weather warning or promise of perfect forecasts. Preserve installed/planned distinction. Status: primary release checked; annexure available; corroboration/media clearance pending.
+
+### NEW — Odisha freight rail: approval, not operating lines
+Collected 24 December 2026, 21:28 IST. [CCEA release, 24 Dec](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2354574&lang=1&reg=3).
+Cabinet approved two Odisha rail projects totalling about 163 km and Rs 11,220 crore under PPP/Hybrid Annuity Model. The Budhapank–Luburi and Balaram–Putagadia–Tentuloi corridors are intended to improve Talcher coalfield freight connectivity.
+Fit: infrastructure and logistics explainer, with environmental claims explicitly attributed rather than endorsed. Not a passenger-service launch or completed construction. Status: primary release checked; corroboration/media clearance pending.
+
+Research note: these names were checked against the existing queue and were not present. Four official releases are leads with attributed facts, not evidence of virality or independently verified project outcomes. No new video rendered from these entries yet. Text/links only; no media added to Git.
+
+---
+
+
 Consumer Day publisher https://www.youtube.com/watch?v=WOEbA4h3c6s now reports stream ended (2:20:02), 1,207 views in this snapshot, and theme Technology Enabled Consumer Protection: Safe Products and Smart Governance. This supersedes the morning upcoming/offline status. Metadata only: no completed speech, new law, launched service or outcome independently verified; no source video downloaded/reused. Single view count is not virality or growth evidence.
 
 ISRO source footage: https://www.isro.gov.in/media_isro/video/VID_20261220_WA0005.webm saved to task only and reviewed end to end. Shows three orange floats inflating on a stationary test apparatus, no flight/crew footage; Gaganyaan mark visible. Source page lists 19 seconds, reviewer rounds about20 seconds. Reproduction policy https://www.isro.gov.in/ISRO_HINDI/Copyright_Policy.html permits accurate non-misleading reuse with prominent source acknowledgment, excluding specially marked third-party material. No third-party copyright marking identified in this clip. Preserve full apparatus and credit ISRO; do not imply crewed flight, launch or independent safety certification. Local task asset, not Git-tree binary.
