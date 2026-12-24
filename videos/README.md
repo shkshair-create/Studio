@@ -97,3 +97,15 @@ Release backup: https://github.com/shkshair-create/Studio/releases/download/stud
 - Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mathematics-day.webm
 - Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-mathematics-day-english.mp3
 - $0; no video/audio export in Git. Daily TTS usage2903/3000characters; do not evade quota. No unattended scheduler installed.
+
+## LFP processing explainer — Public,24December2026,05:54IST
+
+- Title: Battery Research: Faster Processing, Not Faster Charging | Signal Desk
+- YouTube: https://youtube.com/shorts/KvyVftKPdeQ
+- Public/not kids independently verified on persistent Studio record. News and politics;English(India);AI disclosure Yes;no paid promotion;multilingual description;checks:no issues found.
+- Correct original research: https://doi.org/10.1016/j.est.2026.124278 ; official https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2353309&lang=2&reg=48 . About1h versus17h cathode-material processing and reported200g batch,not faster EV charging or commercial-readiness proof. Earlier IOP citation withdrawn before production.
+- Final export42.11s,1080x1920,1167567bytes;full review confirmed corrected labels,intact intro/English,four progressive pages,complete-sentence dwell,no permanent clipping,no opening/interior roll,ending roll only. Initial39.11s stale-label candidate was rejected and never published.
+- English19.906s/120045bytes,TTSMaker Alfie788,free lawful commercial-use route,not Google. Saved8.32s Hinglish intro;quiet Motion Pack music/SFX fallback because chat music inaccessible;no music-collection save claimed.
+- Video release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing.webm
+- Audio release: https://github.com/shkshair-create/Studio/releases/download/studio-test-2026-12-23/signal-desk-lfp-processing-english.mp3
+- $0;no render binary in Git.
