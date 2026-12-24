@@ -1,6 +1,21 @@
 # Signal Desk — standing editorial style
 
-## CURRENT OVERRIDE — after mixed-script explainer,24December2026
+## CURRENT OVERRIDE — premium gift-resource style, 24 December 2026
+
+New videos and all five reviewed backlog remakes use **NO paper/newspaper backgrounds**. This supersedes every older paper, page-fill and paper-roll direction below. Keep the old paper exports safe as backups, but remake Consumer Day, CAT normalisation, IBPS notices, capsule uprighting and supercomputing using the premium gift resources before publication.
+
+Use the owner’s sites AS-IS: https://shkshair-create.github.io/signal-desk-motion-pack/ and https://app.hyv.me/a/4eendUnrnWWfoLLXsBWYIA/3d-typography-studio-news . Configure text, palettes, captions and exports through their controls; do not change, add or fix source-site files without separate owner go-ahead.
+
+Prefer restrained navy/teal/white broadcast backgrounds, clean high-contrast 3D headings and small source/lower-third panels over decorative clutter. No misleading BREAKING/LIVE/EXCLUSIVE labels on evergreen explainers. Hook visible within 0–3 seconds; direct English narration, NO intro voice; distinct reviewed narration segments; comfortable mobile-safe captions synced to the speech. Under 60 seconds,1080x1920 final export,small file,subtle licensed/original SFX and low music. No opening or ending paper animation in the no-paper design.
+
+Include relevant source images AND footage where rights permit. Government hosting alone is not proof of public-domain status: inspect the asset credit and reuse terms, preserve attribution, and label illustrative/archival/non-India footage explicitly. Never reuse others’ YouTube/social clips. If a particular story has no safely reusable event imagery, use clearly labeled licensed illustrative media and record that limitation rather than implying it depicts the event.
+
+At inspection the Motion Pack catalog exposes 732 downloadable files (83 templates,104 typography,180 backgrounds,172 elements,193 audio); the typography app displays8,748 style combinations and152 backgrounds. These are observed UI inventories,not independent originality/license certification or a verified3,000-file count. Review each selected asset and retain relevant notices.
+
+The typography tool’s current 9:16 export is720x1280; do not silently claim its native output is1080x1920. Integrate exported resources into the Studio’s1080x1920 compositor where needed; record any resampling. Keep production changes in Studio, not the gift sites. Review the final downloaded file end to end before publishing.
+
+
+## HISTORICAL OVERRIDE — after mixed-script explainer,24December2026
 
 The Public mixed-script explainer https://youtube.com/shorts/9r16qpVk9b4 keeps its already-rendered intro and four-page structure. Every video made AFTER it uses **ONE FULL newspaper page**,not four pages,with **NO Urdu/Hinglish intro voice**. Start directly with English narration and a truthful hook in the first0–3seconds. The approved blank paper is on screen immediately and fills progressively: masthead,dateline,headline,article,source and relevant illustration. Keep the full page readable on mobile;limit script length or extend dwell rather than overcrowding or adding pages. No opening roll or interior roll/page sequence. Retain only the ending realistic roll-out.
 
