@@ -1,3 +1,19 @@
+## Platform research additions — 24 December 2026, 23:48 IST
+
+### Winter-solstice hashtag: science context, not a new event claim
+Category candidate: Viral in TikTok. Platform evidence: TikTok Creative Center, United States, last 7 days, observed around 23:05 IST, showed #wintersolstice at 18.4K posts and 26.6M aggregate views. These are rounded hashtag totals, not unique viewers, a single video, India demand or measured growth.
+Summary: NASA explains that the Northern Hemisphere is most inclined away from the Sun at the December solstice; daylight then begins to lengthen. A second NASA article explains how the day/night boundary changes with seasonal orientation. This is established science background, not a newly discovered phenomenon or proof of a particular 2026 event time.
+Sources: [TikTok metrics](https://ads.tiktok.com/creative/creativeCenter/trends/hashtag?region=US&period=7); [NASA background](https://science.nasa.gov/earth/earth-observatory/winter-and-summer-solstice-6125/?utm_source=openai); [NASA satellite explanation](https://science.nasa.gov/earth/earth-observatory/seeing-equinoxes-and-solstices-from-space-52248/?utm_source=openai).
+Why it fits: clean educational explanation responding to observed platform interest, no religious celebration angle. Status: science context checked; 2026 event timing and licensed high-resolution media still pending. No video queued as publish-ready. NASA-hosted satellite images include EUMETSAT third-party data credit; do not assume every image is NASA public domain.
+
+### AI citation hallucinations: Cornell report, publisher check unresolved
+Category candidate: AI Viral / Viral on Other Platforms. Reddit r/science Top/day observation displayed approximately 1.1K score and 61 comments on the linked post, shown 23 hours old. Score is not views, reach, growth or platform-wide virality.
+Summary: Cornell University reports an audit of research citations and an association between increased unmatched references and the period of widespread LLM adoption. The institutional release also describes unequal attribution patterns. Treat the numerical estimates and interpretation as researchers’ findings, not proof every erroneous reference was AI-generated or a claim all AI outputs are false.
+Sources: [Reddit discussion](https://www.reddit.com/r/science/comments/1ys08cb/ai_sometimes_gives_credit_where_its_not_due_in/); [Cornell institutional report](https://news.cornell.edu/stories/2026/12/ai-sometimes-gives-credit-where-its-not-due-research-citations); [institutional press release on EurekAlert](https://www.eurekalert.org/news-releases/1156524); [publisher article](https://www.nature.com/articles/s41586-026-11457-9).
+Why it fits: clean AI-literacy story relevant to research and fact-checking. Status: HOLD quantitative/causal script pending original-paper check. The DOI linked in the release returned DOI Not Found; the direct Nature article returned Service Unavailable. This does not prove the paper is fake or unpublished. Do not silently replace these failures with a model-generated citation. No source media copied.
+
+---
+
 ## Next-roundup research and asset check — 24 December 2026, 20:43 IST
 
 ## Publication and research update — 24 December 2026, 21:28 IST
