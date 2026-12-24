@@ -361,3 +361,9 @@ Lok Sabha Unstarred Question 655, answered 23 December 2026, says EOS-05 launche
 Primary source: https://sansad.in/getFile/lsapps/loksabhaquestions/annex/189/AU655_cXTCKz.pdf?source=lsapps (PDF, pp. 1–2). Exact question number, answer date and launch date checked in the reply. Publication readiness: HOLD pending independent mission-page corroboration, current interest evidence, and separately verified rights/high-resolution footage. Do not imply radar imagery alone guarantees warning accuracy.
 
 Why it fits: clean Indian science/public-service explainer; a bounded distinction between observing a hazard and predicting its impact. No sensational claims, no security-sensitive operational detail. Do not duplicate the existing Mission Mausam equipment entry: that concerns a separate ministry/weather network.
+
+
+### EOS-05 corroboration alert — 25 December 2026, 00:31 IST
+Publication HOLD strengthened: the ISRO launch history and GSLV history name GSLV-F16/EOS-05 on 18 May 2025 and say the mission could not be accomplished because of a third-stage observation. This conflicts with the launch date stated in the parliamentary reply above. The conflict has NOT been resolved; do not narrate either as a newly confirmed successful EOS-05 launch or combine incompatible dates. Do not silently substitute another mission, assume a relaunch, or treat the later document as automatically overriding the mission agency.
+
+Sources read: https://www.isro.gov.in/Mission.html ; https://www.isro.gov.in/GSLV_Launchers.html (GSLV-F16 entry). Exact-identity/date reconciliation required before production.
