@@ -1,4 +1,4 @@
-DRAFT UPLOAD METADATA — NOT QUALITY APPROVAL
+QC PASSED FOR EXACT MASTER BELOW — NOT UPLOADED OR SCHEDULED
 
 Title: Why Winter Fog Forms | Hindi Explainer | Signal Desk
 
@@ -17,4 +17,9 @@ Audio: original synthesized newsroom music and brass-like fanfare, plus Hindi sy
 
 #Fog #WeatherScience #HindiExplainer #SignalDesk
 
-Intended slot: 25 December 2026, 7 PM India (13:30 UTC). NOT scheduled. API route unavailable; only offer the original-quality master download after complete final audio/visual QC. This single-topic explainer is not a News Roundups upload. Old videos untouched.
+Intended slot: 25 December 2026, 7 PM India (13:30 UTC). NOT scheduled. API route unavailable; original-quality master passed complete final audio/visual QC; manual upload/scheduling remains. This single-topic explainer is not a News Roundups upload. Old videos untouched.
+
+Master download: https://github.com/shkshair-create/Studio/releases/download/media-review-51774472016/signal-desk-HQ.mp4
+Duration: 142.333333 seconds. Size: 145867101 bytes. 1080x1920, 30 fps, H.264 High / AAC stereo 48 kHz.
+SHA256: 4a34ce4baa6165596a60dd97be4f3a3c8c13c759ff8b431c5f12c6c6b1675ae7
+Measured master: -16.22 LUFS integrated, -4.50 dBTP, 3.20 LU LRA. All 12 consecutive review chunks and full extracted audio checked internally. No owner preview sent.
