@@ -1,3 +1,9 @@
+## Latest owner overrides — 25 December 2026
+
+- From today’s 7 PM IST edition onward: HINDI narration/audio. English on-screen text, English captions and source cards stay unchanged. Preserve the approved A-to-Z segment structure, crimson/gold branding, fresh newsroom music bed and brass fanfare intro. This overrides earlier English-narration rules below.
+- Generate appropriate animated backgrounds per video at production time and use them directly in segments; no large clip library or separate clip deliveries. The newspaper repository remains the assets home. Its nine starter attachments are JPEG source stills, NOT animated videos; label generated illustrations honestly and do not imply eyewitness footage.
+- Never upscale low-resolution sources to pretend they are HD. Full-quality export and complete audio/visual/editorial QC remain mandatory. No owner video previews; upload directly only after QC. API tests must be explicitly UNLISTED. If the API route is unavailable, supply the final approved release-asset download link instead. Old videos remain untouched; $0 budget.
+
 ## Current operating rules — 24 December 2026 (supersedes conflicting rules below)
 
 - OLD UPLOADS ARE FROZEN: do not replace, unlist, edit, or backfill playlists on existing uploads, including 1a6H9tRNBv0 and ylQIOeo-YZw. Quality repairs apply to NEW videos only.
