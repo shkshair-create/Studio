@@ -57,7 +57,7 @@ jobs:
             const ext=path.extname(p).toLowerCase();
             const name='background-'+crypto.createHash('sha256').update(s.background).digest('hex').slice(0,12)+ext;
             await fs.copyFile(p,'render-assets/'+name);
-            s.media='/render-assets/'+name;s.kind=/\.(mp4|webm|mov)$/.test(ext)?'video':'image';
+            s.fit='native';s.media='/render-assets/'+name;s.kind=/\.(mp4|webm|mov)$/.test(ext)?'video':'image';
             s.credit='AI-GENERATED ILLUSTRATION | SIGNAL DESK';
             s.license='Owner-supplied generated asset, authorized for Signal Desk';
           }
@@ -119,4 +119,5 @@ jobs:
           YOUTUBE_UPLOAD_METADATA: ${{ inputs.youtube_upload }}
         run: |
           python3 -m pip install --quiet google-api-python-client==2.156.0 google-auth==2.37.0
+          python3 -m py_compile tools/youtube-upload.py
           python3 tools/youtube-upload.py
