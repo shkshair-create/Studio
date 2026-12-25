@@ -27,8 +27,7 @@ jobs:
               sf.write('output/' + voice + '.wav', np.concatenate(chunks), 24000, subtype='PCM_16')
           PY
           python /tmp/voice.py
-          printf '%s
-' 'INTERNAL HINDI VOICE TEST — NOT FOR PUBLICATION. Kokoro-82M Apache-2.0. Listen to complete samples before choosing a production voice. No YouTube upload.' > output/README.txt
+          echo 'INTERNAL HINDI VOICE TEST — NOT FOR PUBLICATION. Kokoro-82M Apache-2.0. Listen to complete samples before choosing a production voice. No YouTube upload.' > output/README.txt
       - name: Release internal review audio
         env:
           GH_TOKEN: ${{ github.token }}
