@@ -6,6 +6,10 @@ on:
         description: 'Public JSON manifest; blank runs a diagnostic only, never a publishable news video'
         type: string
         required: false
+      youtube_upload:
+        description: 'Optional JSON upload metadata; exact-byte QC required; blank never uploads'
+        type: string
+        required: false
 permissions:
   contents: write
   actions: read
@@ -17,6 +21,12 @@ jobs:
       MANIFEST: ${{ inputs.manifest }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch owner background library
+        uses: actions/checkout@v4
+        with:
+          repository: mohdsohailbaig786-lab/newspaper
+          path: background-library
+          persist-credentials: false
       - name: Install free render dependencies
         run: |
           npm install --no-save playwright@1.66.1
@@ -39,7 +49,19 @@ jobs:
           async function get(url,name){const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password||!allowed.includes(u.hostname))throw Error('Unapproved asset origin');const r=await fetch(url);if(!r.ok)throw Error('Asset HTTP '+r.status);const b=Buffer.from(await r.arrayBuffer());if(b.length>250000000)throw Error('Asset too large');let p='render-assets/'+name;await fs.writeFile(p,b);return {url:'/'+p,hash:crypto.createHash('sha256').update(b).digest('hex')};}
           if(m.diagnostic){const {execFileSync}=await import('node:child_process');for(let i=0;i<4;i++){const s=m.segments[i];execFileSync('espeak-ng',['-s','145','-w','render-assets/voice-'+i+'.wav','Diagnostic segment '+(i+1)+'. Clear narration and moving captions.']);await fs.writeFile('render-assets/media-'+i+'.svg','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><rect width="1080" height="1920" fill="'+['#174659','#34572b','#51346a','#5d3c17'][i]+'"/><circle cx="540" cy="700" r="420" fill="none" stroke="white" stroke-width="10"/><path d="M0 0L1080 1920M1080 0L0 1920" stroke="white" stroke-width="3"/></svg>');s.narration='/render-assets/voice-'+i+'.wav';s.media='/render-assets/media-'+i+'.svg';s.kind='image';s.captions=[{at:0,until:15,lines:['DIAGNOSTIC '+(i+1),'AUDIO AND MEDIA']}];}}
           if(m.diagnostic&&m.diagnostic_media){const {execFileSync}=await import('node:child_process');const a=await get(m.diagnostic_media,'motion-diagnostic.mp4');const p=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',a.url.slice(1)],{encoding:'utf8'}));const v=p.streams.find(x=>x.codec_type==='video');if(!v||v.width<1080||v.height<1920)throw Error('Diagnostic source is below portrait-cover resolution');await fs.writeFile(out+'/source-ffprobe.json',JSON.stringify(p,null,2));for(const s of m.segments){s.media=a.url;s.kind='video';s.credit='NASA SVS / SCIENTIFIC VISUALIZATION / DIAGNOSTIC ONLY';}}
-          let hashes=new Set();for(let i=0;i<m.segments.length;i++){const s=m.segments[i];if(s.media&&!m.diagnostic){s.media=(await get(s.media,'media-'+i)).url}if(s.narration&&!m.diagnostic){const a=await get(s.narration,'voice-'+i);if(hashes.has(a.hash))throw Error('Duplicate narration segments');hashes.add(a.hash);s.narration=a.url}if(!m.diagnostic&&(!s.license||!s.source||!s.credit||!s.media||!s.narration))throw Error('Incomplete licensed segment');}
+          // Explicit paths only: illustrative owner assets are never presented as event footage.
+          for (const s of m.segments) {
+            if (!s.background) continue;
+            const p=path.resolve('background-library',s.background);
+            if(!p.startsWith(path.resolve('background-library')+path.sep)||! /\.(jpg|jpeg|png|webp|mp4|webm|mov)$/i.test(p))throw Error('Invalid background path');
+            const ext=path.extname(p).toLowerCase();
+            const name='background-'+crypto.createHash('sha256').update(s.background).digest('hex').slice(0,12)+ext;
+            await fs.copyFile(p,'render-assets/'+name);
+            s.media='/render-assets/'+name;s.kind=/\.(mp4|webm|mov)$/.test(ext)?'video':'image';
+            s.credit='AI-GENERATED ILLUSTRATION | SIGNAL DESK';
+            s.license='Owner-supplied generated asset, authorized for Signal Desk';
+          }
+          let hashes=new Set();for(let i=0;i<m.segments.length;i++){const s=m.segments[i];if(s.media&&!m.diagnostic&&!s.background){s.media=(await get(s.media,'media-'+i)).url}if(s.narration&&!m.diagnostic){const a=await get(s.narration,'voice-'+i);if(hashes.has(a.hash))throw Error('Duplicate narration segments');hashes.add(a.hash);s.narration=a.url}if(!m.diagnostic&&(!s.license||!s.source||!s.credit||!s.media||!s.narration))throw Error('Incomplete licensed segment');}
           if(m.music)m.music=(await get(m.music,'music')).url;
           const root=process.cwd();const server=http.createServer(async(req,res)=>{try{let p=path.resolve(root,'.'+decodeURIComponent(req.url.split('?')[0]));if(!p.startsWith(root+path.sep))throw Error('path');let b=await fs.readFile(p);res.setHeader('Content-Type',p.endsWith('.html')?'text/html':p.endsWith('.svg')?'image/svg+xml':p.endsWith('.wav')?'audio/wav':p.endsWith('.woff2')?'font/woff2':'application/octet-stream');res.end(b)}catch{res.writeHead(404);res.end()}});await new Promise(r=>server.listen(8765,'127.0.0.1',r));
           const browser=await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required','--disable-dev-shm-usage']});const page=await browser.newPage({viewport:{width:1200,height:2100},deviceScaleFactor:1,acceptDownloads:true});let errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:8765/tools/media-offline.html');const info=await page.evaluate(m=>window.prepare(m),m);await fs.writeFile(out+'/prepared.json',JSON.stringify({diagnostic:!!m.diagnostic,mode:'deterministic-frame-seek',...info},null,2));
@@ -85,3 +107,16 @@ jobs:
 
 
           
+
+      - name: Optional guarded resumable YouTube upload from release
+        if: ${{ inputs.youtube_upload != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_OAUTH_JSON: ${{ secrets.YOUTUBE_OAUTH_JSON }}
+          YOUTUBE_CHANNEL_ID: ${{ vars.YOUTUBE_CHANNEL_ID }}
+          YOUTUBE_UNLISTED_TEST_PASSED: ${{ vars.YOUTUBE_UNLISTED_TEST_PASSED }}
+          YOUTUBE_ROUNDUPS_PLAYLIST_ID: ${{ vars.YOUTUBE_ROUNDUPS_PLAYLIST_ID }}
+          YOUTUBE_UPLOAD_METADATA: ${{ inputs.youtube_upload }}
+        run: |
+          python3 -m pip install --quiet google-api-python-client==2.156.0 google-auth==2.37.0
+          python3 tools/youtube-upload.py
