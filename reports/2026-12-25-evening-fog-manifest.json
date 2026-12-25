@@ -1,0 +1,161 @@
+{
+  "diagnostic": false,
+  "hook": "FOG: THE FACTS",
+  "ticker": "SIGNAL DESK | 25 DEC 2026 | HINDI AUDIO / ENGLISH CAPTIONS | SCIENCE EXPLAINER, NOT A LIVE ALERT | GENERATED VISUALS, NOT EVENT FOOTAGE |",
+  "music": "https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/newsroom-fanfare.wav",
+  "musicGain": 0.2,
+  "segments": [
+    {
+      "label": "A | THE HEADLINE",
+      "headline": "Fog: what is happening near the ground?",
+      "source": "Telangana Today / IANS, 25 Dec; Met Office: Fog",
+      "credit": "GENERATED ILLUSTRATION / SCHEMATIC, NOT TO SCALE",
+      "license": "Owner-supplied generated image at native pixels; original per-video schematic animation and music; no external footage",
+      "kind": "video",
+      "media": "https://github.com/shkshair-create/Studio/releases/download/fog-schematic-2026-12-25/animation-0.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/voice-0.wav",
+      "captions": [
+        {
+          "at": 0,
+          "until": 10.8,
+          "lines": [
+            "FOG IN THE NEWS",
+            "25 DECEMBER 2026"
+          ]
+        },
+        {
+          "at": 10.8,
+          "until": 18.2,
+          "lines": [
+            "NOT A LIVE ALERT",
+            "SCIENCE EXPLAINER"
+          ]
+        },
+        {
+          "at": 18.2,
+          "until": 31.375,
+          "lines": [
+            "TINY WATER DROPLETS",
+            "LOWER VISIBILITY"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B | THE SCIENCE",
+      "headline": "Why clear winter nights can turn foggy",
+      "source": "Met Office: Radiation fog",
+      "credit": "GENERATED ILLUSTRATION / SCHEMATIC, NOT TO SCALE",
+      "license": "Owner-supplied generated image at native pixels; original per-video schematic animation and music; no external footage",
+      "kind": "video",
+      "media": "https://github.com/shkshair-create/Studio/releases/download/fog-schematic-2026-12-25/animation-1.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/voice-1.wav",
+      "captions": [
+        {
+          "at": 0,
+          "until": 9.5,
+          "lines": [
+            "CLEAR, CALM NIGHT",
+            "GROUND LOSES HEAT"
+          ]
+        },
+        {
+          "at": 9.5,
+          "until": 15.8,
+          "lines": [
+            "NEAR-SURFACE AIR COOLS",
+            "MOISTURE CONDENSES"
+          ]
+        },
+        {
+          "at": 15.8,
+          "until": 31.745,
+          "lines": [
+            "RADIATION FOG",
+            "ONE TYPE, NOT ALL"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "C | THE LOCAL LIMITS",
+      "headline": "Why sunrise does not guarantee clear roads",
+      "source": "Met Office: Fog types and formation",
+      "credit": "GENERATED ILLUSTRATION / SCHEMATIC, NOT TO SCALE",
+      "license": "Owner-supplied generated image at native pixels; original per-video schematic animation and music; no external footage",
+      "kind": "video",
+      "media": "https://github.com/shkshair-create/Studio/releases/download/fog-schematic-2026-12-25/animation-2.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/voice-2.wav",
+      "captions": [
+        {
+          "at": 0,
+          "until": 13.4,
+          "lines": [
+            "SUNRISE IS NOT",
+            "AN INSTANT CLEARANCE"
+          ]
+        },
+        {
+          "at": 13.4,
+          "until": 19.8,
+          "lines": [
+            "VALLEYS CAN",
+            "HOLD COLD AIR"
+          ]
+        },
+        {
+          "at": 19.8,
+          "until": 33.8,
+          "lines": [
+            "WARM, MOIST AIR",
+            "OVER A COLD SURFACE"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "D TO Z | THE TAKEAWAY",
+      "headline": "Low visibility: practical travel checks",
+      "source": "US National Weather Service: Fog safety",
+      "credit": "GENERATED ILLUSTRATION / SCHEMATIC, NOT TO SCALE",
+      "license": "Owner-supplied generated image at native pixels; original per-video schematic animation and music; no external footage",
+      "kind": "video",
+      "media": "https://github.com/shkshair-create/Studio/releases/download/fog-schematic-2026-12-25/animation-3.mp4",
+      "narration": "https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/voice-3.wav",
+      "captions": [
+        {
+          "at": 0,
+          "until": 7.8,
+          "lines": [
+            "SLOW DOWN",
+            "LEAVE MORE DISTANCE"
+          ]
+        },
+        {
+          "at": 7.8,
+          "until": 17.8,
+          "lines": [
+            "LOW BEAMS",
+            "NOT HIGH BEAMS"
+          ]
+        },
+        {
+          "at": 17.8,
+          "until": 30.7,
+          "lines": [
+            "CHECK LOCAL ALERTS",
+            "CHECK YOUR OPERATOR"
+          ]
+        },
+        {
+          "at": 30.7,
+          "until": 37.895,
+          "lines": [
+            "GENERATED VISUALS",
+            "NOT EVENT FOOTAGE"
+          ]
+        }
+      ]
+    }
+  ]
+}
