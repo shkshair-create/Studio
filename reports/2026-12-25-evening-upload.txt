@@ -1,0 +1,20 @@
+DRAFT UPLOAD METADATA — NOT QUALITY APPROVAL
+
+Title: Why Winter Fog Forms | Hindi Explainer | Signal Desk
+
+Description:
+Why can a clear winter night turn into a foggy morning? This Signal Desk explainer covers tiny water droplets, radiation fog, local conditions and practical low-visibility travel checks. Hindi narration with English on-screen captions.
+
+Context checked 25 December 2026: Rajasthan fog reporting. This is a science explainer, NOT a live weather warning or live train/flight update. Check local official alerts and your transport operator before travel.
+
+Sources:
+https://telanganatoday.com/fog-grips-rajasthan-rain-alerts-issued
+https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/fog
+https://www.weather.gov/safety/fog-driving
+
+Visual disclosure: owner-supplied AI-generated illustrations with original per-video schematic animation, not to scale and not eyewitness/event footage. Images remain at native pixels within the full-resolution composition. No third-party news clips were copied.
+Audio: original synthesized newsroom music and brass-like fanfare, plus Hindi synthetic narration generated with Kokoro-82M (Apache-2.0): https://huggingface.co/hexgrad/Kokoro-82M
+
+#Fog #WeatherScience #HindiExplainer #SignalDesk
+
+Intended slot: 25 December 2026, 7 PM India (13:30 UTC). NOT scheduled. API route unavailable; only offer the original-quality master download after complete final audio/visual QC. This single-topic explainer is not a News Roundups upload. Old videos untouched.
