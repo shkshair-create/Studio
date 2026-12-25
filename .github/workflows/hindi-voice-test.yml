@@ -1,0 +1,36 @@
+name: Hindi narration quality test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install 'kokoro==0.9.4' soundfile
+      - name: Generate internal Hindi sample
+        run: |
+          mkdir -p output
+          cat > /tmp/voice.py <<'PY'
+          import numpy as np
+          import soundfile as sf
+          from kokoro import KPipeline
+          p = KPipeline(lang_code='h', repo_id='hexgrad/Kokoro-82M', device='cpu')
+          text = 'यह सिग्नल डेस्क का आंतरिक ध्वनि परीक्षण है। आज की मुख्य खबर को समझने से पहले, तथ्यों और मूल स्रोतों की जाँच ज़रूरी है। नदियों की सुरक्षा, स्वच्छ हवा और नई तकनीक का असर हमारे रोज़मर्रा के जीवन पर पड़ता है। पूरी जानकारी के लिए स्रोत देखें।'
+          for voice in ['hm_omega', 'hf_alpha']:
+              chunks = [np.asarray(audio) for _, _, audio in p(text, voice=voice, speed=1.0)]
+              sf.write('output/' + voice + '.wav', np.concatenate(chunks), 24000, subtype='PCM_16')
+          PY
+          python /tmp/voice.py
+          printf '%s
+' 'INTERNAL HINDI VOICE TEST — NOT FOR PUBLICATION. Kokoro-82M Apache-2.0. Listen to complete samples before choosing a production voice. No YouTube upload.' > output/README.txt
+      - name: Release internal review audio
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "hindi-voice-test-${{ github.run_id }}" output/* --title "Internal Hindi voice test" --notes "Diagnostic only; not editorially or audibly approved. No YouTube upload."
