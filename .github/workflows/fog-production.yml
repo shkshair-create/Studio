@@ -28,16 +28,22 @@ jobs:
           from PIL import Image,ImageDraw,ImageFilter
           from kokoro import KPipeline
           out=Path('output');out.mkdir(exist_ok=True)
-          texts=json.loads("[\"सुबह सड़क अचानक सफेद दीवार जैसी क्यों दिखने लगती है? आज पच्चीस दिसंबर को राजस्थान में घने कोहरे की खबरें आई हैं। लेकिन यह वीडियो किसी शहर का ताज़ा अलर्ट नहीं, कोहरे को समझने की गाइड है। कोहरा ज़मीन के पास तैरती पानी की बहुत छोटी बूंदों से बनता है। ये बूंदें रोशनी बिखेरती हैं और सामने की चीज़ें देखना मुश्किल हो जाता है।\",\"सर्दियों की साफ और शांत रात में ज़मीन अपनी गर्मी खो सकती है। इससे उसके पास की हवा ठंडी होती है। जब हवा में मौजूद नमी बूंदों में बदलती है, तो एक तरह का कोहरा बन सकता है। इसे रेडिएशन फॉग कहते हैं। नाम में रेडिएशन का मतलब यहां ज़मीन से गर्मी का बाहर निकलना है, कोई परमाणु घटना नहीं। हर कोहरा इसी तरीके से नहीं बनता।\",\"सुबह सूरज निकलने पर भी कोहरा तुरंत हटेगा, यह तय नहीं है। ज़मीन गर्म होने से रेडिएशन फॉग अक्सर छंटता है, लेकिन स्थानीय हालात मायने रखते हैं। घाटियों में ठंडी हवा जमा हो सकती है और कोहरा लंबे समय तक टिक सकता है। गर्म नम हवा किसी ठंडी सतह के ऊपर पहुंचे, तो दूसरे तरीके से भी कोहरा बनता है। इसलिए एक जगह का वीडियो पूरे इलाके का मौसम नहीं बताता।\",\"अगर कोहरे में गाड़ी चलाना ज़रूरी हो, तो रफ्तार कम रखें और आगे की गाड़ी से ज्यादा दूरी बनाएं। लो बीम हेडलाइट इस्तेमाल करें। हाई बीम की चमक बूंदों से लौटकर सामने देखना और मुश्किल कर सकती है। सफर से पहले स्थानीय मौसम चेतावनी और अपनी ट्रेन या उड़ान की स्थिति अलग से जांचें। ये सामान्य सावधानियां हैं, लाइव यात्रा अपडेट नहीं। स्क्रीन पर दिख रहे दृश्य बनाए गए चित्र और एनीमेशन हैं, मौके की रिकॉर्डिंग नहीं।\"]")
+          texts=json.loads("[\"सुबह सड़क अचानक सफेद दीवार जैसी क्यों दिखने लगती है? आज पच्चीस दिसंबर को राजस्थान में घने कोहरे की खबरें आई हैं। लेकिन यह वीडियो किसी शहर का ताज़ा अलर्ट नहीं, कोहरे की सरल जानकारी देता है। कोहरा ज़मीन के पास तैरती पानी की बहुत छोटी बूंदों से बनता है। ये बूंदें रोशनी बिखेरती हैं और सामने की चीज़ें देखना मुश्किल हो जाता है।\",\"सर्दियों की साफ और शांत रात में ज़मीन अपनी गर्मी खो सकती है। इससे उसके पास की हवा ठंडी होती है। जब हवा में मौजूद नमी बूंदों में बदलती है, तो एक तरह का कोहरा बन सकता है। इसे रेडिएशन फॉग कहते हैं। नाम में रेडिएशन का मतलब यहां ज़मीन से गर्मी का बाहर निकलना है, कोई परमाणु घटना नहीं। हर कोहरा इसी तरीके से नहीं बनता।\",\"सुबह सूरज निकलने पर भी कोहरा तुरंत हटेगा, यह तय नहीं है। ज़मीन गर्म होने से रेडिएशन फॉग अक्सर छंटता है, लेकिन स्थानीय हालात मायने रखते हैं। घाटियों में ठंडी हवा जमा हो सकती है और कोहरा लंबे समय तक टिक सकता है। गर्म नम हवा किसी ठंडी सतह के ऊपर पहुंचे, तो दूसरे तरीके से भी कोहरा बनता है। इसलिए एक जगह का वीडियो पूरे इलाके का मौसम नहीं बताता।\",\"अगर कोहरे में गाड़ी चलाना ज़रूरी हो, तो रफ्तार कम रखें और आगे की गाड़ी से ज्यादा दूरी बनाएं। लो बीम हेडलाइट इस्तेमाल करें। हाई बीम की चमक बूंदों से लौटकर सामने देखना और मुश्किल कर सकती है। सफर से पहले स्थानीय मौसम चेतावनी और अपनी ट्रेन या उड़ान की स्थिति अलग से जांचें। ये सामान्य सावधानियां हैं, लाइव यात्रा अपडेट नहीं। स्क्रीन पर दिख रहे दृश्य बनाए गए चित्र और एनीमेशन हैं, मौके की रिकॉर्डिंग नहीं।\"]")
           caps=json.loads("[[[\"FOG IN THE NEWS\",\"25 DECEMBER 2026\"],[\"NOT A LIVE ALERT\",\"SCIENCE EXPLAINER\"],[\"TINY WATER DROPLETS\",\"LOWER VISIBILITY\"]],[[\"CLEAR, CALM NIGHT\",\"GROUND LOSES HEAT\"],[\"NEAR-SURFACE AIR COOLS\",\"MOISTURE CONDENSES\"],[\"RADIATION FOG\",\"ONE TYPE, NOT ALL\"]],[[\"SUNRISE IS NOT\",\"AN INSTANT CLEARANCE\"],[\"VALLEYS CAN\",\"HOLD COLD AIR\"],[\"WARM, MOIST AIR\",\"OVER A COLD SURFACE\"]],[[\"SLOW DOWN\",\"LEAVE MORE DISTANCE\"],[\"LOW BEAMS\",\"NOT HIGH BEAMS\"],[\"CHECK LOCAL ALERTS\",\"CHECK YOUR OPERATOR\"],[\"GENERATED VISUALS\",\"NOT EVENT FOOTAGE\"]]]")
-          base='https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25/'
+          base='https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25-v2/'
           p=KPipeline(lang_code='h',repo_id='hexgrad/Kokoro-82M',device='cpu')
           durations=[]
           for i,text in enumerate(texts):
-              audio=np.concatenate([np.asarray(a) for _,_,a in p(text,voice='hf_alpha',speed=0.96)])
+              import re
+              parts=[]
+              for sentence in re.split(r'[।!?]+',text):
+                  if not sentence.strip(): continue
+                  parts.extend(np.asarray(a) for _,_,a in p(sentence.strip()+'।',voice='hf_alpha',speed=1.0))
+                  parts.append(np.zeros(2880,dtype=np.float32))
+              audio=np.concatenate(parts)
               sf.write(out/f'voice-{i}.wav',audio,24000,subtype='PCM_16');durations.append(len(audio)/24000)
           random.seed(25122026)
-          for i,num in enumerate([8,27,33,86]):
+          for i,num in []:
               img=Image.open(f'background-library/newspaper/newspaper-{num:03d}.jpg').convert('RGB')
               assert img.width<=1080 and img.height<=1920
               bg=Image.new('RGB',(1080,1920),'#1d0b10');bg.paste(img,((1080-img.width)//2,(1920-img.height)//2))
@@ -71,7 +77,7 @@ jobs:
           m={'diagnostic':False,'hook':'FOG: THE FACTS','ticker':'SIGNAL DESK | 25 DEC 2026 | HINDI AUDIO / ENGLISH CAPTIONS | SCIENCE EXPLAINER, NOT A LIVE ALERT | GENERATED VISUALS, NOT EVENT FOOTAGE |','music':base+'newsroom-fanfare.wav','musicGain':0.20,'segments':[]}
           for i,dur in enumerate(durations):
               n=len(caps[i]);cs=[{'at':round(j*dur/n,2),'until':round((j+1)*dur/n+.05,2),'lines':c} for j,c in enumerate(caps[i])]
-              m['segments'].append({'label':labels[i],'headline':heads[i],'source':sources[i],'credit':'AI-GENERATED ILLUSTRATION + ORIGINAL FOG ANIMATION','license':'Owner-supplied generated image; original procedural fog overlay and music; no external footage','kind':'video','media':base+f'clip-{i}.mp4','narration':base+f'voice-{i}.wav','captions':cs})
+              m['segments'].append({'label':labels[i],'headline':heads[i],'source':sources[i],'credit':'AI-GENERATED ILLUSTRATION + ORIGINAL FOG ANIMATION','license':'Owner-supplied generated image; original procedural fog overlay and music; no external footage','kind':'video','media':'https://github.com/shkshair-create/Studio/releases/download/fog-production-assets-2026-12-25/'+f'clip-{i}.mp4','narration':base+f'voice-{i}.wav','captions':cs})
           (out/'manifest.txt').write_text(json.dumps(m,ensure_ascii=False,indent=2))
           (out/'audio-duration.txt').write_text(json.dumps(durations))
           (out/'EDITORIAL-NOTES.txt').write_text('NOT YET QUALITY APPROVED. Hindi synthetic narration; English condensed captions. Images kept at native size; no enlargement. Original per-video fog animation and synthesized music/fanfare. Full final QC required. Sources: https://telanganatoday.com/fog-grips-rajasthan-rain-alerts-issued ; https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/fog ; https://www.weather.gov/safety/fog-driving . No YouTube upload. Voice model Apache-2.0: https://huggingface.co/hexgrad/Kokoro-82M')
@@ -82,4 +88,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create fog-production-assets-2026-12-25 output/* --title "Fog Hindi production assets - QC pending" --notes "Original per-video assets. Not a publishable video; no YouTube upload." --prerelease
+        run: gh release create fog-production-assets-2026-12-25-v2 output/* --title "Fog Hindi production assets - QC pending" --notes "Original per-video assets. Not a publishable video; no YouTube upload." --prerelease
