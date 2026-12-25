@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: 'Existing numeric media-review run ID'
+        description: 'Existing numeric media-review run ID; only new unpublished outputs'
         required: true
         type: string
 permissions:
@@ -11,23 +11,25 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     env:
       REVIEW_RUN: ${{ inputs.run_id }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Inspect existing export without re-rendering
+      - name: Inspect new export without re-rendering or uploading to YouTube
         shell: bash
         run: |
           [[ "$REVIEW_RUN" =~ ^[0-9]+$ ]] || exit 1
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; }
           mkdir audit
-          gh release download "media-review-$REVIEW_RUN" -p signal-desk-HQ.mp4 -p ffprobe.json -p source-ffprobe.json -D audit
-          cp audit/ffprobe.json audit/export-metadata.txt
-          cp audit/source-ffprobe.json audit/source-metadata.txt
-          for T in 3 4 5 6 10 15 20; do ffmpeg -v error -y -ss "$T" -i audit/signal-desk-HQ.mp4 -frames:v 1 -q:v 1 "audit/frame-$T.jpg"; done
-          ffmpeg -v error -ss 3 -t 4 -i audit/signal-desk-HQ.mp4 -vf 'crop=700:250:190:950,tblend=all_mode=difference,signalstats,metadata=print:file=audit/motion-region-difference.txt' -an -f null -
-          cat audit/export-metadata.txt
-          cat audit/source-metadata.txt
-          gh release upload "media-review-$REVIEW_RUN" audit/*.txt audit/frame-*.jpg
+          gh release download "media-review-$REVIEW_RUN" -p signal-desk-HQ.mp4 -p ffprobe.json -D audit
+          cp audit/ffprobe.json audit/audit-export-metadata.txt
+          sha256sum audit/signal-desk-HQ.mp4 > audit/SHA256.txt
+          ffmpeg -hide_banner -i audit/signal-desk-HQ.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=9:print_format=json -f null - 2> audit/audio-loudness.txt
+          ffmpeg -v error -y -i audit/signal-desk-HQ.mp4 -map 0:a -c:a libmp3lame -b:a 192k audit/full-audio-review.mp3
+          ffmpeg -v error -y -i audit/signal-desk-HQ.mp4 -vf 'fps=1/12,scale=270:480,tile=4x3' -frames:v 1 audit/full-contact-sheet.jpg
+          for T in 3 20 35 55 70 90 110 130 138; do ffmpeg -v error -y -ss "$T" -i audit/signal-desk-HQ.mp4 -frames:v 1 -q:v 1 "audit/audit-frame-$T.jpg"; done
+          cat audit/SHA256.txt
+          tail -n 20 audit/audio-loudness.txt
+          gh release upload "media-review-$REVIEW_RUN" audit/*.txt audit/*.jpg audit/*.mp3
