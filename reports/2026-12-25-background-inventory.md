@@ -1,0 +1,13 @@
+# Background inventory — 25 December 2026
+
+Home: https://github.com/mohdsohailbaig786-lab/newspaper/tree/main/newspaper
+
+92 original numbered JPEGs were visually inspected. This is a category/scene inventory, not an exact-byte identity check against every earlier chat attachment. Do not describe every scene as authenticated footage. Exact crocodilian species in 025 remains unverified.
+
+001 papers; 002 tied paperwork; 003 clippings wall; 004 printing press; 005 typewriter; 006 magnifier; 007 rocket/space; 008 weather; 009 cricket; 010 parliament; 011 AI; 012 stocks; 013 hospital; 014 exams; 015 environment/river; 016 expressway; 017 fighter jet; 018 courtroom/gavel; 019 agriculture; 020 earthquake; 021 solar; 022 metro; 023 cyber; 024 flood rescue; 025 crocodilian river scene (gharial identity unverified); 026 firefighters; 027 cold wave; 028 police; 029 science lab; 030 city skyline; 031 railway; 032 astronaut; 033 traffic; 034 petrol; 035 rupee; 036 airport; 037 election; 038 navy; 039 landslide; 040 tank; 041 factory; 042 satellite; 043 vaccine; 044 drought; 045 fishermen; 046 bank; 047 smartphone; 048 bazaar; 049 car launch; 050 university; 051 monsoon; 052 produce; 053 electricity; 054 gold; 055 studio; 056 social; 057 press microphones; 058 Instagram; 059 Facebook; 060 TikTok; 061 YouTube; 062 WhatsApp; 063 X; 064 Telegram; 065 jobs; 066 gaming; 067 news van; 068 studio; 069 camera; 070 control room; 071 drone; 072 parliament press; 073 rally; 074 rescue; 075 launch; 076 cricket; 077 hospital; 078 farmer; 079 students; 080 stock exchange; 081 court; 082 police; 083 railway crowd; 084 flood; 085 earthquake rescue; 086 traffic; 087 cutting machine; 088 press machine; 089 auto robots; 090 molten metal; 091 turbine; 092 metro construction.
+
+Paper/printing scenes: 001–006. Field illustrations: 007–054. Platform styles: 056–066. News-scene/photojournalistic-style illustrations: 067–086. Mechanical b-roll illustrations: 087–092. Texture tiling, exact source-file identity and authentic event provenance were not established.
+
+The nine supplied starter attachments are 512×512 JPEG stills, NOT playable animation files. They were saved honestly under clips/source-stills with a README: https://github.com/mohdsohailbaig786-lab/newspaper/tree/main/clips/source-stills . They must not be enlarged and passed off as full-HD video.
+
+Latest owner rule: generate suitable animation per video, use directly in segments; no large clip library or separate clip deliveries. The fog evening edition creates original schematic overlays using owner images at native pixels, and stores its temporary production clips as Studio release assets. No new assets repository was created.
