@@ -1,0 +1,74 @@
+name: Create fog schematic animations
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  animations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: mohdsohailbaig786-lab/newspaper
+          path: background-library
+          persist-credentials: false
+      - run: pip install pillow
+      - name: Create original full-resolution per-video animation
+        run: |
+          cat > /tmp/animate.py <<'PY'
+          from PIL import Image,ImageDraw,ImageFilter,ImageEnhance
+          import subprocess,math,random
+          from pathlib import Path
+          out=Path('output');out.mkdir(exist_ok=True)
+          random.seed(2526)
+          points=[(random.randint(90,990),random.randint(660,1300),random.randint(9,18),random.random()*6.28) for _ in range(48)]
+          for i,num in enumerate([27,27,33,86]):
+              src=Image.open(f'background-library/newspaper/newspaper-{num:03d}.jpg').convert('RGB')
+              bg=Image.new('RGB',(1080,1920),'#240910');bg.paste(src,((1080-src.width)//2,(1920-src.height)//2))
+              bg=ImageEnhance.Brightness(bg).enhance(.7).convert('RGBA')
+              haze=Image.new('RGBA',(1400,700));h=ImageDraw.Draw(haze)
+              for k in range(10):
+                  x=random.randint(-200,1100);y=random.randint(0,450);h.ellipse((x,y,x+650,y+220),fill=(230,237,240,random.randint(55,100)))
+              haze=haze.filter(ImageFilter.GaussianBlur(45))
+              enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','30','-i','-','-an','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',str(out/f'animation-{i}.mp4')],stdin=subprocess.PIPE)
+              for f in range(240):
+                  t=f/30;phase=2*math.pi*f/240
+                  frame=bg.copy();frame.alpha_composite(haze,(-160+round(150*math.sin(phase)),650))
+                  layer=Image.new('RGBA',frame.size);d=ImageDraw.Draw(layer)
+                  d.line((35,280,35,1720),fill=(240,191,80,160),width=3);d.line((1045,280,1045,1720),fill=(240,191,80,160),width=3)
+                  for xx,yy,r,p in points:
+                      x=xx+60*math.sin(phase+p);y=yy+25*math.cos(phase+p)
+                      d.ellipse((x-r,y-r,x+r,y+r),fill=(222,238,247,100),outline=(241,248,255,210),width=2)
+                  if i==0:
+                      for k in range(4):
+                          y=800+k*110;end=500+100*math.sin(phase+k)
+                          d.line((100,y,end,y+15),fill=(255,210,94,210),width=8)
+                          d.line((end,y+15,end+170,y-90),fill=(255,210,94,140),width=5)
+                          d.line((end,y+15,end+170,y+100),fill=(255,210,94,140),width=5)
+                  elif i==1:
+                      d.line((100,1330,980,1330),fill=(132,203,255,230),width=12)
+                      for k in range(6):
+                          x=170+k*145;rise=(t*80+k*35)%380;y=1320-rise
+                          d.line((x,y+80,x,y),fill=(255,155,90,210),width=6)
+                          d.polygon([(x,y-16),(x-12,y+8),(x+12,y+8)],fill=(255,155,90,210))
+                  elif i==2:
+                      d.line((100,1340,980,1340),fill=(130,208,255,240),width=14)
+                      for k in range(4):
+                          xx=90+(t*110+k*240)%900;y=900+k*55
+                          d.line((xx,y,xx+100,y),fill=(255,202,102,220),width=7)
+                          d.polygon([(xx+120,y),(xx+96,y-13),(xx+96,y+13)],fill=(255,202,102,220))
+                  else:
+                      pulse=round(60+20*math.sin(phase));d.polygon([(160,1170),(950,1280),(950,1040)],fill=(255,221,135,pulse))
+                      d.ellipse((125,1135,195,1205),fill=(255,235,164,240))
+                  frame=Image.alpha_composite(frame,layer);enc.stdin.write(frame.convert('RGB').tobytes())
+              enc.stdin.close();assert enc.wait()==0
+          (out/'README.txt').write_text('Original per-video explanatory schematic animations, not to scale and not event footage. Owner supplied generated images at native pixels, no enlargement. Moving droplets and arrows are conceptual diagrams, not measurements.')
+          
+          PY
+          python /tmp/animate.py
+      - name: Save outside Git tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create fog-schematic-2026-12-25 output/* --title "Original fog schematic backgrounds" --notes "Per-video animation assets. Not to scale, not event footage." --prerelease
