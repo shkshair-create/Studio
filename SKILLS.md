@@ -19,3 +19,5 @@
 - [Passive Reverse Engineering](PASSIVE-REVERSE-ENGINEERING.md) — read-only website, media and code inspection; [ffprobe docs](https://ffmpeg.org/ffprobe.html).
 
 - [Roman Urdu News Digest](ROMAN-URDU-NEWS-DIGEST.md) — public reporting via [Web Link Reader](WEB-LINK-READER.md); credit original publishers per item.
+
+- [News QR](NEWS-QR.md) — static public article QR via [goQR.me](https://goqr.me/api/).
