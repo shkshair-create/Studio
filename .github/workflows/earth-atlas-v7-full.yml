@@ -1,0 +1,102 @@
+name: Earth Atlas v7 full chapter 3
+on:
+  push:
+    branches: [earth-atlas-v7-full-ch03]
+    paths: ['.github/workflows/earth-atlas-v7-full.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools and load NASA imagery
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          npm install --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+          cd videos/atozgeography
+          curl -fLsS --retry 3 -o day.jpg https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/june/world.topo.bathy.200406.3x5400x2700.jpg
+          curl -fLsS --retry 3 -o night.jpg https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg
+      - name: Verify typography, motion and cues; capture segment
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          python3 -m http.server 8765 --directory videos/atozgeography &
+          mkdir frames
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+            const page=await browser.newPage({viewport:{width:1080,height:1920}});
+            const url='http://localhost:8765/earth-atlas-v7-full.html';
+            const open=async suffix=>{await page.goto(url+suffix);await page.waitForFunction(()=>window.renderReady||window.renderError);assert.equal(await page.evaluate(()=>window.renderError),undefined);};
+            await open('?style=1');
+            assert.equal(await page.locator('footer').getAttribute('data-style'),'1');
+            await open('?style=5');
+            const srt=fs.readFileSync('videos/atozgeography/ch03-en.srt','utf8');
+            assert.equal(await page.evaluate(()=>window.cueCount),srt.split('-->').length-1);
+            await page.evaluate(()=>drawFrame(9.5));
+            assert.match(await page.locator('footer').innerText(),/land/);
+            for(const t of [120,205,235,296]){
+              const frames=await page.evaluate(t=>{drawFrame(t);let a=document.querySelector('#objects').toDataURL();drawFrame(t+.6);return [a,document.querySelector('#objects').toDataURL()]},t);
+              assert.notEqual(...frames,'Motion overlay must change at '+t);
+            }
+            await page.evaluate(()=>drawFrame(343));
+            assert.equal(await page.locator('#end').isVisible(),true);
+            const i=Number(process.env.PART),from=i*1290,to=i===7?10380:from+1290;
+            for(let n=from;n<to;n++){
+              await page.evaluate(async t=>{drawFrame(t);await new Promise(requestAnimationFrame)},n/30);
+              await page.screenshot({path:'frames/'+String(n-from).padStart(4,'0')+'.jpg',type:'jpeg',quality:98});
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Encode compatible high-quality segment
+        run: ffmpeg -v error -framerate 30 -i frames/%04d.jpg -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -video_track_timescale 30000 "part-$PART.mp4"
+        env:
+          PART: ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: part-${{ matrix.part }}.mp4
+          retention-days: 5
+          compression-level: 0
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          merge-multiple: true
+          path: parts
+      - name: Stitch without re-encoding and attach original narration
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          curl -fLsS --retry 3 -o voice.mp3 https://github.com/shkshair-create/Studio/releases/download/atozgeography-ch03-narration-2026-12-26/geography-ch03-continents-oceans-2026-12-26.mp3
+          for i in {0..7}; do echo "file 'part-$i.mp4'"; done > parts/list.txt
+          ffmpeg -v error -f concat -safe 0 -i parts/list.txt -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart earth-atlas-v7-ch03-master.mp4
+          ffprobe -v error -show_streams -show_format -of json earth-atlas-v7-ch03-master.mp4 > probe.json
+          python -c 'import json; p=json.load(open("probe.json")); v,a=p["streams"]; assert (v["width"],v["height"],v["nb_frames"])==(1080,1920,"10380"),v; assert a["codec_type"]=="audio" and abs(float(p["format"]["duration"])-346)<3,p["format"]'
+          ffmpeg -v error -i earth-atlas-v7-ch03-master.mp4 -vf scale=360:640 -c:v libx264 -preset slow -b:v 300k -maxrate 360k -bufsize 600k -c:a aac -b:a 64k -movflags +faststart earth-atlas-v7-ch03-preview.mp4
+          ls -lh *.mp4
+      - name: Publish checked master and preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create earth-atlas-v7-ch03-full earth-atlas-v7-ch03-master.mp4 earth-atlas-v7-ch03-preview.mp4
+          --target "$GITHUB_SHA" --title 'AToZGeography — Continents & Oceans (Earth Atlas v7)'
+          --notes 'Full Urdu narration with animated English captions. NASA Blue Marble terrain and Black Marble night lights. Current paths, ship routes, seafloor profiles and tide amplitudes are illustrative, not navigation or forecasting data. No YouTube upload.'
