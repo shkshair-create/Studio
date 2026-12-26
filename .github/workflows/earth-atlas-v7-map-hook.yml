@@ -35,7 +35,7 @@ jobs:
               await page.goto(url+'?captions='+mode);
               await page.waitForFunction(()=>window.renderReady||window.renderError);
               const err=await page.evaluate(()=>window.renderError);if(err)throw Error(err);
-              await page.evaluate(()=>drawFrame(9.5));
+              await page.evaluate(()=>{for(const t of [0,.7,1.25,1.8,2.3,2.9,3.4,4,4.6,7,28.8])drawFrame(t);drawFrame(9.5);});
               if(await page.locator('footer').isVisible()!==Boolean(mode))throw Error('Caption toggle failed');
               if(mode && !(await page.locator('strong').textContent()).includes('land'))throw Error('Caption timing failed');
               if(!mode)for(const sel of ['header','footer','button','aside'])if(await page.locator(sel).isVisible())throw Error('Overlay visible: '+sel);
@@ -57,6 +57,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          gh release create earth-atlas-v7-map-hook earth-atlas-map-hook-30s.mp4 earth-atlas-map-hook-preview.mp4
-          --target "$GITHUB_SHA" --prerelease --title 'Earth Atlas v7 — Map montage demo'
-          --notes 'Original Urdu narration; captions disabled for this demo. Visual reference: approved v7 Earth Atlas. Terrain: NASA Blue Marble. Night lights: NASA Black Marble. No full video or YouTube upload.'
+          gh release create earth-atlas-v7-eight-map-hook earth-atlas-map-hook-30s.mp4 earth-atlas-map-hook-preview.mp4
+          --target "$GITHUB_SHA" --prerelease --title 'Earth Atlas v7 — Eight-map hook demo'
+          --notes 'Original Urdu narration; captions disabled for this demo. Eight distinct opening map shots before the smoke dive. Visual reference: approved v7 Earth Atlas. Terrain: NASA Blue Marble. Night lights: NASA Black Marble. No full video or YouTube upload.'
