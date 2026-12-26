@@ -27,3 +27,5 @@
 - [Video Style Blueprint](VIDEO-STYLE-BLUEPRINT.md) — video companion to [Passive Reverse Engineering](PASSIVE-REVERSE-ENGINEERING.md); [ffprobe reference](https://ffmpeg.org/ffprobe.html).
 
 - [Earth Atlas v7](videos/atozgeography/earth-atlas-v7.html) — Urdu narration–timed globe camera and optional bold English captions (enable with captions=1). Approved Earth Atlas v7 visual direction; imagery: NASA Earth Observatory Blue Marble and Black Marble. Render/test: [.github/workflows/earth-atlas-v7-demo.yml](.github/workflows/earth-atlas-v7-demo.yml).
+
+- [Earth Atlas v7 full chapter](videos/atozgeography/EARTH-ATLAS-V7-FULL.md) — timed English typography, narration-led camera moves, and animated map overlays. NASA Earth Observatory Blue Marble and Black Marble; Urdu narration and approved visual direction supplied by the owner.
