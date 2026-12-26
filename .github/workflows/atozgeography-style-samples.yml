@@ -1,0 +1,55 @@
+name: AToZGeography pass 2 style samples
+on:
+  push:
+    branches: [atozgeography-ch03-edit]
+    paths: ['.github/workflows/atozgeography-style-samples.yml']
+permissions:
+  contents: write
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg librsvg2-bin fonts-dejavu-core
+      - name: Render two motion directions
+        run: |
+          set -euo pipefail
+          ua='AToZGeography Studio (github.com/shkshair-create/Studio)'
+          curl -fsSL --retry 2 -o voice.mp3 'https://github.com/shkshair-create/Studio/releases/download/atozgeography-ch03-narration-2026-12-26/geography-ch03-continents-oceans-2026-12-26.mp3'
+          curl -fsSL --retry 2 -A "$ua" -o earth.jpg 'https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg'
+          curl -fsSL --retry 2 -A "$ua" -o world.svg 'https://commons.wikimedia.org/wiki/Special:FilePath/BlankMap-World.svg'
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          raw=Path('world.svg').read_text()
+          css='path {fill:#29465e!important;stroke:#29465e!important;stroke-width:0!important} circle {display:none!important} '
+          codes='za na bw zw zm mz ao cd cg ga gq cm ng bj tg gh ci lr sl gn gw sn gm mr ml bf ne td cf sd ss et er dj so ke ug rw bi tz mw sz ls mg eg ly tn dz ma'.split()
+          css+=','.join(f'.{c} path,path.{c},#{c} path,path#{c}' for c in codes)+' {fill:#44e4c3!important;stroke:#44e4c3!important}'
+          raw=raw.replace('</svg>','<style type="text/css">'+css+'</style></svg>')
+          Path('africa.svg').write_text(raw)
+          src=Path('videos/atozgeography/ch03-en.srt').read_text()
+          def sec(s):
+              h,m,t=s.strip().replace(',','.').split(':'); return int(h)*3600+int(m)*60+float(t)
+          def ass(t):
+              cs=round(t*100); h,cs=divmod(cs,360000); m,cs=divmod(cs,6000); s,cs=divmod(cs,100); return f'{h}:{m:02}:{s:02}.{cs:02}'
+          header='[Script Info]\nScriptType: v4.00+\nPlayResX: 540\nPlayResY: 960\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Words,DejaVu Sans,31,&H00FFFFFF,&H00FFFFFF,&H00121722,&H80050C18,-1,0,0,0,100,100,0,0,1,3,1,2,44,44,165,1\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'
+          for name,start in [('photo',0),('map',77)]:
+              out=[header]
+              for block in re.split(r'\n\s*\n',src.strip()):
+                  lines=block.splitlines()
+                  if len(lines)<3: continue
+                  a,b=map(sec,lines[1].split('-->'))
+                  if a<start+12 and b>start:
+                      text=' '.join(lines[2:]).replace('{','(').replace('}',')')
+                      out.append(f'Dialogue: 0,{ass(max(0,a-start))},{ass(min(12,b-start))},Words,,0,0,0,,{{\\fad(100,90)\\fscx91\\fscy91\\t(0,180,\\fscx100\\fscy100)}}{text}\n')
+              Path(name+'.ass').write_text(''.join(out))
+          PY
+          rsvg-convert -w 2200 -a africa.svg > africa.png
+          font=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
+          ffmpeg -v error -i earth.jpg -i voice.mp3 -vf "scale=1800:1800:force_original_aspect_ratio=increase,crop=1800:1800,zoompan=z='1.02+0.0012*on':x='iw/2-iw/zoom/2':y='ih*0.49-ih/zoom/2':d=360:s=540x960:fps=30,eq=contrast=1.15:brightness=-0.09:saturation=0.82,drawtext=fontfile=$font:text='THE BLUE PLANET':fontcolor=0x82ffe0:fontsize=43:x=(w-text_w)/2:y=127,ass=photo.ass" -map 0:v:0 -map 1:a:0 -t 12 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -movflags +faststart A-cinematic-earth.mp4
+          ffmpeg -v error -i africa.png -ss 77 -i voice.mp3 -vf "format=rgba,pad=2200:2200:(ow-iw)/2:(oh-ih)/2:color=0x071626,zoompan=z='1.05+0.0032*on':x='iw*0.53-iw/zoom/2':y='ih*0.52-ih/zoom/2':d=360:s=540x960:fps=30,drawtext=fontfile=$font:text='AFRICA':fontcolor=0x66ffe0:fontsize=68:x=(w-text_w)/2:y=130,ass=map.ass" -map 0:v:0 -map 1:a:0 -t 12 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -movflags +faststart B-map-zoom.mp4
+      - name: Publish samples only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create atozgeography-ch03-style-pass2 A-cinematic-earth.mp4 B-map-zoom.mp4 --target "$GITHUB_SHA" --prerelease --title 'AToZGeography — Pass 2 style samples' --notes 'Short direction tests only. Imagery: NASA/Apollo 17 Blue Marble; Wikimedia Commons BlankMap-World.svg. Full rebuild has not started.'
