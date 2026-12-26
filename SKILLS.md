@@ -3,3 +3,5 @@
 - [Paisa Card](PAISA.md) — date-stamped currency conversion estimates. Source: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api), CC0-1.0.
 
 - [JSON Field Picker](JSON-FIELD-PICKER.md) — bounded, offline field selection; inspired by [jqlang/jq](https://github.com/jqlang/jq).
+
+- [Web Link Reader](WEB-LINK-READER.md) — public HTTPS text only; inspired by [MCP Fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch).
