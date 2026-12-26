@@ -1,0 +1,64 @@
+name: AToZGeography chapter 3 master
+on:
+  push:
+    branches: [atozgeography-ch03-edit]
+    paths: ['.github/workflows/atozgeography-master.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free render tools
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg librsvg2-bin fonts-dejavu-core python3-pil
+      - name: Build map scenes and render master
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -o narration.mp3 'https://github.com/shkshair-create/Studio/releases/download/atozgeography-ch03-narration-2026-12-26/geography-ch03-continents-oceans-2026-12-26.mp3'
+          curl -fsSL --retry 2 -A 'AToZGeography Studio (github.com/shkshair-create/Studio)' -o world.svg 'https://commons.wikimedia.org/wiki/Special:FilePath/BlankMap-World.svg'
+          rsvg-convert -w 1000 -a world.svg > world.png
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter
+          import math
+          scene=[(0,'WHY EARTH LOOKS BLUE','LAND AND WATER',.5,.5),(32,'SEVEN CONTINENTS','A WORLD OF LANDMASSES',.48,.45),(65,'ASIA','THE LARGEST CONTINENT',.72,.31),(77,'AFRICA','ACROSS THE EQUATOR',.53,.51),(87,'AUSTRALIA','THE SMALLEST CONTINENT',.85,.74),(91,'ANTARCTICA','THE COLDEST CONTINENT',.52,.89),(99,'NORTH AND SOUTH','LAND VS WATER',.50,.29),(115,'OCEAN ROUTES','THE SEA CONNECTS US',.32,.46),(127,'FIVE OCEANS','ONE CONNECTED SYSTEM',.50,.55),(138,'PACIFIC OCEAN','THE LARGEST AND DEEPEST',.12,.49),(151,'MARIANA TRENCH','BENEATH THE PACIFIC',.89,.47),(168,'INDIAN OCEAN','WARM WATER AND MONSOONS',.67,.64),(177,'DEAD SEA','BELOW SEA LEVEL',.57,.40),(191,'OCEAN CURRENTS','HEAT MOVES AROUND EARTH',.34,.52),(224,'THE OCEAN FLOOR','RIDGES AND ABYSSAL PLAINS',.34,.53),(256,'CONTINENTAL SHELF','SHALLOW COASTAL WATERS',.38,.37),(284,'TIDES','THE MOON AND THE SUN',.52,.50),(314,'THE BLUE PLANET','CONTINENTS • OCEANS • TIDES',.49,.5),(337,'AToZGeography','WHICH OCEAN SHOULD WE EXPLORE NEXT?',0,0)]
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          world=Image.open('world.png').convert('RGBA')
+          entries=[]
+          for j,(start,title,deck,x,y) in enumerate(scene):
+              length=(scene[j+1][0] if j+1<len(scene) else 346)-start
+              for k in range(3):
+                  im=Image.new('RGBA',(1080,1920),'#071626')
+                  d=ImageDraw.Draw(im)
+                  d.rounded_rectangle((55,210,1025,1490),radius=62,fill='#102746',outline='#254668',width=3)
+                  d.text((540,390 if x else 745),title,font=ImageFont.truetype(font,49 if x else 72),anchor='mm',fill='white')
+                  d.text((540,475 if x else 875),deck,font=ImageFont.truetype(font,29),anchor='mm',fill='#7ae9ec')
+                  if x:
+                      m=world.resize((930,int(world.height*930/world.width)))
+                      top=780-m.height//2
+                      im.alpha_composite(m,(75,top))
+                      cx,cy=75+int(x*930),top+int(y*m.height)
+                      radius=42+k*14
+                      colors=['#18e0ff','#ffa95e','#71f4a8','#e7adff']
+                      color=colors[j%len(colors)]
+                      ring=(cx-radius,cy-radius,cx+radius,cy+radius)
+                      glow=Image.new('RGBA',im.size); ImageDraw.Draw(glow).ellipse(ring,outline=color,width=15)
+                      im.alpha_composite(glow.filter(ImageFilter.GaussianBlur(15)))
+                      ImageDraw.Draw(im).ellipse(ring,outline=color,width=5)
+                      ImageDraw.Draw(im).text((540,1280),'SCHEMATIC MAP • NOT A BORDER REFERENCE',font=ImageFont.truetype(font,22),anchor='mm',fill='#a1bdd0')
+                  else:
+                      d.text((540,960),'Tell us in the comments',font=ImageFont.truetype(font,35),anchor='mm',fill='white')
+                  fn=f'scene-{j:02}-{k}.png'; im.convert('RGB').save(fn)
+                  entries.extend([f"file '{fn}'",f'duration {length/3:.6f}'])
+          entries.append(f"file '{fn}'")
+          open('timeline.txt','w').write('\n'.join(entries)+'\n')
+          PY
+          ffmpeg -hide_banner -v error -f concat -safe 1 -i timeline.txt -i narration.mp3 -map 0:v:0 -map 1:a:0 -vf "fps=30,subtitles=videos/atozgeography/ch03-en.srt:force_style='Alignment=2,MarginV=54,FontSize=16,Outline=2'" -af apad -t 346 -c:v libx264 -preset slow -crf 13 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart atozgeography-ch03-master.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height:format=duration -of json atozgeography-ch03-master.mp4
+          ffmpeg -hide_banner -v error -i atozgeography-ch03-master.mp4 -t 18 -c:v libx264 -preset fast -crf 25 -vf scale=540:960 -c:a aac -movflags +faststart atozgeography-ch03-preview.mp4
+      - name: Publish master and playable preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create atozgeography-ch03-master-2026-12-26 atozgeography-ch03-master.mp4 atozgeography-ch03-preview.mp4 --target "$GITHUB_SHA" --prerelease --title 'AToZGeography — Continents & Oceans' --notes 'Vertical master with Urdu narration and English subtitles. Base map: https://commons.wikimedia.org/wiki/File:BlankMap-World.svg (public domain). Map highlights are schematic.'
