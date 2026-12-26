@@ -21,3 +21,5 @@
 - [Roman Urdu News Digest](ROMAN-URDU-NEWS-DIGEST.md) — public reporting via [Web Link Reader](WEB-LINK-READER.md); credit original publishers per item.
 
 - [News QR](NEWS-QR.md) — static public article QR via [goQR.me](https://goqr.me/api/).
+
+- [Namaz Card](NAMAZ-CARD.md) — [AlAdhan API](https://aladhan.com/prayer-times-api) and [terms](https://aladhan.com/credits-and-terms).
