@@ -1,0 +1,247 @@
+1
+00:00:00,000 --> 00:00:03,000
+From afar, Earth looks like a blue planet.
+
+2
+00:00:03,000 --> 00:00:09,000
+Water covers about 70% of Earth's surface.
+
+3
+00:00:09,000 --> 00:00:15,000
+The other 30% is land: continents, mountains, deserts and forests.
+
+4
+00:00:15,000 --> 00:00:22,000
+Earlier, we saw how moving plates shaped today's continents.
+
+5
+00:00:22,000 --> 00:00:29,000
+Now let's look at continents, oceans and tides.
+
+6
+00:00:29,000 --> 00:00:32,000
+Let's begin with a map of Earth.
+
+7
+00:00:32,000 --> 00:00:38,000
+Continents are Earth's large landmasses.
+
+8
+00:00:38,000 --> 00:00:48,000
+We usually name seven: Asia, Africa, North and South America, Antarctica, Europe and Australia.
+
+9
+00:00:48,000 --> 00:00:55,000
+Europe and Asia are sometimes grouped as Eurasia.
+
+10
+00:00:55,000 --> 00:00:58,000
+That's a difference in naming, not in the land itself.
+
+11
+00:00:58,000 --> 00:01:05,000
+Each continent has its own climates, wildlife and people.
+
+12
+00:01:05,000 --> 00:01:11,000
+Asia is the largest, with about a third of Earth's land.
+
+13
+00:01:11,000 --> 00:01:17,000
+It includes the Himalayas, the Gobi and some of the most populous countries.
+
+14
+00:01:17,000 --> 00:01:23,000
+Africa is second largest and straddles the equator.
+
+15
+00:01:23,000 --> 00:01:27,000
+It is home to the Sahara and the Nile.
+
+16
+00:01:27,000 --> 00:01:31,000
+Australia is the smallest continent.
+
+17
+00:01:31,000 --> 00:01:39,000
+Antarctica is the coldest and driest, with research stations but no permanent population.
+
+18
+00:01:39,000 --> 00:01:44,000
+Most land lies in the Northern Hemisphere.
+
+19
+00:01:44,000 --> 00:01:49,000
+The Southern Hemisphere is mostly water.
+
+20
+00:01:49,000 --> 00:01:55,000
+Vast oceans moderate temperature swings.
+
+21
+00:01:55,000 --> 00:01:59,000
+Oceans also connect the continents.
+
+22
+00:01:59,000 --> 00:02:07,000
+For centuries, sea routes have carried travelers and trade.
+
+23
+00:02:07,000 --> 00:02:09,000
+Now let's turn to the oceans.
+
+24
+00:02:09,000 --> 00:02:18,000
+There are five: Pacific, Atlantic, Indian, Southern and Arctic.
+
+25
+00:02:18,000 --> 00:02:22,000
+The Pacific is the largest and deepest.
+
+26
+00:02:22,000 --> 00:02:31,000
+It covers about a third of Earth's surface.
+
+27
+00:02:31,000 --> 00:02:36,000
+Beneath it lies the Mariana Trench.
+
+28
+00:02:36,000 --> 00:02:41,000
+Many organisms live in deep ocean waters.
+
+29
+00:02:41,000 --> 00:02:48,000
+The Pacific separates vast landmasses, and its floor changes over time.
+
+30
+00:02:48,000 --> 00:02:53,000
+The Indian Ocean is warm and influenced by monsoon winds.
+
+31
+00:02:53,000 --> 00:02:57,000
+Some places lie below sea level.
+
+32
+00:02:57,000 --> 00:03:07,000
+The Dead Sea's surface is more than 400 meters below sea level.
+
+33
+00:03:07,000 --> 00:03:11,000
+Its very salty water makes survival difficult for most organisms.
+
+34
+00:03:11,000 --> 00:03:15,000
+The ocean also acts as Earth's thermostat.
+
+35
+00:03:15,000 --> 00:03:22,000
+It absorbs and helps redistribute heat.
+
+36
+00:03:22,000 --> 00:03:29,000
+Warm and cold currents circulate around the globe.
+
+37
+00:03:29,000 --> 00:03:32,000
+This circulation affects seasons and rainfall.
+
+38
+00:03:32,000 --> 00:03:39,000
+Dissolved salts from rocks contribute to ocean salinity.
+
+39
+00:03:39,000 --> 00:03:44,000
+Land, ocean and air are connected.
+
+40
+00:03:44,000 --> 00:03:48,000
+Now let's descend where little light reaches.
+
+41
+00:03:48,000 --> 00:03:51,000
+The seafloor has mountains, valleys and plains.
+
+42
+00:03:51,000 --> 00:03:58,000
+The mid-ocean ridge system stretches for thousands of kilometers.
+
+43
+00:03:58,000 --> 00:04:05,000
+Most peaks are submerged; some rise above the sea as islands.
+
+44
+00:04:05,000 --> 00:04:10,000
+Vast, flat areas are called abyssal plains.
+
+45
+00:04:10,000 --> 00:04:16,000
+They are dark, cold and under intense pressure.
+
+46
+00:04:16,000 --> 00:04:20,000
+Near the coast lies the shallow continental shelf.
+
+47
+00:04:20,000 --> 00:04:25,000
+It is the submerged edge of a continent.
+
+48
+00:04:25,000 --> 00:04:30,000
+Some shallow shelf waters receive sunlight.
+
+49
+00:04:30,000 --> 00:04:38,000
+These waters can support rich marine life and productive fisheries.
+
+50
+00:04:38,000 --> 00:04:44,000
+Many fishing grounds lie over continental shelves.
+
+51
+00:04:44,000 --> 00:04:48,000
+Now let's look at tides.
+
+52
+00:04:48,000 --> 00:04:53,000
+Many coasts see two daily rises and falls in sea level.
+
+53
+00:04:53,000 --> 00:04:57,000
+The Moon's gravity is the main influence.
+
+54
+00:04:57,000 --> 00:05:02,000
+The Sun also contributes, but the Moon's tidal influence is greater.
+
+55
+00:05:02,000 --> 00:05:07,000
+At some coasts, sea level changes by several meters.
+
+56
+00:05:07,000 --> 00:05:14,000
+Tides shape shores and affect coastal life.
+
+57
+00:05:14,000 --> 00:05:16,000
+Let's recap.
+
+58
+00:05:16,000 --> 00:05:22,000
+About 70% of Earth is water, and we generally name seven continents.
+
+59
+00:05:22,000 --> 00:05:25,000
+The Pacific is the largest of five oceans.
+
+60
+00:05:25,000 --> 00:05:34,000
+The seafloor has ridges, and continental shelves support fisheries.
+
+61
+00:05:34,000 --> 00:05:37,000
+The Moon is the main driver of tides.
+
+62
+00:05:37,000 --> 00:05:46,000
+Next: Earth's highest mountains, from the Himalayas and Karakoram to the Andes and Alps.
