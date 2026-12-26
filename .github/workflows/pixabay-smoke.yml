@@ -1,0 +1,60 @@
+name: Pixabay smoke checks
+on:
+  push:
+    branches: [pixabay-media-skill]
+    paths: ['.github/workflows/pixabay-smoke.yml']
+permissions: {}
+concurrency: pixabay-smoke
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Offline fixtures, then one live call per endpoint
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.parse import urlencode, urlsplit, parse_qs
+          from urllib.request import build_opener, HTTPRedirectHandler
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          def check(kind, key, fetch):
+              path = '/api/' if kind == 'images' else '/api/videos/'
+              params = urlencode(dict(key=key, q='yellow flower', safesearch='true', per_page=3))
+              data = json.loads(fetch('https://pixabay.com' + path + '?' + params))
+              hits = data['hits']
+              field = 'webformatURL' if kind == 'images' else 'videos'
+              assert isinstance(hits, list) and 1 <= len(hits) <= 3
+              assert all(isinstance(h['id'], int) and isinstance(h[field], str if kind == 'images' else dict) and h[field] for h in hits)
+          def mock(kind):
+              def fetch(url):
+                  u = urlsplit(url)
+                  assert (u.scheme, u.netloc, u.path) == ('https', 'pixabay.com', '/api/' if kind == 'images' else '/api/videos/')
+                  assert parse_qs(u.query) == dict(key=['fixture'], q=['yellow flower'], safesearch=['true'], per_page=['3'])
+                  hit = {'id': 1, 'webformatURL': 'fixture'} if kind == 'images' else {'id': 2, 'videos': {'tiny': {}}}
+                  return json.dumps({'hits': [hit]})
+              return fetch
+          def live(url):
+              with build_opener(NoRedirect()).open(url, timeout=15) as response:
+                  return response.read(1000001)
+          kinds = ('images', 'videos')
+          try:
+              for kind in kinds:
+                  check(kind, 'fixture', mock(kind))
+          except Exception:
+              sys.exit('Offline fixtures failed')
+          print('Offline fixtures passed', flush=True)
+          key = os.environ.get('PIXABAY_API_KEY')
+          if not key:
+              sys.exit('Repository secret is not configured')
+          for kind in kinds:
+              try:
+                  check(kind, key, live)
+              except Exception as exc:
+                  code = getattr(exc, 'code', None)
+                  sys.exit(f'{kind}: failed' + (f' (HTTP {code})' if isinstance(code, int) else ''))
+              print(f'{kind}: passed', flush=True)
+          PY
