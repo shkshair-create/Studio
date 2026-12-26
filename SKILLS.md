@@ -13,3 +13,5 @@
 - [Padhai Quiz](PADHAI-QUIZ.md) — [Open Trivia DB](https://opentdb.com/api_config.php), CC BY-SA 4.0.
 
 - [Morning Brief](MORNING-BRIEF.md) — [Open-Meteo](https://open-meteo.com/en/pricing) and [Paisa Card](PAISA.md).
+
+- [Topic Research Card](TOPIC-RESEARCH-CARD.md) — evidence card using [Web Link Reader](WEB-LINK-READER.md), inspired by [MCP](https://github.com/modelcontextprotocol/servers).
