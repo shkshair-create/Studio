@@ -7,3 +7,5 @@
 - [Web Link Reader](WEB-LINK-READER.md) — public HTTPS text only; inspired by [MCP Fetch](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch).
 
 - [Local Memory Recall](LOCAL-MEMORY-RECALL.md) — read-only approved notes; inspired by [MCP Memory](https://github.com/modelcontextprotocol/servers/tree/main/src/memory).
+
+- [Kitab Finder](KITAB-FINDER.md) — book discovery via [Gutendex](https://github.com/garethbjohnson/gutendex) and [Open Library](https://openlibrary.org/dev/docs/api/search).
