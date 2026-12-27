@@ -1,0 +1,16 @@
+name: EMBER RIDGE career contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-career:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const award=(s,event)=>s.ids.includes(event.id)||!Number.isInteger(event.xp)||event.xp<0?s:{xp:s.xp+event.xp,ids:[...s.ids,event.id]};const unlock=(s,car)=>s.xp>=100&&car;
+          let s={xp:0,ids:[]};s=award(s,{id:'tutorial',xp:40});a(!unlock(s,true));s=award(s,{id:'qualifier',xp:60});a(unlock(s,true));a(!unlock(s,false));a.equal(award(s,{id:'qualifier',xp:60}),s);a.equal(award(s,{id:'bad',xp:-100}),s);
+          JS
