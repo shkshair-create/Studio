@@ -531,3 +531,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: text हिन्दी, voice Roman Urdu: a missed gate displays the Hindi caption and plays the matching Roman Urdu cue. If decoding fails after the user switches voice off, keep the caption and discard the old load. Common mistakes: restarting the race on switch, using locale labels as persisted IDs, concatenating grammar fragments, or letting stale asynchronous cues play. Edge cases: corrupt localStorage, unavailable fonts, missing fallback clips, and captions while voice is muted.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-localization.yml).
+
+## EMBER/RIDGE: Rival racing AI and difficulty
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Sample a lane corridor by arc length; define and validate separate center, inside and outside candidate lines. Precompute curvature and speed targets, then run a backward braking pass from corners. Select a line with lookahead clearance and a commitment timer so opponents do not zigzag.
+2. Give rivals the same acceleration, braking and grip limits as players. Use signed progress gap within the same validated route to tune pace. For an optional starter assist, cap a trailing rival at +4% pace target and taper to zero within 15 m; no boost in braking zones, near contact, at race start/finish, or where routes cannot be compared. Log effective assist and disable it in competitive time trials.
+3. Generate readable mistakes using seeded, rate-limited changes to brake point or line offset. Give weaker drivers longer corrections and fewer passing attempts, not random steering spikes. Set recovery to rejoin safely and avoid blind re-entry.
+4. Tune difficulty via authored profiles for reaction delay, braking conservatism, decision horizon and error cadence. Keep changes between races user-visible; avoid secretly adjusting physics. Evaluate several vehicles and track conditions with repeated seeds.
+5. Verify overtaking, side-by-side corner entry, alternate branches, lap wrap, wet grip, blocked lanes, restart and consistent replay. Record time gaps, contacts, oscillations and how often assist activates. Playtest fairness separately.
+
+Example: at 70 m behind on a clear straight a rival may target up to 1.04× its baseline pace but never exceed the shared vehicle limit. Common mistakes: boosting in corners, measuring Euclidean distance across hairpins, and imposing deterministic-perfect opponents on beginner mode. Edge cases: lapped cars, tied progress, disconnected route segments and zero-length spline intervals.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-rival-ai.yml).
