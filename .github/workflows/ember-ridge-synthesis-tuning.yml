@@ -1,0 +1,15 @@
+name: EMBER RIDGE synthesis-tuning contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-synthesis-tuning:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const firing=(rpm,n)=>Number.isFinite(rpm)&&rpm>=0&&n>0?rpm*n/120:0;const partials=(f,s,n)=>f>0?Array.from({length:n},(_,i)=>f*(i+1)).filter(x=>x<s*.45):[];const skid=(grounded,speed,slip,active)=>grounded&&speed>3&&(active?slip>.13:slip>.24);a.equal(firing(3000,4),100);a.equal(firing(NaN,4),0);a.deepEqual(partials(6000,48000,8),[6000,12000,18000]);a(!skid(false,20,.8,true));a(skid(true,20,.16,true));a(!skid(true,20,.16,false));
+          JS
