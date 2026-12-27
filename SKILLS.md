@@ -811,3 +811,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a rain tier may disable reflections and reduce particles but must preserve the next-gate arrow and wet-grip profile. Common mistakes: neon signs competing with signals, dust obscuring route borders, relying on color alone and changing grip with graphics quality. Edge cases: low sun beyond an urban canyon, tunnels, long straight reflections and transitions mid-replay.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-environment-themes.yml).
+
+## EMBER/RIDGE: Skid marks and tyre smoke systems
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Sample fixed-tick tyre contacts with position, normal, surface, grounded flag, wheel slip and speed. Start skid visuals above a calibrated threshold and release below a lower one. Clamp or drop invalid samples. Never emit from airborne wheels or by reading wheel spin alone.
+2. Lay bounded ribbon segments using contact normals and wheel width, separated by distance rather than frame count. Snap a new strip on teleport, contact loss, sharp normal resets or surface discontinuity. Offset only enough to prevent z-fighting without making the marks float. Store lifetime and material in a bounded ring per chunk.
+3. Emit pooled smoke from the contact patch with deterministic seed, wind and a capped rate proportional to slip and speed. Fade independently of emission so smoke drifts naturally after the slide; use fewer/lower-alpha particles on low-tier devices and prevent excessive overdraw. Map wet asphalt to spray and dirt to dust instead of uniform white smoke.
+4. Separate visual tier from scoring and physics. Cap bursts, age offscreen particles by tick, return buffers on reset, and release pooled handles on eviction. Compare equal race telemetry across tiers to confirm identical behavior and stable cue visibility.
+5. Inspect replay, airborne transitions, long donuts, rain, chunk crossings, reverse and low memory. Log per-wheel strip count, draw calls, overdraw and worst-case smoke frame cost. The fixture covers emission policy, spacing and fade only.
+
+Example: a brief contact loss after a curb forces a new strip; no ribbon spans the airborne gap. Common mistakes: emitting each render frame, leaving decals forever, spawning smoke in place, and hiding brake cues in dense VFX. Edge cases: zero-length normals, surface asset missing, teleport, exhausted decal ring and replay seek.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-skid-effects.yml).
