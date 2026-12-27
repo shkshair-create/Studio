@@ -1,0 +1,16 @@
+name: EMBER RIDGE pwa-offline contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-pwa-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const ready=(need,got)=>need.every(id=>got.get(id)===true);const activate=(old,next,need,got,racing)=>!racing&&ready(need,got)?next:old;const route=x=>x.method!=='GET'||!x.sameOrigin||x.personal||x.api?'network-only':x.nav?'shell':x.immutable?'cache-first':'network-only';
+          const need=['shell','track','mesh'];const incomplete=new Map([['shell',true],['track',true]]);a.equal(activate('v1','v2',need,incomplete,false),'v1');incomplete.set('mesh',true);a.equal(activate('v1','v2',need,incomplete,true),'v1');a.equal(activate('v1','v2',need,incomplete,false),'v2');const base={method:'GET',sameOrigin:true};a.equal(route({...base,nav:true}),'shell');a.equal(route({...base,immutable:true}),'cache-first');for(const bad of [{method:'POST'},{sameOrigin:false},{personal:true},{api:true}])a.equal(route({...base,immutable:true,...bad}),'network-only');
+          JS
