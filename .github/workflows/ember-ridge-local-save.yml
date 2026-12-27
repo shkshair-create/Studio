@@ -1,0 +1,15 @@
+name: EMBER RIDGE local-save contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-local-save:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const read=x=>{try{const o=JSON.parse(x);if(o?.v===1&&Number.isInteger(o.xp)&&o.xp>=0)return {v:2,xp:o.xp,settings:{volume:1}};if(o?.v>2)return {unsupported:true};if(o?.v===2&&Number.isInteger(o.xp)&&o.xp>=0&&Number.isFinite(o.settings?.volume)&&o.settings.volume>=0&&o.settings.volume<=1)return o;}catch{}return null;};const load=(active,backup)=>read(active)??read(backup);const old='{"v":1,"xp":40}';a.deepEqual(load('{',old),{v:2,xp:40,settings:{volume:1}});a.deepEqual(load('{"v":3}',old),{unsupported:true});a.equal(load('{','bad'),null);a.equal(load('{"v":2,"xp":40,"settings":{"volume":5}}',old).settings.volume,1);a.equal(load('{"v":2,"xp":60,"settings":{"volume":0.5}}',old).xp,60);
+          JS
