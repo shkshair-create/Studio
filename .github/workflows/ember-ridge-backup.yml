@@ -1,0 +1,64 @@
+name: Backup EMBER RIDGE snapshot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/ember-ridge-backup.yml']
+permissions:
+  contents: read
+concurrency:
+  group: studio-backup-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch and check public game snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -c core.hooksPath=/dev/null clone --no-checkout --depth 1 --single-branch --branch main https://github.com/shkshair-create/ember-ridge.git game
+          git -C game ls-tree -r --name-only -z HEAD | python3 -c 'import sys,re; sys.exit(any(re.search(rb"(^|/)(\.env(?:\.[^/]+)?|\.npmrc|\.netrc|credentials\.json|id_(?:rsa|ed25519)|[^/]+\.(?:pem|key|p12|pfx))$",p,re.I) and not p.endswith((b".example",b".sample",b".template")) for p in sys.stdin.buffer.read().split(b"\0")))' || { echo 'Snapshot blocked: candidate credential file.'; exit 1; }
+          pattern='-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(AKIA|ASIA)[A-Z0-9]{16}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9_-]{24,}|xox[baprs]-[A-Za-z0-9-]{10,}|(api[_-]?key|access[_-]?token|client[_-]?secret)[[:space:]"\x27]*[:=][[:space:]"\x27]+[A-Za-z0-9_+/=-]{20,}'
+          status=0
+          git -C game grep -a -i -E -q -e "$pattern" HEAD -- || status=$?
+          if [[ "$status" != 1 ]]; then
+            echo 'Snapshot blocked: potential credential or scan error.'
+            exit 1
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: shkshair-create/signal-desk-agent-backup
+          ref: main
+          token: ${{ secrets.BACKUP_TOKEN }}
+          path: backup
+      - name: Verify and refresh the game folder only
+        working-directory: backup
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --update-shallow --no-tags ../game HEAD
+          source_sha=$(git rev-parse FETCH_HEAD)
+          source_tree=$(git rev-parse FETCH_HEAD^{tree})
+          git rm -r --cached --ignore-unmatch -- ember-ridge-snapshot
+          git read-tree --prefix=ember-ridge-snapshot/ FETCH_HEAD
+          result_tree=$(git write-tree)
+          test "$(git rev-parse "$result_tree:ember-ridge-snapshot")" = "$source_tree"
+          while IFS= read -r -d '' path; do
+            [[ "$path" == ember-ridge-snapshot/* ]] || exit 1
+          done < <(git diff --cached --name-only -z --no-renames)
+          echo "Verified game snapshot for $source_sha"
+          if git diff --cached --quiet; then
+            echo 'Backup already matches ember-ridge main.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --no-verify -m "Refresh EMBER RIDGE snapshot ($source_sha)"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            git push --dry-run origin HEAD:refs/heads/main
+          else
+            git push origin HEAD:refs/heads/main
+          fi
