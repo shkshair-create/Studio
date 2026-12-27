@@ -1,0 +1,58 @@
+name: EMBER RIDGE modes and PWA acceptance
+on:
+  push:
+    branches: [ember-ridge-3d-modes-pwa]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run drift reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const f=(angle,kmh,chain,contact)=>contact||kmh<25||Math.abs(angle)<12||Math.abs(angle)>55?0:Math.round(Math.abs(angle)*kmh/100)*Math.min(4,1+Math.floor(chain/2));a.equal(f(30,60,0,false),18);a.equal(f(-30,60,8,false),72);a.equal(f(30,60,30,false),72);a.equal(f(8,80,4,false),0);a.equal(f(30,20,4,false),0);a.equal(f(30,60,4,true),0);
+          JS
+  jumps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run jumps reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const g=10,vy=5;const height=t=>vy*t-g*t*t/2;a.equal(height(.5),1.25);a.equal(height(1),0);const land=(previous,grounded,v)=>!previous&&grounded?(v>7?'hard':'clean'):'none';a.equal(land(false,true,5),'clean');a.equal(land(false,true,8),'hard');a.equal(land(true,true,8),'none');a.equal(land(false,false,8),'none');
+          JS
+  arcade_pursuit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run arcade_pursuit reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const step=(s,event)=>event==='tag'?{level:Math.min(3,s.level+1),safe:0}:event==='cooldown'&&s.level?(s.safe>=2?{level:0,safe:0}:{level:s.level,safe:s.safe+1}):s;let x=step({level:0,safe:0},'tag');a.deepEqual(x,{level:1,safe:0});x=step(step(x,'cooldown'),'cooldown');a.equal(x.level,1);a.equal(step(x,'cooldown').level,0);a.equal(step(x,'tag').safe,0);a.equal(step({level:3,safe:0},'tag').level,3);
+          JS
+  pwa_pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run pwa_pages reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const base=new URL('https://example.github.io/Studio/');const manifest={name:'EMBER/RIDGE',short_name:'EMBER',start_url:'./',scope:'./',display:'standalone',icons:[{src:'icons/192.png',sizes:'192x192'},{src:'icons/512.png',sizes:'512x512'}]};const url=p=>new URL(p,base).href;const files=['./','game.js','track.json',...manifest.icons.map(i=>i.src)];const cache=new Map(files.map(p=>[url(p),p]));a.equal(url(manifest.start_url),base.href);a.equal(manifest.display,'standalone');a.ok(manifest.icons.every(i=>cache.has(url(i.src))));const offline=p=>cache.get(url(p))??null;a.equal(offline('./'),'./');a.equal(offline('track.json'),'track.json');a.equal(offline('/game.js'),null);a.equal(offline('missing.js'),null);
+          JS
+  localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run localization reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const dict={'ur-Latn':{start:'Race shuru karo',pause:'Ruko'},hi:{start:'रेस शुरू करें',pause:'रुकें'}};const text=(locale,k)=>(dict[locale]??dict['ur-Latn'])[k]??k;a.deepEqual(Object.keys(dict.hi),Object.keys(dict['ur-Latn']));a.equal(text('hi','start'),'रेस शुरू करें');a.equal(text('ur-Latn','start'),'Race shuru karo');a.equal(text('other','pause'),'Ruko');a.equal(text('hi','missing'),'missing');
+          JS

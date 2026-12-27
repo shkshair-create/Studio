@@ -93,3 +93,13 @@ Studio originals. The [five-job workflow](.github/workflows/ember-ridge-gameplay
 - **Career and progression:** Record a unique result ID and award points once. Define cars and tracks as data-driven unlock thresholds; save progress with a versioned schema. Test duplicate completion, invalid rewards, and save/reload at unlock boundaries.
 - **Surface grip variety:** Assign asphalt, dirt and wet/puddle friction profiles per wheel contact. Smooth transitions as tires cross a boundary; keep particles and sound tied to contact without altering physics. Calibrate wet and dirt braking distances in-engine instead of treating example coefficients as final.
 - **3D game settings and pause:** Persist graphics presets and per-bus sound levels, validate stored values, and preserve mute. In a solo race, freeze simulation ticks, ghost playback and race timer while pause UI still accepts input; resume without a time jump. Keep online pause behavior separate.
+
+## EMBER/RIDGE — 3D modes, offline install and languages
+
+Studio originals. Run [five reference checks](.github/workflows/ember-ridge-modes-pwa.yml); these do not deploy the game or prove device installability.
+
+- **Drift scoring:** Measure signed slip angle relative to vehicle heading and horizontal velocity. Award at fixed ticks only within angle and speed windows; use hysteresis at boundaries, cap the combo and reset on impacts. Show provisional versus banked points separately. Test mirrored drifts and frame-rate independence.
+- **Stunts and jumps:** Derive launch from ramp geometry and vehicle momentum, simulate with fixed steps and count air time from takeoff until confirmed contact. Score landing once using speed along the ground normal and stability; distinguish hard and clean landings and test edge contacts.
+- **Fictional arcade pursuit:** Give game rivals a track-following AI and expose a capped wanted meter. Advance the meter from authored arena events; reset it on the game’s cooldown objective. Keep chase/fail/escape UI states deterministic and make retries clear.
+- **Installable offline 3D PWA:** Target only GitHub Pages. Build with project-relative URLs, a manifest with standalone display and 192/512 icons, and a scoped, versioned service worker. Precache the game shell, track and required assets on a first online visit. Test install and offline restart on actual devices from the Pages deployment before claiming support.
+- **Roman Urdu and Hindi:** Provide a persisted language switch for Roman Urdu (ur-Latn) and Hindi (hi). Keep shared keys and placeholders consistent, update the document language attribute, use Devanagari-capable fonts and verify narrow HUD layout. Keep UI strings outside gameplay state and define a fallback for missing keys.
