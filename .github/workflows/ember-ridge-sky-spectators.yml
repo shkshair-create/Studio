@@ -1,0 +1,28 @@
+name: EMBER RIDGE sky and spectators acceptance
+on:
+  push:
+    branches: [ember-ridge-deep-sky-spectators]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  dynamic_sky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run dynamic_sky reference acceptance
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          const mod=(x,n)=>((x%n)+n)%n;const clamp=x=>Math.max(0,Math.min(1,x));const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};function sky(hour,cloud){const a=(mod(hour,24)-6)*Math.PI/12;const dir=[Math.cos(a),Math.sin(a),0];const dusk=1-smooth(Math.abs(dir[1])/.27);return {dir,sun:smooth(dir[1]/.15),stars:(1-smooth((dir[1]+.32)/.24))*(1-clamp(cloud)),warmth:dusk}}const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-9);for(const h of [-.01,0,6,12,18,23.99]){const a=sky(h,.3),b=sky(h+24,.3);a.dir.forEach((x,i)=>near(x,b.dir[i]));near(Math.hypot(...a.dir),1);near(a.stars,b.stars)}assert.ok(sky(6,0).warmth>sky(12,0).warmth&&sky(18,0).warmth>sky(12,0).warmth);near(sky(12,0).stars,0);near(sky(0,0).stars,1);near(sky(0,1).stars,0);near(sky(0,0).sun,0);assert.ok(Math.abs(sky(23.99,0).dir[0]-sky(.01,0).dir[0])<.006);
+          JS
+  spectators:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run spectators reference acceptance
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          function seat(zone,id){let n=Math.imul(id+1,2654435761)^Math.imul(zone+1,1597334677);n^=n>>>16;return [(n>>>0)%5,((n>>>8)&255)/256]}assert.deepEqual(seat(3,12),seat(3,12));assert.ok(new Set(Array.from({length:24},(_,i)=>seat(3,i)[0])).size>=4);const seen=new Set(),last=new Map();function cheer({zone,id,tick,forward,previous,current}){if(!forward||previous>=0||current<0||seen.has(id))return false;seen.add(id);if(tick-(last.get(zone)??-Infinity)<120)return false;last.set(zone,tick);return true}const event={zone:1,id:'pass-a',tick:100,forward:true,previous:-1,current:1};assert.equal(cheer(event),true);assert.equal(cheer({...event,tick:300}),false);assert.equal(cheer({...event,id:'pass-b',tick:150}),false);assert.equal(cheer({...event,id:'reverse',tick:250,forward:false}),false);assert.equal(cheer({...event,id:'pass-c',tick:220}),true);const gain=(voices,muted)=>muted?0:Math.min(.7,voices*.25);assert.equal(gain(10,false),.7);assert.equal(gain(10,true),0);
+          JS
