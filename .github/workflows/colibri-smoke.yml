@@ -1,0 +1,58 @@
+name: Colibri CPU smoke
+on:
+  push:
+    branches: [test-colibri-local-backend]
+    paths: [.github/workflows/colibri-smoke.yml]
+permissions: {}
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Measure runner and test Colibri endpoint
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          df -B1 .; free -b
+          (while true; do awk '/MemTotal:/{t=$2}/MemAvailable:/{print t-$2}' /proc/meminfo | tr '\n' ' '; df -B1 --output=used . | tail -1; sleep 1; done) > samples &
+          mon=$!
+          trap 'kill "$mon" || true; sort -nr samples | head -1; sort -k2,2nr samples | head -1; head -1 samples; tail -30 server.log || true' EXIT
+          git clone --depth 1 https://github.com/JustVugg/colibri.git engine
+          git -C engine rev-parse HEAD
+          make -C engine qwen36 ARCH=native -j2
+          python3 - <<'PY'
+          import json,shutil,urllib.request,urllib.parse
+          repo='LiquidAI/LFM3-VL-2B-GGUF'
+          with urllib.request.urlopen('https://huggingface.co/api/models/'+repo+'?blobs=true',timeout=30) as r: m=json.load(r)
+          files=[(x['size'],x['rfilename']) for x in m['siblings'] if x.get('size') and 'mmproj' not in x['rfilename'].lower() and 'Q4_K_M' in x['rfilename'].upper() and x['rfilename'].endswith('.gguf')]
+          if not files: raise SystemExit('No documented LFM3-VL-2B Q4_K_M file found')
+          size,name=min(files); print(repo,m['sha'],name,size,flush=True)
+          ram=int(next(l.split()[1] for l in open('/proc/meminfo') if l.startswith('MemAvailable:')))*1024
+          if size+2**30 > shutil.disk_usage('.').free or size+2**31 > ram: raise SystemExit('Small 2B candidate did not fit conservative resource guard')
+          with urllib.request.urlopen('https://huggingface.co/'+repo+'/resolve/'+m['sha']+'/'+urllib.parse.quote(name),timeout=60) as r,open('model.gguf','wb') as f: shutil.copyfileobj(r,f)
+          PY
+          COLI_MODEL="$PWD/model.gguf" OMP_NUM_THREADS=4 engine/c/coli serve --host 127.0.0.1 --port 8000 --model-id smoke >server.log 2>&1 &
+          pid=$!
+          for i in {1..90}; do curl -fsS http://127.0.0.1:8000/v1/models && break; kill -0 "$pid"; sleep 2; done
+          python3 - <<'PY'
+          import json,time,urllib.request
+          def ask(prompt):
+              body=dict(model='smoke',messages=[dict(role='user',content=prompt)],stream=True,max_tokens=180,temperature=0)
+              req=urllib.request.Request('http://127.0.0.1:8000/v1/chat/completions',json.dumps(body).encode(),{'Content-Type':'application/json'})
+              start=time.monotonic(); first=None; result=''
+              with urllib.request.urlopen(req,timeout=120) as r:
+                  for line in r:
+                      if not line.startswith(b'data: '): continue
+                      data=line[6:].strip()
+                      if data==b'[DONE]': break
+                      for x in json.loads(data).get('choices',[]):
+                          text=x.get('delta',{}).get('content') or ''
+                          if text and first is None: first=time.monotonic()-start
+                          result+=text
+              print('First visible content seconds:',first,'Total:',time.monotonic()-start)
+              for line in result.splitlines(): print('Output:',line)
+              if not result.strip(): raise RuntimeError('No answer')
+              return result
+          draft=ask('اردو میں صرف دو سطروں میں بتائیں کہ سمندری رو جہاز کی رفتار کیسے بدل سکتی ہے۔')
+          ask('اس مسودے کو اردو میں تین شاٹس میں بدلیں۔ ہر شاٹ کا منظر، حرکت، اور مدت دیں۔ کل دس سیکنڈ۔ مسودہ: '+draft)
+          PY
