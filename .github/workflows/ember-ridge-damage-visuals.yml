@@ -1,0 +1,15 @@
+name: EMBER RIDGE damage-visuals contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-damage-visuals:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const apply=(s,e,visuals)=>!visuals||s.ids.includes(e.id)||!Number.isFinite(e.impulse)||e.impulse<3?s:{...s,ids:[...s.ids,e.id],scratches:Math.min(2,s.scratches+1),dent:Math.min(1,s.dent+Math.max(0,e.impulse-7)/20)};const s={ids:[],scratches:0,dent:0,physics:{mass:1200,grip:1}};const d=apply(s,{id:'a',impulse:20},true);a.equal(d.physics,s.physics);a.equal(apply(d,{id:'a',impulse:20},true),d);a.equal(apply(s,{id:'x',impulse:99},false),s);a.equal(apply(s,{id:'x',impulse:100},true).dent,1);a.equal(apply(s,{id:'x',impulse:NaN},true),s);
+          JS
