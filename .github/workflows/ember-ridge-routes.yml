@@ -1,0 +1,17 @@
+name: EMBER RIDGE routes contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-routes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const valid=(edges,start,finish)=>{const seen=new Set();const visit=x=>{if(x===finish)return true;if(seen.has(x))return false;seen.add(x);return (edges[x]||[]).some(visit);};return visit(start);};
+          const crossing=(old,next,gate)=>old.x<gate.x&&next.x>=gate.x&&Math.abs(old.y+(next.y-old.y)*(gate.x-old.x)/(next.x-old.x))<=gate.halfWidth;
+          a(valid({a:['b','c'],b:['z'],c:['a']},'a','z'));a(!valid({a:['b'],b:['a']},'a','z'));a(crossing({x:-3,y:0},{x:3,y:0},{x:0,halfWidth:1}));a(!crossing({x:3,y:0},{x:-3,y:0},{x:0,halfWidth:1}));a(!crossing({x:-3,y:3},{x:3,y:3},{x:0,halfWidth:1}));
+          JS

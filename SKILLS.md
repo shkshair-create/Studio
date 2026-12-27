@@ -503,3 +503,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a roadside camera blocked by a barrier loses to a visible chase camera even at the finish. A 120-frame 30 fps export is four seconds; with half-speed playback it spans two seconds of replay. Common mistakes: using wall-clock time, cutting during the most readable action, interpolating between teleports, and silent audio desync. Edge cases: no events, all rigs blocked, reduced motion, unsupported codec, interrupted export and camera cuts on the last frame.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-replay-director.yml).
+
+## EMBER/RIDGE: Track and route design deep dive
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Write the race intent and target vehicle classes. Block out a paced sequence: forgiving start, a readable braking challenge, a technical section, and a passing or recovery section. Place timing gates and direction cues in greybox first. Use a main spline for arc-length progress and a directed graph for alternate routes.
+2. Estimate approach sight distance using reaction distance plus braking distance for the intended approach speed and wet grip. Treat this as a game design estimate, not a real-road standard. Keep apex, exit and route decision visible; use terrain and lighting to direct attention. Check elevation, banking, crest visibility and room to recover before adding scenery.
+3. Add passing opportunities with wide entries or distinct corner lines. Balance alternates by risk and reward; time them with several car classes and lines. If a branch bypasses a required gate, use explicit equivalent gates for that branch and require the merge node before scoring a lap.
+4. Implement directed gate crossing with finite gate extents and swept previous-to-current position to avoid tunneling. Store ordered IDs, reject backward travel and duplicated events, and provide checkpoint respawns within the correct path segment with safe facing. Use one event authority for lap progress and results.
+5. Playtest novice and expert lines independently. Log brake zones, off-track events, missed gates, recovery time and sector split variance. Compare AI and players on alternate branches. Before release run forward and wrong-way laps, out-of-bounds recovery, low tick-rate traversal, branch abuse, wet racing and multiplayer contact near gates.
+
+Example: an inside branch with a tighter radius may be shorter, while the outer branch keeps exit speed; instrument total sector time instead of guessing by distance. Common mistakes: placing the gate after the decision, relying on centerline spacing for a wide car, awarding laps on repeated finish-line crossings. Edge cases: figure-eight crossings, near-parallel gate movement, reset mid-branch, sparse sampling, and a dead-end alternate route.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-routes.yml).
