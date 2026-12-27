@@ -1,0 +1,56 @@
+name: Ocean Currents portrait render
+on:
+  push:
+    branches: [ocean-currents-render]
+    paths: [.github/workflows/ocean-currents.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Install render dependencies
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python3 -m venv /tmp/ocean-voice
+          /tmp/ocean-voice/bin/pip install edge-tts
+          /tmp/ocean-voice/bin/edge-tts --voice ur-PK-AsadNeural --rate=+12% --text 'سمندری دھارے پانی کو بہا لے جاتے ہیں۔ دھارے کی سمت چلنے سے جہاز کی رفتار بڑھ سکتی ہے۔' --write-media voice.mp3
+      - name: Render approved static composition
+        run: |
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          const url='https://cv4lkoyycd2oipvx.boba.page/0TRyyoHC1hsyZZqUytDePA/v6/index.html';
+          const res=await fetch(url); if(!res.ok)throw Error('Preview HTTP '+res.status);
+          let html=await res.text();
+          const tags=['4/4b/Blankmap.svg','b/b7/Eleonora_Maersk_DCT_3.JPG','d/d7/HIHWNMS_Breaching_humpback_Whale_%2848783306271%29.jpg'];
+          for(const path of tags){const r=await fetch('https://upload.wikimedia.org/wikipedia/commons/'+path,{headers:{'User-Agent':'SignalDeskStudio/1.0 (github.com/shkshair-create/Studio)'}});if(!r.ok)throw Error('Asset HTTP '+r.status);const mime=path.endsWith('.svg')?'image/svg+xml':'image/jpeg';html=html.replace("img('"+path+"')", "img('data:"+mime+";base64,"+Buffer.from(await r.arrayBuffer()).toString('base64')+"')");}
+          if(html.includes('function camera')||!html.includes('frame(0);b.disabled=false'))throw Error('Unexpected composition');
+          html=html.replace("i.src='https://upload.wikimedia.org/wikipedia/commons/'+u","i.src=u").replace('frame(0);b.disabled=false','window.renderFrame=frame;frame(0);b.disabled=false').replace('x.translate(a,d);x.rotate','x.translate(a,d+2.4*Math.sin(t*5));x.rotate').replace('whale(t);label',"whale(t);if(t>3.65&&t<4.75){let f=(t-3.65)/1.1;x.save();x.globalAlpha=.48*Math.sin(Math.PI*f);x.strokeStyle='#d7fff9';x.lineWidth=2;x.beginPath();x.ellipse(587,852,16+37*f,4+7*f,0,0,Math.PI*2);x.stroke();x.restore()}label");
+          const browser=await chromium.launch({args:['--no-sandbox']});const page=await browser.newPage({viewport:{width:1080,height:1920}});await page.route('https://studio-render.test/**',route=>route.fulfill({contentType:'text/html',body:html}));await page.goto('https://studio-render.test/');await page.waitForFunction(()=>typeof window.renderFrame==='function');await fs.mkdir('frames',{recursive:true});
+          for(let i=0;i<300;i++){const image=await page.evaluate(t=>{window.renderFrame(t);return document.querySelector('canvas').toDataURL('image/jpeg',.94).split(',')[1]},i/30);await fs.writeFile('frames/'+String(i).padStart(3,'0')+'.jpg',Buffer.from(image,'base64'));}
+          await browser.close();
+          NODE
+          ffmpeg -hide_banner -loglevel error -framerate 30 -i frames/%03d.jpg -i voice.mp3 -af 'apad,afade=t=out:st=9.7:d=0.3' -t 10 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart ocean-currents.mp4
+          ffprobe -v error -show_streams -show_format -of json ocean-currents.mp4 > qc.json
+          python3 - <<'PY'
+          import json
+          q=json.load(open('qc.json')); v=next(s for s in q['streams'] if s['codec_type']=='video')
+          assert (v['width'],v['height'],v['codec_name'],v['nb_frames'])==(1080,1920,'h264','300')
+          assert abs(float(q['format']['duration'])-10)<.03
+          assert any(s['codec_name']=='aac' for s in q['streams'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocean-currents-mp4
+          path: |
+            ocean-currents.mp4
+            qc.json
+      - name: Publish rating cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ocean-currents-${GITHUB_RUN_ID}" ocean-currents.mp4 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Ocean Currents — rating cut' --notes '10-second portrait reel. Sources: Eleonora Mærsk by Konflikty.pl (attribution license, cutout and animated): https://commons.wikimedia.org/wiki/File:Eleonora_Maersk_DCT_3.JPG ; NOAA humpback (public domain): https://commons.wikimedia.org/wiki/File:HIHWNMS_Breaching_humpback_Whale_(48783306271).jpg ; map (CC0): https://commons.wikimedia.org/wiki/File:Blankmap.svg .'
