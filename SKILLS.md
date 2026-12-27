@@ -517,3 +517,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: an inside branch with a tighter radius may be shorter, while the outer branch keeps exit speed; instrument total sector time instead of guessing by distance. Common mistakes: placing the gate after the decision, relying on centerline spacing for a wide car, awarding laps on repeated finish-line crossings. Edge cases: figure-eight crossings, near-parallel gate movement, reset mid-branch, sparse sampling, and a dead-end alternate route.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-routes.yml).
+
+## EMBER/RIDGE: Roman Urdu and Hindi localization
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define separate saved text and voice preferences. Label the choices Roman Urdu and हिन्दी (Hindi in Devanagari); keep romanized Hindi as a separately reviewed variant if ever added. Use a versioned settings object with allowlisted locale IDs such as ur-Latn, hi-IN and en. Migrate old values without losing a valid independent voice preference. Do not infer voice preference from text locale.
+2. Assign stable semantic keys such as race.gate.missed and voice.gate.missed. Translate whole messages; document placeholders, plural rules and context. Render localized strings as text, never HTML. Use a Devanagari-capable fallback font and verify conjuncts, line breaks, touch spacing and punctuation on narrow screens. Format numbers with the selected display locale, retain canonical simulation values, and keep custom track names unmodified.
+3. Resolve requested text → default text → a visible safe label. Log missing keys in development; never leave a critical control blank. On language change, rerender menus and subtitle selections without restarting gameplay or losing focus. Let translation reviewers check driving vocabulary rather than mapping Roman Urdu mechanically to Hindi.
+4. Maintain a separate voice asset manifest keyed by locale and cue ID. Preload only essential local packs; verify decoding before playback. On switch, cancel queued cues and invalidate pending asynchronous asset loads with a generation token; finish the currently playing cue or fade it according to a documented policy. Play a suitable fallback clip only when expected; otherwise display the translated subtitle. Keep engine/skid buses and race state untouched. Use Studio-authored or properly credited free recordings.
+5. Test settings restoration, missing text and clips, muted voice, rapid A→B→A switches, browser autoplay blocked, offline asset failure, long phrases and font fallback. Add a native-language text/audio review and screen-reader checks; synthetic fixtures only prove the settings and lookup contract.
+
+Example: text हिन्दी, voice Roman Urdu: a missed gate displays the Hindi caption and plays the matching Roman Urdu cue. If decoding fails after the user switches voice off, keep the caption and discard the old load. Common mistakes: restarting the race on switch, using locale labels as persisted IDs, concatenating grammar fragments, or letting stale asynchronous cues play. Edge cases: corrupt localStorage, unavailable fonts, missing fallback clips, and captions while voice is muted.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-localization.yml).
