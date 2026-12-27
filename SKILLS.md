@@ -797,3 +797,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: an evenly spaced four-cylinder four-stroke at 3000 RPM gives 100 firing pulses per second; shape the exhaust vowel using low harmonics without making the fundamental the only audible component. Common mistakes: sharp gain steps, treating RPM as frequency directly, scoring airborne skid noise, phase resets, clipping on overlaps and showing a cue while the audio has not started. Edge cases: invalid RPM, interrupted audio, missing asset fallback and multiple rivals.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-synthesis-tuning.yml).
+
+## EMBER/RIDGE: Desert, city and rain environment themes
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define a theme sheet with palette, silhouette, surface story, signature props, sky, ambience and visibility targets. Keep course-critical gate shapes and road markings shared; palette is not the only cue. Author references or use free assets only after verifying their permissions and credit.
+2. Desert: use warm ground, cooler shadows and wind-shaped silhouettes. Put low-cost distant haze behind the playable road; keep dust thin at gates and braking areas. City: use facade modules, height rhythm and coherent emissives, keeping intersections readable. Bake static lighting where usable. Rain: use desaturated ambient light, bounded low-resolution reflections and localized wet cues; reserve strong highlights for readability.
+3. Build a small material palette with shared shaders and instancing. Scale distant detail, reflection quality, particles and lights first. Treat atmosphere and wet visuals separately from traction rules so low graphics do not change play. Blend theme boundaries with matched fog and exposure; keep silhouettes rather than every prop.
+4. Author a deterministic test lap across transition zones. Capture approach shots at speed and freeze the highest-cost scenes. Test visual distinction on a small screen, consistent navigation cues, exposure changes, reflection clipping and device budgets. Mark aesthetic/device checks unverified until measured.
+5. Review collision proxies as well as visuals. Keep foreground props out of necessary sight lines, ensure decorations match scale, and validate the low tier before finalizing art. No themed asset pack is required for the fixture.
+
+Example: a rain tier may disable reflections and reduce particles but must preserve the next-gate arrow and wet-grip profile. Common mistakes: neon signs competing with signals, dust obscuring route borders, relying on color alone and changing grip with graphics quality. Edge cases: low sun beyond an urban canyon, tunnels, long straight reflections and transitions mid-replay.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-environment-themes.yml).
