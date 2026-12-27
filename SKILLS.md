@@ -83,3 +83,13 @@ Studio originals. [Five executable checks](.github/workflows/ember-ridge-3d-raci
 - **Seeded tracks, turns and gates:** Build a deterministic centerline with bounded turn angles and spacing, smooth it before meshing, and place forward-facing gates by distance along the finished route. Validate drivable width, intersections, spawn and finish clearance, and ordered progression; reject invalid seeds rather than moving gates at runtime.
 - **Post-processing:** Apply thresholded HDR bloom, bound motion blur, and keep chromatic aberration subtle and off the HUD. Offer reduced-motion or disabled effects and test fast turns, dark scenes and checkpoint legibility on the smallest target display.
 - **Mobile performance:** Profile draw calls, mip-inclusive texture memory, CPU/GPU frame times and thermal behavior on a repeatable race. Use instancing for repeated props, compressed textures with the right mip levels, and quality tiers. The fixture's 100 draws, 64 MiB and 60 FPS are example budgets, not measured targets for the game.
+
+## EMBER/RIDGE — 3D racing gameplay
+
+Studio originals. The [five-job workflow](.github/workflows/ember-ridge-gameplay.yml) tests deterministic reference rules; validate handling, AI and UI separately in the target engine.
+
+- **Rival drivers:** Follow a spline with curvature-based lookahead and braking targets. Use a bounded, optional pace adjustment rather than teleporting; disable it for competitive time trials. Attempt a pass only with predicted clearance, abort when the lane closes, and blend back to the racing line.
+- **3D traffic:** Use a directed lane graph with speed limits and a forward gap target. Reserve both forward and rear clearance before changing lanes; yield when blocked. Spawn outside the visible gameplay region and test merges near junctions and sharp bends.
+- **Career and progression:** Record a unique result ID and award points once. Define cars and tracks as data-driven unlock thresholds; save progress with a versioned schema. Test duplicate completion, invalid rewards, and save/reload at unlock boundaries.
+- **Surface grip variety:** Assign asphalt, dirt and wet/puddle friction profiles per wheel contact. Smooth transitions as tires cross a boundary; keep particles and sound tied to contact without altering physics. Calibrate wet and dirt braking distances in-engine instead of treating example coefficients as final.
+- **3D game settings and pause:** Persist graphics presets and per-bus sound levels, validate stored values, and preserve mute. In a solo race, freeze simulation ticks, ghost playback and race timer while pause UI still accepts input; resume without a time jump. Keep online pause behavior separate.

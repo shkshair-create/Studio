@@ -1,0 +1,58 @@
+name: EMBER RIDGE gameplay acceptance
+on:
+  push:
+    branches: [ember-ridge-racing-gameplay]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  rival_ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run rival_ai reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const speed=(base,gap,enabled)=>base*(enabled?1+Math.min(.08,Math.max(-.08,gap*.002)):1);a.equal(speed(25,500,false),25);a.equal(speed(25,500,true),27);a.equal(speed(25,-500,true),23);const steer=(line,blocked,clear,turn)=>blocked&&clear&&!turn?line+2:line;a.equal(steer(.5,true,true,false),2.5);a.equal(steer(.5,true,false,false),.5);a.equal(steer(.5,true,true,true),.5);
+          JS
+  traffic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run traffic reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const decide=(front,rear,next,closed)=>front<12&&!closed&&rear>=15&&next>=20?'change':front<12?'yield':'hold';a.equal(decide(8,20,30,false),'change');a.equal(decide(8,14,30,false),'yield');a.equal(decide(8,20,19,false),'yield');a.equal(decide(8,20,30,true),'yield');a.equal(decide(12,20,30,false),'hold');
+          JS
+  career:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run career reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          function award(s,id,score){if(!id||!Number.isSafeInteger(score)||score<0||s.done.includes(id))return s;const points=s.points+score;return {points,done:[...s.done,id],car:points>=10,track:points>=20}}let s={points:0,done:[]};s=award(s,'race-a',10);a.deepEqual([s.car,s.track],[true,false]);a.equal(award(s,'race-a',10),s);a.equal(award(s,'race-b',-1),s);s=award(JSON.parse(JSON.stringify(s)),'race-b',10);a.deepEqual([s.points,s.car,s.track],[20,true,true]);
+          JS
+  surfaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run surfaces reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const mu={asphalt:1,dirt:.72,wet:.55};const grip=(type,load)=>mu[type]*Math.max(0,load);a.ok(grip('asphalt',1000)>grip('dirt',1000)&&grip('dirt',1000)>grip('wet',1000));a.equal(grip('wet',1000),550);a.equal(grip('wet',-3),0);const blend=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));a.equal(blend(1,.55,-.1),1);a.equal(blend(1,.55,2),.55);
+          JS
+  settings_pause:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run settings_pause reference checks
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const defaults={quality:'medium',volume:.8};const sanitize=o=>({quality:['low','medium','high'].includes(o.quality)?o.quality:defaults.quality,volume:Number.isFinite(o.volume)?Math.max(0,Math.min(1,o.volume)):defaults.volume});a.deepEqual(sanitize({quality:'bad',volume:2}),{quality:'medium',volume:1});a.deepEqual(sanitize(JSON.parse(JSON.stringify({quality:'low',volume:0}))),{quality:'low',volume:0});const step=(tick,paused)=>tick+Number(!paused);a.equal(step(70,true),70);a.equal(step(step(70,true),false),71);
+          JS
