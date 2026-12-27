@@ -573,3 +573,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a brief 0.25 s transition within 0.4 s of grace earns no points but keeps the combo. If grip returns after the grace window, the previous combo has banked and a new streak starts at ×1. Common mistakes: per-render-frame points, rewarding reverse donuts, accidental instant resets, and multiplying banked points again. Edge cases: simultaneous finish and impact, replay seek, out-of-bounds reset and invalid telemetry.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-drift-score.yml).
+
+## EMBER/RIDGE: Career progression, events and seasons
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Map a first-session loop: tutorial, short solo event, starter upgrade and an alternate event. Define event IDs, entry requirements, rewards and unlock links in versioned data. Simulate reachability from a fresh profile. Every compulsory event must have an attainable prerequisite path with an available car; never gate the only source of a required car behind that same car.
+2. Separate cumulative XP from optional spendable currency. Grant small completion XP and larger one-off mastery bonuses. Calibrate XP thresholds with time-to-unlock estimates for first, median and expert runs, and provide at least one alternate event path. Avoid infinite retry rewards and do not require payment or streak retention.
+3. Write event completion as an idempotent transaction: validate the outcome, apply one reward per completion ID, recompute unlocks and persist together. Keep deterministic catalog IDs stable across patches. Migrate on a copy with schema checks; on failure retain the last good save and show a recovery state.
+4. Model season as a versioned event catalog, schedule and reward table. Persist earned unlocks permanently, give archived events an access rule, and explain countdowns in the UI. Seasonal challenges can be bonus content, not prerequisites for main career; tolerate clock skew by using authority time for online official events and stable local rules for offline practice.
+5. Test fresh, migrated and corrupted profiles, duplicate or out-of-order events, exact threshold crossing, expired seasons, offline replay, and negative payouts. Validate a sample playthrough without grinding, then use anonymous aggregate session data only if the player opted in.
+
+Example: tutorial gives 40 XP, finish 60 XP; at exactly 100 XP unlock the Ridge Cup, and replaying the same completion message adds zero XP. Common mistakes: circular prerequisites, visible but impossible unlock requirements, regranting season rewards on reload and deleting retired cars. Edge cases: old catalog IDs, conflicting progress across saves, halfway-finished event at rollover and a new player starting after a season ends.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-career.yml).
