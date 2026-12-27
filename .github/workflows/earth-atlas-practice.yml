@@ -1,0 +1,58 @@
+name: Earth Atlas practice cuts
+on:
+  workflow_dispatch:
+  push:
+    branches: [video-agent-coach]
+    paths: ['.github/workflows/earth-atlas-practice.yml']
+permissions:
+  contents: read
+jobs:
+  practice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Render two cuts and check exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          mkdir -p practice
+          curl --fail --location --silent --show-error --retry 2 --max-time 120 -o input.mp4 https://github.com/shkshair-create/Studio/releases/download/earth-atlas-v7-ch03-full/earth-atlas-v7-ch03-master.mp4
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+
+          def run(*args):
+              return subprocess.check_output(args, text=True)
+
+          def probe(path):
+              return json.loads(run('ffprobe','-v','error','-show_streams','-show_format','-of','json',path))
+
+          def render(name, graph):
+              path = f'practice/{name}.mp4'
+              run('ffmpeg','-v','error','-y','-threads','2','-i','input.mp4','-filter_complex_threads','2','-filter_complex',graph,'-map','[out]','-map','0:a:0','-t','13','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-movflags','+faststart',path)
+              p = probe(path)
+              v = next(s for s in p['streams'] if s['codec_type']=='video')
+              a = next(s for s in p['streams'] if s['codec_type']=='audio')
+              d = float(p['format']['duration'])
+              assert 12 <= d <= 15 and (v['width'],v['height'])==(1080,1920), (name,v['width'],v['height'],d)
+              assert abs(float(a['duration'])-float(v['duration'])) < .25, name
+              run('ffmpeg','-v','error','-xerror','-i',path,'-f','null','-')
+              for index,t in enumerate((.2,2.0,4.3,7,12)):
+                  run('ffmpeg','-v','error','-ss',str(t),'-i',path,'-frames:v','1','-vf','scale=270:480',f'practice/{name}-{index}.jpg')
+              return {'duration':d,'size':[v['width'],v['height']],'audio':a['codec_name'],'export':2,'hook':None,'sync':None,'captions':None,'motion':None}
+
+          tail='scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p[out]'
+          a=render('A-reference','[0:v]trim=duration=13,setpts=PTS-STARTPTS,'+tail)
+          b=render('B-hook-variant','[0:v]split=3[x][y][z];[x]trim=start=0.55:end=1.10,setpts=PTS-STARTPTS[b];[y]trim=end=0.55,setpts=PTS-STARTPTS[a];[z]trim=start=1.10:end=13,setpts=PTS-STARTPTS[c];[b][a][c]concat=n=3:v=1:a=0,'+tail)
+          report={'A':a,'B':b,'status':'technical checks passed; editorial review pending','notes':'Both use the identical 13-second source audio window. B swaps two opening windows only; captions and motion are baked into the source. Review whether each window lands on a shot boundary. No new map-anchored motion was added. Do not merge on export checks alone.'}
+          text=json.dumps(report,indent=2)
+          Path('practice/checks.json').write_text(text+'\n')
+          print(text)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: earth-atlas-practice
+          path: practice/
+          retention-days: 3
+          if-no-files-found: error
