@@ -1,0 +1,34 @@
+name: Upstream ADR playbook acceptance
+on:
+  push:
+    branches: [studio-readonly-adr-skill]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  documentation_and_adrs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Treat pinned upstream skill and license as inert text
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/documentation-and-adrs/SKILL.md -o source.md
+          curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/LICENSE -o license.txt
+          grep -qi 'name: documentation-and-adrs' source.md
+          grep -qi 'Documentation Drift' source.md
+          grep -qi 'MIT License' license.txt
+      - name: Exercise Studio-authored decision and drift fixtures
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const adr={context:'Racing replay video must remain local',decision:'Download by default; native share is opt-in',alternatives:['Automatic uploads','Paid export service'],consequences:['No public share URL by default','Test unsupported native sharing']};
+          const complete=o=>Boolean(o.context&&o.decision&&o.alternatives?.length&&o.consequences?.length);
+          a.equal(complete(adr),true);
+          a.equal(complete({...adr,alternatives:[]}),false);
+          const drift=({code,doc,boundary,relation})=>!code||!doc||[code,doc].includes(boundary)?'unknown':code===doc||relation==='code-before-doc'?'current':relation==='doc-before-code'?'stale':'unknown';
+          a.equal(drift({code:'b',doc:'a',relation:'doc-before-code'}),'stale');
+          a.equal(drift({code:'a',doc:'b',relation:'code-before-doc'}),'current');
+          a.equal(drift({code:'a',doc:'a',boundary:'a'}),'unknown');
+          a.equal(drift({code:'a',doc:'b',relation:'diverged'}),'unknown');
+          a.equal(drift({code:null,doc:'b'}),'unknown');
+          JS
