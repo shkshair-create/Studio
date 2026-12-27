@@ -1,0 +1,17 @@
+name: EMBER RIDGE onboarding contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-onboarding:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const order=['steer','brake','gate'];
+          const event=(s,e)=>s.paused||s.skipped||s.seen.includes(e.id)||order[s.step]!==e.type||!e.observed?s:{...s,step:s.step+1,seen:[...s.seen,e.id]};
+          let s={step:0,seen:[]}; const go=(id,type,observed=true)=>s=event(s,{id,type,observed});go(1,'brake');a.equal(s.step,0);go(2,'steer');go(3,'brake',false);a.equal(s.step,1);go(2,'brake');a.equal(s.step,1);a.equal(event({...s,paused:true},{id:4,type:'brake',observed:true}).step,1);a.equal(event({...s,skipped:true},{id:5,type:'brake',observed:true}).step,1);go(6,'brake');go(7,'gate');a.equal(s.step,3);
+          JS
