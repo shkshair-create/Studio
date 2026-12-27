@@ -48,3 +48,8 @@
 - [Browser save with localStorage](PRO-3D-GAME-SKILLS-BATCH-2.md#browser-save-with-localstorage) — Studio original.
 - [Game feel and accessibility](PRO-3D-GAME-SKILLS-BATCH-2.md#game-feel-and-accessibility) — Studio original.
 - [Multiplayer basics without paid infrastructure](PRO-3D-GAME-SKILLS-BATCH-2.md#multiplayer-basics-without-paid-infrastructure) — Studio original.
+
+## Upstream skills with acceptance fixtures
+
+- [Verification Before Completion](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md) — Jesse Vincent / obra (Superpowers), MIT. Require fresh evidence before claiming success; the fixture rejects stale green evidence after a fresh failure.
+- [Frontend Design](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md) — Anthropic, Apache-2.0. Design to the brief; the browser fixture checks compact and desktop layouts, overflow and keyboard access.
