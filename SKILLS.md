@@ -587,3 +587,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: tutorial gives 40 XP, finish 60 XP; at exactly 100 XP unlock the Ridge Cup, and replaying the same completion message adds zero XP. Common mistakes: circular prerequisites, visible but impossible unlock requirements, regranting season rewards on reload and deleting retired cars. Edge cases: old catalog IDs, conflicting progress across saves, halfway-finished event at rollover and a new player starting after a season ends.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-career.yml).
+
+## EMBER/RIDGE: Offline install and service worker lifecycle
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define the offline promise: after one successful online preparation, the app shell, one bundled track, solo practice, local settings and local replays work offline. Multiplayer, shared leaderboards and remote video uploads explicitly require a connection. Never show an upload or synchronization confirmation until acknowledged by its destination.
+2. Use a secure static origin; keep manifest, worker, start URL and asset references relative to the deployed project path. Prepare icons and standalone launch metadata. Offer install only when the browser exposes an install action; otherwise provide concise browser-specific manual instructions where supported and preserve normal browser play. Test an actual installed launch separately.
+3. Build a manifest of same-origin versioned critical assets, including the default track, its dependent meshes, shaders and sounds. During install, cache all required successful responses in the new version; reject incomplete installs and keep the old working version. Do not use a new cache for gameplay until all critical assets are present. Put optional packs in their own bounded caches and show their download state separately.
+4. Route known navigations to a coherent app shell, and immutable revisioned game assets to cache first. Exclude non-GET, cross-origin, personal or authenticated responses, and online API calls from this offline cache policy. Never substitute shell HTML for missing JavaScript or media. Preserve the older cache while existing clients still need it. Prompt to activate a ready update between races rather than taking control during a lap.
+5. Verify clean install, offline relaunch and practice, first-ever offline launch, interrupted precache, stale tabs during update, storage eviction, and an uncached track. When storage pressure or eviction invalidates files, mark the offline pack unavailable and allow re-download online. Check on real phone browsers; the contract fixture verifies policy only.
+
+Example: if a new bundle is missing a required track mesh, the old complete version stays active and remains playable offline. Common mistakes: caching all network responses, claiming install means offline-ready, dropping existing caches during races, and promising offline ranked results. Edge cases: stale reload, two open tabs, denied storage, offline at first load and interrupted optional packs.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-pwa-offline.yml).
