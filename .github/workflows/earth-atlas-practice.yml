@@ -15,7 +15,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          command -v ffmpeg
+          if ! command -v ffmpeg; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          ffmpeg -version | head -n 1 || true
           mkdir -p practice
           curl --fail --location --silent --show-error --retry 2 --max-time 120 -o input.mp4 https://github.com/shkshair-create/Studio/releases/download/earth-atlas-v7-ch03-full/earth-atlas-v7-ch03-master.mp4
           python3 - <<'PY'
