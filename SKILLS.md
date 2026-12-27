@@ -559,3 +559,17 @@ Credit: Studio-authored EMBER/RIDGE skill. Scope: fictional closed-course gamepl
 Example: tier one permits two units; if both are active or a third socket is visible, leave the spawn pending. Common mistakes: spawning inside camera view, changing physics rules under the player, granting rewards twice or using real-world tactics as game guidance. Edge cases: expired timer before safe-zone contact, multiple triggers on one tick, rapidly paused challenges, and inaccessible sockets.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-arcade-pursuit.yml).
+
+## EMBER/RIDGE: Drift scoring feel and combos
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Score from fixed-tick world telemetry: forward speed, absolute slip angle, grounded axle count and legal sector progress. Start only after sustained eligibility and use lower exit thresholds to avoid chatter. Reject reverse, idle spins, invalid samples and shortcuts.
+2. Accumulate base points from bounded angle/speed weights multiplied by simulation dt; carry fractional points until banking. Separate base points, multiplier and pending combo values. Cap the multiplier (for example ×3) and improve it on sustained clean style, not raw frame count or repeatedly touching a threshold.
+3. Allow a short transition grace when switching direction. Freeze scoring during the grace interval. A minor angle loss can bank on clean timeout; heavy impact or off-track breaks the combo and discards its pending score without harming previously banked points. Distinguish timer warning, bank and break on the HUD and with optional audio cues.
+4. Record event IDs and final score on the race authority for ranked play. Prevent spinning in one sector by requiring net forward progress and cap repeated awards per segment. Pause and replay don't run the scorer twice. Version the scoring formula so historical results remain interpretable.
+5. Playtest the same S-curve in wet/dry and across controller types. Log entry/exit times, point rates and break reason. Tune beginner and expert landmarks from real player traces; the synthetic test is not a judgment of fun.
+
+Example: a brief 0.25 s transition within 0.4 s of grace earns no points but keeps the combo. If grip returns after the grace window, the previous combo has banked and a new streak starts at ×1. Common mistakes: per-render-frame points, rewarding reverse donuts, accidental instant resets, and multiplying banked points again. Edge cases: simultaneous finish and impact, replay seek, out-of-bounds reset and invalid telemetry.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-drift-score.yml).
