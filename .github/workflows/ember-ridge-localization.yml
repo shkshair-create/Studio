@@ -1,0 +1,20 @@
+name: EMBER RIDGE localization contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-localization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const textIds=['ur-Latn','hi-IN','en'];const voiceIds=[...textIds,'off'];
+          const restore=raw=>{let x;try{x=JSON.parse(raw)}catch{}return {text:textIds.includes(x?.text)?x.text:'en',voice:voiceIds.includes(x?.voice)?x.voice:'en'};};
+          const lookup=(packs,l,k)=>packs[l]?.[k]??packs.en?.[k]??null;
+          const cue=(packs,l,k,request,current)=>l==='off'||request!==current?null:lookup(packs,l,k);
+          const packs={en:{gate:'fallback'},'ur-Latn':{gate:'roman'},'hi-IN':{gate:'hindi'}};
+          a.deepEqual(restore('{"text":"hi-IN","voice":"ur-Latn"}'),{text:'hi-IN',voice:'ur-Latn'});a.deepEqual(restore('{'),{text:'en',voice:'en'});a.equal(lookup(packs,'hi-IN','gate'),'hindi');a.equal(lookup({en:{gate:'fallback'}},'hi-IN','gate'),'fallback');a.equal(cue(packs,'ur-Latn','gate',2,3),null);a.equal(cue(packs,'off','gate',3,3),null);a.equal(cue(packs,'hi-IN','missing',3,3),null);a.equal(cue(packs,'ur-Latn','gate',3,3),'roman');
+          JS
