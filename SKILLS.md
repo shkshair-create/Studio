@@ -629,3 +629,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: deleting a checkpoint endpoint highlights its dangling edge; fixing the edge allows a new test lap but does not automatically publish. Common mistakes: visual mesh differs from collider, hidden snapping changes elevation, import overwrites drafts, and testing stale revisions. Edge cases: two gates overlap, draft restored at older versions, cyclic alternate, and optional decorations exceed budget.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-track-editor.yml).
+
+## EMBER/RIDGE: Photo mode camera controls and export
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Enter from a paused solo race or an immutable replay frame. Snapshot gameplay camera, frame, exposure settings and input focus. Never slow or freeze a live multiplayer match; offer a replay-based alternative. Pause AI, particles and motion sampling deliberately so screenshots are stable.
+2. Implement touch orbit, pan, zoom and reset with labeled alternatives. Separate camera travel radius from lens FOV. Sweep against scene collisions, clamp near/far limits and preserve the subject when switching orbit targets. Use frame-independent smoothing and reduced-motion controls.
+3. Keep exposure, grading, depth of field and vignette as reversible local settings. Offer a neutral reset and display a cropped safe-area frame for 9:16 and landscape. Disable aggressive effects on low tiers; do not alter gameplay rendering or physics when exiting.
+4. Render the backdrop and subject to a dedicated capped target with HUD hidden by default. Use actual encoded type and dimension for filename; avoid stretching to fit a preset. Show Save only after blob creation succeeds. Share only on explicit player action where available, with local download fallback and no unsolicited upload. Reject inaccessible textures before export and restore temporary render state even after an error.
+5. Test focus return, pause ownership, camera clipping, portrait crops, mounted UI, orientation changes and low-memory export. Capture sample files on actual devices and check dimensions and decoder compatibility. Fixture checks caps and state decisions, not image quality.
+
+Example: a requested 3840×2160 crop with a 1920-pixel max becomes 1920×1080; no simulated 4K label. Common mistakes: screen-capturing UI and private overlays, distorting aspect ratio, blocking live multiplayer, and leaving the camera altered after cancel. Edge cases: encode returns null, invalid dimensions, unavailable share dialog and interrupted context.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-photo-mode.yml).
