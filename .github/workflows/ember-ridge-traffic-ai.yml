@@ -1,0 +1,16 @@
+name: EMBER RIDGE traffic-ai contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-traffic-ai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const change=x=>x.lane&&x.front>=12&&x.rear>=9&&!x.cooldown;const advance=x=>x.inside?x.exitClear:x.green&&x.exitClear&&x.reserved;
+          a(change({lane:true,front:12,rear:9}));a(!change({lane:true,front:12,rear:8}));a(!change({lane:true,front:12,rear:9,cooldown:true}));a(!advance({green:false,exitClear:true,reserved:true}));a(advance({inside:true,green:false,exitClear:true}));a(!advance({green:true,exitClear:false,reserved:true}));a(!advance({green:true,exitClear:true,reserved:false}));
+          JS
