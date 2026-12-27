@@ -1,0 +1,15 @@
+name: EMBER RIDGE race-accessibility contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-race-accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const cue=c=>!!(c.color&&(c.shape||c.label)&&(!c.speech||c.caption));const target=(a,w,side)=>side==='left'?a:w-a;const input=(s,event)=>['blur','pause','cancel'].includes(event)?{throttle:0,brake:0,steer:0}:s;a(!cue({color:true}));a(cue({color:true,label:'Next gate',speech:true,caption:'Gate ahead'}));a(!cue({color:true,shape:'triangle',speech:true}));a.equal(target(40,390,'right'),350);a.deepEqual(input({throttle:1,steer:1},'pause'),{throttle:0,brake:0,steer:0});
+          JS
