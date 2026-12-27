@@ -103,3 +103,43 @@ Studio originals. Run [five reference checks](.github/workflows/ember-ridge-mode
 - **Fictional arcade pursuit:** Give game rivals a track-following AI and expose a capped wanted meter. Advance the meter from authored arena events; reset it on the game’s cooldown objective. Keep chase/fail/escape UI states deterministic and make retries clear.
 - **Installable offline 3D PWA:** Target only GitHub Pages. Build with project-relative URLs, a manifest with standalone display and 192/512 icons, and a scoped, versioned service worker. Precache the game shell, track and required assets on a first online visit. Test install and offline restart on actual devices from the Pages deployment before claiming support.
 - **Roman Urdu and Hindi:** Provide a persisted language switch for Roman Urdu (ur-Latn) and Hindi (hi). Keep shared keys and placeholders consistent, update the document language attribute, use Devanagari-capable fonts and verify narrow HUD layout. Keep UI strings outside gameplay state and define a fallback for missing keys.
+
+## EMBER/RIDGE — deep 3D playbooks
+
+Studio originals. See the [photo and split-screen acceptance workflow](.github/workflows/ember-ridge-deep-photo-splitscreen.yml). The jobs validate deterministic reference rules; the engine and device checks below remain separate.
+
+### 3D photo mode: pause, free camera, filters and share
+
+**Goal:** Capture the car and scenery without advancing the race or permanently changing camera, HUD or audio settings. Start with an offline race; disable freeze in networked or synchronized sessions.
+
+1. **Build an explicit state machine.** Use Race → Photo → Capturing → Photo → Race. On entry, record the previous camera, HUD, input context, audio mix and pause ownership. Stop fixed simulation ticks and derive the race timer from those ticks, not wall time. Keep menus and camera on unscaled time. Exit by restoring exactly the previous state; release only your own pause token.
+2. **Separate the photo rig.** Clone the gameplay pose into an independent orbit/free camera. Apply movement in camera-local axes; normalize combined input, clamp pitch and FOV, and sweep a small camera collider from the old pose to the candidate pose. Slide or stop on contact; keep a reset-to-car command. Never drive the actual car from photo-mode input.
+3. **Scope the look.** Put exposure, saturation and vignette changes on the photo camera only. Store a neutral preset, constrain ranges, preview at gameplay resolution and disable effects that depend on motion history when the simulation is frozen. Lock auto-exposure before the capture for repeatability.
+4. **Capture without stalling.** Hide HUD only for the intended image, render one bounded offscreen target, encode asynchronously, and release GPU/CPU buffers on success or failure. Limit captures to one at a time; show progress. Start with 1080p and benchmark memory before enabling 4K.
+5. **Keep sharing explicit.** Create a local image and preview it. Offer Share only from a user gesture, and use a download fallback if sharing is unsupported or canceled. Do not auto-upload. Restore the controls and HUD even if capture fails or the app backgrounds.
+
+**Small example:** Enter at race tick 150, move the photo camera for 3 seconds, apply a cool preset and capture. The race should still be at tick 150. Cancel sharing, exit, and confirm the original chase camera and HUD return; the next simulation step advances to 151. At an obstacle, a movement request beyond the camera bound stops at that bound rather than warping the car.
+
+**Common mistakes:** Freezing the UI clock along with physics; setting global post-processing values; assuming a browser screenshot can always read a cross-origin texture; sharing without a click; leaking textures or object URLs after repeated captures.
+
+**Edge cases:** Enter from an already paused menu; press capture twice; block a camera move at a wall; rotate a phone during capture; cancel the share dialog; handle allocation/encode failure and reduced-motion settings. Test sky and transparency separately on the target renderer.
+
+**Acceptance:** The executable photo job tests idempotent enter/exit, frozen ticks, camera/HUD restoration, bounds and opt-in share fallback. Engine sign-off: compare the output to a known scene, measure frame stalls and memory over ten captures, and verify a real mobile share plus download fallback.
+
+### 3D local split-screen: two players on one phone or display
+
+**Goal:** Run two cars and two independent cameras in one shared simulation, with no input crossing between players. Start with a small time trial and one vehicle per player.
+
+1. **Create local slots.** Give each slot a player ID, car, action map, camera and HUD. Let devices join explicitly. Route a gamepad to one slot; support remapping and reconnect without reassigning another player’s device. Never run physics once per camera.
+2. **Partition the display.** Use side-by-side viewports on wide displays and stacked on portrait. Derive both rectangles from the same integer split coordinate, with the second absorbing any odd pixel. Use per-viewport projection, scissor and HUD safe areas; do not clear the full framebuffer between views.
+3. **Latch touch ownership.** Place independent controls inside each viewport. Bind each pointer ID to its slot at pointer-down and keep it there while the pointer crosses the divider. Release on pointer-up, cancel, blur and device disconnect. On rotation, neutralize active inputs before rebuilding viewports. Include a phone layout test with both players steering and accelerating at once.
+4. **Keep rules and audio coherent.** Use one race clock, per-player checkpoints and independent view labels. Define pause as a shared local action with a visible requester. Mix music once, use one listener policy or a deliberate two-view mix, and never start duplicate global sound beds.
+5. **Set budgets before polish.** Measure one-view and two-view CPU/GPU frame times on the weakest supported device. Start by reducing per-view render scale, then shadows, reflections and post-effects. Preserve readable HUDs. If the phone cannot keep up, show a supported local mode rather than silently dropping input.
+
+**Small example:** A 391×845 display splits into 422 and 423 rows. A touch starting at row 421 belongs to player one even if it moves to row 600; another touch starting at row 422 belongs to player two. Canceling the first touch must not affect the second. A 1281×720 display splits into 640 and 641 columns with no uncovered pixel.
+
+**Common mistakes:** Both controllers driving player one; reclassifying touches while dragging; sharing the HUD or using full-screen aspect ratio per camera; updating timers twice per frame; doubling music or post-processing work.
+
+**Edge cases:** Odd dimensions, device disconnect while accelerating, background or focus loss, orientation changes with active touches, simultaneous finish, a disconnected player during pause, and two devices joining at the same time.
+
+**Acceptance:** The executable split-screen job checks full coverage on odd portrait and landscape sizes, pointer ownership across the divider, independent cancellation and neutral input on disconnect. Engine sign-off: verify two real inputs on one phone or display, stress both cameras and HUDs, and compare frame time against the device budget.
