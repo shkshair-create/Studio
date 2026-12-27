@@ -727,3 +727,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a car under a bridge should remain on the lower road even if its X/Z coordinates match the bridge centerline. Common mistakes: rotating icons twice, using screen distance to award checkpoints, letting the GPS flicker across branches, and relying on color only. Edge cases: zero scale, teleport, missing checkpoint event and offline route bounds.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-route-ui.yml).
+
+## EMBER/RIDGE: Local saves, migrations and recovery
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Persist intentional durable state: settings, progression, validated loadout IDs, earned unlock IDs and explicit checkpoints. Recompute derived stats, render objects, live traffic, volatile lap timers and cached paths; do not save credentials, private identifiers or ranked outcomes as locally authoritative. Set separate size limits for replays and content drafts.
+2. Define an envelope with a schema version, monotonically increasing local sequence and bounded payload. Validate types, finite ranges, enums, allowed keys and stable IDs at load. Distinguish missing, corrupt, unsupported newer version and permission denied. For lightweight settings, localStorage may suffice; use a transaction-based store for larger records or related writes. Do not claim multiple localStorage writes are atomic.
+3. For small saves, maintain two slots. Write the full candidate to the inactive slot, read it back and validate it, then update the commit pointer only after verification. Preserve the last committed slot; if quota or pointer write fails, surface unsaved state. On load prefer a valid pointed slot, then recover the other valid slot if needed. A failed write must not mark a save successful. Use one writer or transaction/revision checks to avoid cross-tab lost updates.
+4. Migrate one version at a time on a copy. Validate input and output of each migration, record recognized removed catalog IDs, then commit only a complete result. Keep a newer unsupported save untouched and ask the game UI to show an export/recovery path rather than replacing it with defaults. Expose a safe manual export and separate reset control.
+5. Test interruption before and after pointer commit, denied storage or full quota, malformed JSON, migration failure, unsupported versions, older backup and duplicate writes. Debounce ordinary settings autosave but commit meaningful progress immediately. The fixture exercises selection and migration logic, not actual browser crash durability.
+
+Example: if a v2 save moves volume into settings, preserve XP exactly during migration; a corrupted active JSON record falls back to the valid backup. Common mistakes: saving live simulation objects, resetting after one parse error, persisting stale calculated stats, and treating write attempts as success. Edge cases: private browsing, disk pressure, two tabs, legacy missing fields and a save from a future game build.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-local-save.yml).
