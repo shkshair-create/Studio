@@ -15,3 +15,12 @@ Use the existing Earth Atlas project assets. Make two 12–15 second previews wi
 Score each 0–2: hook clarity and variety; narration/camera sync; caption accuracy and readability; map and motion coherence; export quality. 0 = broken, 1 = usable with a fix, 2 = pass. Target 8/10 or higher, with no zero and no hard failures (missing requested audio/captions, added unrequested music, wrong geography, uncleared asset, or corrupt export). Verify duration, aspect ratio, audio presence, and playback at opening, middle, ending and render joins. Label unverified checks and never claim a render without a playable output. Owner feedback decides subjective quality.
 
 After each review, record: date | clip and timestamp | observed issue | correction | one-off or reusable | regression check | result. Use project-approved tracking; keep private feedback out of public files. Promote a lesson to a reusable rule only after owner confirmation or repeat evidence, and run its regression check on the next edit. Example: unrequested music → remove track → confirm narration-only mix; reusable for this project unless the brief overrides it.
+
+## Earth Atlas v7 delivery preset
+- First ~4.5 seconds: eight distinct map shots; motivate camera movement with the narration. Use ships, current particles, drifting clouds, day-night line, pulsing city lights and tides where the narration calls for them.
+- Default animated Style 5: white text, #FFD257 keyword, 3px side rule, 10px padding, black shadow, 9px upward entrance. system-ui, weight 900, font size 10.3% of caption-stage width, line-height 1, letter-spacing -0.06em, 320ms ease-out fade, 48ms stagger per line. Alternate: Style 1 Gold Extrusion, #FFD257 throughout.
+- 9:16 at 1080x1920. Put disclaimers in the description only, not on screen. Include the channel end card. Publish the quality-first master on GitHub Releases only for requested full deliveries. No YouTube uploads.
+- Split long renders into parallel Actions parts with identical stream settings. Stitch without re-encoding, then verify duration, dimensions and audio in Actions and inspect the joins. Fail on mismatches; do not publish a failed master.
+
+## LESSONS log
+For each video append: date | video/version | owner rating (pending until given) | timestamped feedback | what to fix next | regression check | result. Do not invent a rating. Start with the practice assignment above; save both previews, checklist scores, and the selected cut with its evidence. Use only free tooling and existing cleared assets, not Pixabay training data.
