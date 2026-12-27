@@ -1,0 +1,15 @@
+name: EMBER RIDGE spectator-stands contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-spectator-stands:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const lod=(d,near)=>near?d<=48:d<40;const reaction=(time,last,event,previous)=>event!==previous&&time-last>=2;const voices=(n,cap)=>Math.max(0,Math.min(n,cap));a(lod(44,true));a(!lod(44,false));a(!lod(49,true));a(reaction(5,3,'pass','start'));a(!reaction(5,3,'pass','pass'));a(!reaction(4,3,'pass','start'));a.equal(voices(20,4),4);
+          JS
