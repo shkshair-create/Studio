@@ -1,0 +1,24 @@
+name: EMBER RIDGE audio contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-game-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored audio control fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const c=x=>Math.max(0,Math.min(1,x));
+          const mix=r=>[Math.cos(c(r)*Math.PI/2),Math.sin(c(r)*Math.PI/2)];
+          const doppler=v=>Math.min(1.2,Math.max(.8,343/(343-Math.min(60,Math.max(-60,v)))));
+          const skid=(active,s)=>active?s>.14:s>.22;
+          const cheer=(now,last,visible)=>visible&&now-last>=2;
+          a.deepEqual(mix(-1),[1,0]);
+          for(const r of [0,.25,.5,.75,1,2]) a(Math.abs(mix(r).reduce((s,x)=>s+x*x,0)-1)<1e-12);
+          a.equal(doppler(0),1);a(doppler(30)>1&&doppler(-30)<1);a(doppler(1000)<=1.2);
+          a(!skid(false,.18));a(skid(true,.18));a(!skid(true,.1));a(skid(false,.3));
+          a(cheer(4,2,true));a(!cheer(3,2,true));a(!cheer(4,2,false));
+          JS
