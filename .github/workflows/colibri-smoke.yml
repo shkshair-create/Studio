@@ -31,7 +31,8 @@ jobs:
           if size+2**30 > shutil.disk_usage('.').free or size+2**31 > ram: raise SystemExit('Small 2B candidate did not fit conservative resource guard')
           with urllib.request.urlopen('https://huggingface.co/'+repo+'/resolve/'+m['sha']+'/'+urllib.parse.quote(name),timeout=60) as r,open('model.gguf','wb') as f: shutil.copyfileobj(r,f)
           PY
-          COLI_MODEL="$PWD/model.gguf" OMP_NUM_THREADS=4 engine/c/coli serve --host 127.0.0.1 --port 8000 --model-id smoke >server.log 2>&1 &
+          engine/c/coli import --out "$PWD/model.colibri" "$PWD/model.gguf"
+          COLI_MODEL="$PWD/model.colibri" OMP_NUM_THREADS=4 engine/c/coli serve --host 127.0.0.1 --port 8000 --model-id smoke >server.log 2>&1 &
           pid=$!
           for i in {1..90}; do curl -fsS http://127.0.0.1:8000/v1/models && break; kill -0 "$pid"; sleep 2; done
           python3 - <<'PY'
