@@ -259,3 +259,43 @@ Studio originals. The [three separate Actions jobs](.github/workflows/ember-ridg
 **Edge cases:** Two cars hit the same fence in one tick, rewind through an event, a breakable is unloaded before debris expiry, full debris pool, zero impulse impacts, and restart during a collision callback.
 
 **Acceptance:** The breakables job tests threshold boundaries, duplicate impacts, shared budget exhaustion and reclaimed capacity. Engine sign-off: replay the same run, densely hit props on the weakest target, and verify collider transitions, stable tick time and bounded active bodies.
+
+## EMBER/RIDGE — deep dynamic sky and spectators
+
+Studio originals. The [two dedicated Actions jobs](.github/workflows/ember-ridge-sky-spectators.yml) validate reference behavior; complete the separate engine and device checks before shipping.
+
+### Dynamic 3D sky: clouds, stars, sun and twilight
+
+**Goal:** Keep the sky, terrain lighting, shadows and reflections consistent from sunrise through night while preserving track readability. Begin with a stylized 24-hour loop and one weather profile before adding geography or seasonal models.
+
+1. **Set one authoritative sky clock.** Wrap hours with positive modulo; use fixed simulation time or replay snapshots, never the local wall clock during a race. Define artist keyframes at night, dawn, noon, sunset and night again. For time skips, use an explicit blend interval or a deliberate cut; do not leave stale night shadows on a suddenly bright scene.
+2. **Drive a shared sun vector.** Start with a unit vector in an authored orbital plane, then rotate that plane to match the level's compass and desired path. Feed the same vector to the visible sun, directional light, atmosphere, volumetric fog and shadow system. Smoothly dim direct light below the horizon and blend ambient probes independently to preserve visibility.
+3. **Author sunrise and sunset in linear light.** Separate horizon haze, zenith color, sun tint and exposure. Use warm low-angle scattering with cooler upper sky; let the sunrise and sunset use distinct palettes if desired. Blend over angle or time rather than jumping at fixed minutes. Keep exposure changes gradual, and check the track and HUD remain readable at every keyframe.
+4. **Add clouds and stars as separate layers.** Advect clouds with continuous wind offsets; keep distant layers anchored to world direction, not the car. Use a stable seed and crossfade weather profiles rather than reseeding clouds each frame. Fade star intensity below nautical-style twilight thresholds chosen for the game, attenuate by cloud cover, and do not draw clouds behind the visible sun disc as an opaque screen effect. Use an inexpensive baked sky or layered cloud texture before offering raymarched clouds.
+5. **Budget shadows and reflections.** Refresh environment lighting at scheduled intervals or threshold changes rather than rebuilding reflection probes every frame. Fade distant shadows, retain a low-cost reflection fallback, and measure shadow and cloud costs independently on the weakest target. Treat sky rendering, direct light and baked scene lighting as separate owners.
+
+**Small example:** For a stylized orbit, 06:00 and 18:00 place the sun at the horizon with strong twilight warmth; 12:00 has high direct light and no stars; at 00:00 stars are visible in clear weather but hidden at full cloud cover. Comparing 23:59 and 00:01 should show a small continuous change, not a jump.
+
+**Common mistakes:** Mixing degrees and radians; interpolating across midnight through noon; using different sun angles for shadows and sky; blending gamma-encoded colors; pushing auto-exposure so aggressively that sunset bleaches out; leaving stars visible in heavy cloud or broad daylight.
+
+**Edge cases:** Negative hours, a replay seeking across midnight, weather changing mid-sunset, very low sun and shadow acne, tunnels opening onto a bright sky, pause/time-scale changes, and costly reflection refreshes during a race.
+
+**Acceptance:** The sky job checks period and unit-vector stability, midnight continuity, sunrise/sunset warmth, daytime star suppression and cloud attenuation. Engine sign-off: capture the same turn at dawn, noon, sunset and cloudy night, compare shadow/sky direction and reflections, then measure frame cost during the worst transition.
+
+### 3D spectators: grandstands, variation, ambience and race reactions
+
+**Goal:** Make stands feel populated and responsive without competing with race cues or consuming one animated actor and audio source per seat. Build one stand beside a known timing gate before duplicating zones.
+
+1. **Author stand zones and stable seats.** Give each stand an ID, view bounds, seating transform list, event window and audio anchor. Hash zone and seat IDs into stable appearance, outfit, animation phase and occupancy; use a weighted palette and reserve visible aisles. Preserve the assignment across replay, streaming reload and camera changes.
+2. **Instance geometry and set visual tiers.** Share a small rig/mesh palette and batch or instance seats by mesh/material. Run skeletal reactions only in the nearest tier; use inexpensive idle motion or baked animation for distant tiers, and cull unseen sections. Apply distance hysteresis so stands do not oscillate at thresholds. Start with a measured crowd budget, not a target headcount.
+3. **Trigger cheers from race events, not proximity polling.** Emit a one-shot when a racer crosses a stand’s directed plane/window. Give the event a unique lap/racer/zone ID, deduplicate before playback and apply a per-zone cooldown. Use seeded variations in clap, flag and stand-up reactions; spread start times slightly so the whole section does not animate in sync. Support replay from the event timeline and clear cooldowns explicitly on race restart.
+4. **Mix ambience and reactions separately.** Use one positional bed and a limited pool of burst voices per zone or nearby stand cluster. Apply distance attenuation and trackside occlusion, cap cumulative gain and duck ambience for countdown, warnings and other race-critical cues. Bind to the crowd volume/mute setting and provide a visual reaction even when sound is off. Use self-created or clearly licensed free audio.
+5. **Profile spectator-heavy and spectator-free runs.** Compare GPU draw calls, animated instances, CPU event work and active audio voices on the same camera route. Stress a packed grid passing two adjacent stands, verify clean exits and swap lower tiers first when budgets are missed.
+
+**Small example:** A forward race pass at tick 100 triggers a cheer. A duplicate from the same pass or another crossing during a 120-tick zone cooldown does not. A new forward crossing at tick 220 may trigger again; reversing across the plane does not. All seats keep their seeded outfits on replay, and crowd mute silences audio without suppressing visual cheering.
+
+**Common mistakes:** Spawning cheers on every frame inside the zone, restarting seat randomization on visibility changes, enabling collision on every spectator, mixing one loop per character, and letting crowd bursts mask the start countdown.
+
+**Edge cases:** Several cars cross in the same tick, overlapping stands, reverse direction, replay seek or restart, split-screen listener disagreement, unload while a cheer plays, volume changes mid-burst and a full voice pool.
+
+**Acceptance:** The spectator job checks stable appearance variation, directional trigger behavior, deduplication, cooldown boundaries and capped/muted gain. Engine sign-off: replay a packed grid twice, check zone-specific reactions and visual sync, then profile peak active rigs and audio voices on a representative phone.
