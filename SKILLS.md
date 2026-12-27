@@ -657,3 +657,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a +45 kW part paired with a 230 kW baseline and 250 kW class cap resolves to 250 kW in the preview and consumes the appropriate class budget; changing orange paint to black changes nothing in the stat model. Common mistakes: treating painted metal as bare metal, counting the same slot twice, silently switching a retired part and allowing race-time tuning. Edge cases: invalid transforms, old saves, loading failures and tier-specific materials.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-customization.yml).
+
+## EMBER/RIDGE: Civilian traffic AI and collision avoidance
+
+Credit: Studio-authored EMBER/RIDGE skill. Intended for fictional racing simulation, not real vehicle control.
+
+1. Author directed lane splines with speed profiles and intersection connectors. Validate connectivity, lane direction and clearance. Advance lane state by arc length on a fixed simulation step; use a spatial index to find nearby leaders and conflicts without scanning every car.
+2. Compute bounded steering and acceleration targets from a lookahead point and the leader gap. Assign explicit states approach, queue, cross, recover and despawn. At red or unavailable intersection, stop before the line; a car already in the conflict zone should clear it when safe rather than stopping solely due to a changed light.
+3. Reserve intersection conflict zones using deterministic ordering. For a lane change require both front and rear clearance plus target lane validity, hold a short commitment window and avoid oscillation. If clearance closes during the maneuver, apply bounded easing or braking; never teleport into an occupied lane.
+4. Model panic as brief braking, horn and reduced speed bias with cooldown, not sudden random swerves. Enable virtual-sensor fallback when state is invalid: hold lane and brake conservatively. Limit spawn to collision-ready lanes outside view, with capacity and gap checks; distant agents can use lower update rates without changing intersection ownership.
+5. Exercise queued red lights, simultaneous arrivals, blocked exits, sudden player intrusion, wet braking and long traffic jams. Track contacts, hard braking and starvation; add controlled recovery only at safe despawn/respawn sockets. Tune density after profiling physics budget and visible traffic continuity.
+
+Example: a civilian with sufficient front gap but insufficient target-lane rear gap stays behind instead of forcing a merge. Common mistakes: responding only to front gaps, deadlocking a blocked intersection, abrupt steering noise, recycling a visible car and allowing low-rate traffic to reserve a zone twice. Edge cases: signal changes mid-crossing, missing lane connector, overlapping spawns, zero-length lanes and replay determinism.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-traffic-ai.yml).
