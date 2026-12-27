@@ -19,7 +19,7 @@ jobs:
           trap 'kill "$mon" || true; sort -nr samples | head -1; sort -k2,2nr samples | head -1; head -1 samples; tail -30 server.log || true' EXIT
           git clone --depth 1 https://github.com/JustVugg/colibri.git engine
           git -C engine rev-parse HEAD
-          make -C engine qwen36 ARCH=native -j2
+          make -C engine/c qwen36 ARCH=native -j2
           python3 - <<'PY'
           import json,shutil,urllib.request,urllib.parse
           repo='LiquidAI/LFM3-VL-2B-GGUF'
