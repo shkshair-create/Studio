@@ -713,3 +713,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: with a 100 MB illustrative budget and 80 MB resident, a request needing 12 MB resident plus 12 MB scratch is deferred or preceded by eviction. Common mistakes: no hysteresis, freeing pinned assets, treating fetch success as readiness and overcommitting during decode. Edge cases: aborted uploads complete late, client backgrounds mid-stream, stale generation and two owners share one texture.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-world-streaming.yml).
+
+## EMBER/RIDGE: Minimap, GPS line and checkpoint guidance
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Project world X/Z into a documented map frame with consistent origin, units and handedness. Translate by map center, optionally rotate by inverse car heading, scale, then apply screen Y inversion once. Keep markers and route segments on the same transform. Offer north-up and heading-up and smooth presentation without altering progress.
+2. Build the GPS line from the validated directed route graph. Snap to compatible road segment using lane, heading, height layer and prior segment rather than nearest point alone. Trim line behind the player and show future bends with a bounded lookahead. Reroute only after sustained off-route evidence and use generation IDs to discard out-of-order results.
+3. Display the next required checkpoint as a numbered shape with border contrast; pair route color with pattern or thickness. Clip line segments correctly and indicate off-screen objectives at the edge. Group distant rivals and hide decorative icons before shrinking labels. Give route instructions a brief non-color cue and avoid announcing position each frame.
+4. Read checkpoint completion from the authoritative race event, not map proximity. Keep branch choice, missed gate and wrong-way state distinct. If no route exists, display a recoverable no-route message and last known direction instead of drawing a straight path through walls. Preserve map preferences through menus and reset stale smoothing after teleport.
+5. Test stacked roads, route loops, rapid orientation changes, reverse, missing data, small viewports, high-contrast settings and stale reroutes. Verify a rendered route visually on a phone; synthetic math checks no actual readability.
+
+Example: a car under a bridge should remain on the lower road even if its X/Z coordinates match the bridge centerline. Common mistakes: rotating icons twice, using screen distance to award checkpoints, letting the GPS flicker across branches, and relying on color only. Edge cases: zero scale, teleport, missing checkpoint event and offline route bounds.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-route-ui.yml).

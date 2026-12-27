@@ -1,0 +1,15 @@
+name: EMBER RIDGE route-ui contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-route-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const project=(x,z,cx,cz,s)=>[(x-cx)*s,-(z-cz)*s];const snap=(nodes,layer)=>nodes.filter(n=>n.layer===layer).sort((a,b)=>a.dist-b.dist)[0]?.id??null;const next=(now,expected,event)=>event===expected?now+1:now;const accept=(id,epoch)=>id===epoch;a.deepEqual(project(12,7,10,4,2),[4,-6]);a.equal(snap([{id:'upper',layer:2,dist:0},{id:'lower',layer:1,dist:2}],1),'lower');a.equal(snap([],1),null);a.equal(next(1,'g2','g3'),1);a.equal(next(1,'g2','g2'),2);a(!accept(1,2));
+          JS
