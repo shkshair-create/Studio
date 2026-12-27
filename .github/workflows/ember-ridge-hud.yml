@@ -1,0 +1,19 @@
+name: EMBER RIDGE HUD contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-race-hud:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored HUD fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const speed=(v,m)=>Number.isFinite(v)?Math.round(Math.abs(v)*(m?2.23694:3.6)):null;
+          const reduce=(s,[event,id,control])=>{let p=new Map(s.p);if(event==='pause'||event==='blur')return {paused:true,p:new Map()};if(event==='resume')return {paused:false,p:new Map()};if(event==='down'&&!s.paused)p.set(id,control);if(event==='up'||event==='cancel')p.delete(id);return {...s,p};};
+          a.equal(speed(20,false),72);a.equal(speed(-20,true),45);a.equal(speed(NaN,false),null);
+          let s={paused:false,p:new Map()};for(const ev of [['down',1,'steer'],['down',2,'gas'],['cancel',1]])s=reduce(s,ev);a.deepEqual([...s.p.values()],['gas']);
+          s=reduce(s,['pause']);s=reduce(s,['down',3,'gas']);a.equal(s.p.size,0);a.equal(s.paused,true);s=reduce(s,['resume']);a.equal(s.paused,false);a.equal(s.p.size,0);
+          JS
