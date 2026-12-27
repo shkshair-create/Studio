@@ -25,3 +25,4 @@
 - [Namaz Card](NAMAZ-CARD.md) — [AlAdhan API](https://aladhan.com/prayer-times-api) and [terms](https://aladhan.com/credits-and-terms).
 
 - [Video Style Blueprint](VIDEO-STYLE-BLUEPRINT.md) — video companion to [Passive Reverse Engineering](PASSIVE-REVERSE-ENGINEERING.md); [ffprobe reference](https://ffmpeg.org/ffprobe.html).
+- [Video Editing Coach](VIDEO-EDITING-COACH.md) — editing rules, Earth Atlas practice assignment, quality gates, and feedback loop.
