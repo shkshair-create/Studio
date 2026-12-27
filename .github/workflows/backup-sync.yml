@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           source_sha=$(git -C ../studio rev-parse HEAD)
           source_tree=$(git -C ../studio rev-parse HEAD^{tree})
-          git fetch --no-tags ../studio HEAD
+          git fetch --update-shallow --no-tags ../studio HEAD
           git rm -r --cached --ignore-unmatch -- studio-snapshot
           git read-tree --prefix=studio-snapshot/ FETCH_HEAD
           result_tree=$(git write-tree)
