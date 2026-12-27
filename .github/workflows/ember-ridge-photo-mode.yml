@@ -1,0 +1,15 @@
+name: EMBER RIDGE photo-mode contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-photo-mode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const size=(w,h,cap)=>{if(![w,h,cap].every(Number.isInteger)||Math.min(w,h,cap)<1)return null;const s=Math.min(1,cap/Math.max(w,h));return [Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s))];};const enter=(live,replay)=>!live||replay;const filename=b=>b?.type==='image/png'?'photo.png':b?.type==='image/jpeg'?'photo.jpg':null;a.deepEqual(size(3840,2160,1920),[1920,1080]);a.deepEqual(size(1080,1920,1920),[1080,1920]);a.equal(size(0,1080,1920),null);a(!enter(true,false));a(enter(true,true));a.equal(filename(null),null);a.equal(filename({type:'image/jpeg'}),'photo.jpg');
+          JS
