@@ -1,0 +1,17 @@
+name: EMBER RIDGE profiling contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-profiling:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const p=(xs,q)=>{if(!xs.length||xs.some(x=>!Number.isFinite(x)||x<0))return null;return [...xs].sort((x,y)=>x-y)[Math.ceil(q*xs.length)-1];};
+          const bytes=(w,h)=>{let n=0;while(true){n+=4*w*h;if(w===1&&h===1)return n;w=Math.max(1,w>>1);h=Math.max(1,h>>1);}};
+          a.equal(p([40,20,25],.95),40);a.equal(p([], .95),null);a.equal(p([NaN],.95),null);a(p(Array(18).fill(24).concat(37,40),.95)>30);a.equal(bytes(4,2),44);
+          JS
