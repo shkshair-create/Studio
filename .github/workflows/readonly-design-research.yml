@@ -1,0 +1,64 @@
+name: Read-only game design and research acceptance
+on:
+  push:
+    branches: [studio-readonly-game-design-research]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  core_loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check pinned text and run Studio fixture
+        run: |
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/skills/core-loop-mechanics/SKILL.md -o skill.md
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/LICENSE -o license.txt
+          grep -q '^name: core-loop-mechanics' skill.md
+          grep -qi 'MIT License' license.txt
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const check=s=>s.goal&&s.obstacle&&s.feedback&&s.reward&&s.choices.length>=2&&new Set(s.choices.map(c=>c.bestIn)).size>=2;const loop={goal:'finish clean',obstacle:'tight turn',feedback:'grip indicator',reward:'clean sector',choices:[{bestIn:'corner'},{bestIn:'straight'}]};a.ok(check(loop));a.ok(!check({...loop,reward:''}));a.ok(!check({...loop,choices:[{bestIn:'corner'},{bestIn:'corner'}]}));
+          JS
+  narrative:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check pinned text and run Studio fixture
+        run: |
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/skills/narrative-director/SKILL.md -o skill.md
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/LICENSE -o license.txt
+          grep -q '^name: narrative-director' skill.md
+          grep -qi 'MIT License' license.txt
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const review=x=>x.want&&x.obstacle&&x.beats.every(b=>!b.required||b.channel!=='optional')&&x.themes.every(t=>x.mechanics.includes(t.mechanic));const story={want:'earn a place on the team',obstacle:'qualifying time',themes:[{mechanic:'clean sector'}],mechanics:['clean sector'],beats:[{required:true,channel:'race briefing'}]};a.ok(review(story));a.ok(!review({...story,beats:[{required:true,channel:'optional'}]}));a.ok(!review({...story,mechanics:[]}));
+          JS
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check pinned text and run Studio fixture
+        run: |
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/skills/scope-feasibility/SKILL.md -o skill.md
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/gamesdesigners-source/agent-game-design-skills/8f9d79adf52444c4ca1ee114efa4b85c09f4f48f/LICENSE -o license.txt
+          grep -q '^name: scope-feasibility' skill.md
+          grep -qi 'MIT License' license.txt
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const total=xs=>xs.reduce(([lo,hi],x)=>[lo+x[0],hi+x[1]],[0,0]);const work=[[3,5],[2,4],[1,2]];a.deepEqual(total(work),[6,11]);a.ok(total(work)[1]>8);a.ok(total(work.slice(0,2))[1]>8);a.ok(total([work[0],work[2]])[1]<=8);
+          JS
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check pinned text and run Studio fixture
+        run: |
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/source-driven-development/SKILL.md -o skill.md
+          curl -fsSL --retry 2 --max-time 25 https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/LICENSE -o license.txt
+          grep -q '^name: source-driven-development' skill.md
+          grep -qi 'MIT License' license.txt
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const review=(claim,source)=>source?.kind==='official'&&source.version===claim.version&&source.section&&source.evidence?.includes(claim.fact)?'supported':'unverified';const c={version:'v3',fact:'supports offline caching'};const ev={kind:'official',version:'v3',section:'#offline',evidence:'supports offline caching'};a.equal(review(c,ev),'supported');a.equal(review(c,{...ev,version:'v2'}),'unverified');a.equal(review(c,{...ev,kind:'community'}),'unverified');a.equal(review(c,{...ev,evidence:'online only'}),'unverified');
+          JS
