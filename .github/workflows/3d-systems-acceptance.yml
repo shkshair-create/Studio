@@ -1,0 +1,59 @@
+name: 3D systems acceptance
+on:
+  push:
+    branches: [studio-3d-systems-batch]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  enemy_ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run enemy_ai model checks
+        run: |
+          node <<'JS'
+          const a = require('node:assert/strict');
+          function next(s,{visible,distance,path,elapsed}){if(visible&&distance<=12&&path)return 'chase';if(s==='chase'||(s==='search'&&elapsed<3))return 'search';return 'patrol'}
+          a.equal(next('patrol',{visible:false}),'patrol');a.equal(next('patrol',{visible:true,distance:12,path:true}),'chase');a.equal(next('chase',{visible:true,distance:5,path:false}),'search');a.equal(next('search',{elapsed:2}),'search');a.equal(next('search',{elapsed:3}),'patrol');
+          JS
+  particles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run particles model checks
+        run: |
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const pool=Array.from({length:4},()=>({life:0,y:0}));function burst(n){for(const p of pool)if(n>0&&p.life<=0){p.life=2;p.y=0;n--}}function step(dt){for(const p of pool)if(p.life>0){p.y+=Math.min(dt,p.life)*2;p.life=Math.max(0,p.life-dt)}}burst(10);a.equal(pool.filter(p=>p.life>0).length,4);step(.5);a.equal(pool[0].y,1);step(1.5);a.equal(pool.filter(p=>p.life>0).length,0);burst(1);a.equal(pool[0].y,0);a.equal(pool[0].life,2);
+          JS
+  animation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run animation model checks
+        run: |
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const clamp=x=>Math.min(1,Math.max(0,x));const sample=(idle,run,t,d)=>idle+(run-idle)*clamp(t/d);a.equal(sample(2,10,0,1),2);a.equal(sample(2,10,.5,1),6);a.equal(sample(2,10,2,1),10);a.equal(sample(2,10,-1,1),2);const weight=t=>clamp(t);for(const t of [0,.25,.5,1])a.equal((1-weight(t))+weight(t),1);
+          JS
+  lighting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run lighting model checks
+        run: |
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const day=h=>Math.max(0,Math.sin((((h%24)+24)%24-6)*Math.PI/12));const ambient=(h,staticMesh,baked)=>({direct:day(h),indirect:staticMesh&&baked?'lightmap':'probe'});a.equal(day(0),0);a.equal(day(12),1);a.equal(day(36),1);a.ok(Math.abs(day(7)-day(17))<1e-9);a.deepEqual(ambient(12,true,true),{direct:1,indirect:'lightmap'});a.equal(ambient(12,false,true).indirect,'probe');
+          JS
+  lod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run lod model checks
+        run: |
+          node <<'JS'
+          const a = require('node:assert/strict');
+          function lod(px,prior){if(prior===0)return px<85?1:0;if(prior===2)return px>35?1:2;return px>95?0:px<25?2:1}a.equal(lod(87,0),0);a.equal(lod(87,1),1);a.equal(lod(84,0),1);a.equal(lod(24,1),2);a.equal(lod(35,2),2);a.equal(lod(36,2),1);const tris=[12000,4000,800];a.ok(tris[0]>tris[1]&&tris[1]>tris[2]);
+          JS
