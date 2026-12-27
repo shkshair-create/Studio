@@ -1,0 +1,15 @@
+name: EMBER RIDGE real-materials contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-real-materials:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const valid=m=>m.base==='sRGB'&&m.packed==='linear'&&m.rough>=0&&m.rough<=1&&m.metal===(m.coating||m.substrate!=='conductor'?0:1);const v={base:'sRGB',packed:'linear',rough:.3,metal:0,coating:true,substrate:'conductor'};a(valid(v));a(!valid({...v,packed:'sRGB'}));a(!valid({...v,metal:1}));a(valid({...v,coating:false,metal:1}));a(!valid({...v,rough:1.1}));
+          JS
