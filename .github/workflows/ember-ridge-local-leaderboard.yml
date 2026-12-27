@@ -1,0 +1,15 @@
+name: EMBER RIDGE local-leaderboard contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-local-leaderboard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const record=(rows,x,epoch)=>x.epoch!==epoch||!Number.isSafeInteger(x.ms)||x.ms<1||rows.some(y=>y.id===x.id)?rows:[...rows,x].sort((u,v)=>u.ms-v.ms||u.seq-v.seq||u.id.localeCompare(v.id)).slice(0,3);const reset=(boards,k)=>({...boards,[k]:[]});let rows=record([],{id:'b',ms:20,seq:2,epoch:1},1);rows=record(rows,{id:'a',ms:20,seq:1,epoch:1},1);a.deepEqual(rows.map(x=>x.id),['a','b']);a.equal(record(rows,{id:'a',ms:1,seq:3,epoch:1},1),rows);a.equal(record(rows,{id:'c',ms:1,seq:3,epoch:0},1),rows);a.deepEqual(reset({time:rows,drift:[2]},'time'),{time:[],drift:[2]});
+          JS
