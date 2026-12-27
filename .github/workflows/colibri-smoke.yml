@@ -32,13 +32,13 @@ jobs:
           with urllib.request.urlopen('https://huggingface.co/'+repo+'/resolve/'+m['sha']+'/'+urllib.parse.quote(name),timeout=60) as r,open('model.gguf','wb') as f: shutil.copyfileobj(r,f)
           PY
           engine/c/coli import --out "$PWD/model.colibri" "$PWD/model.gguf"
-          COLI_MODEL="$PWD/model.colibri" OMP_NUM_THREADS=4 engine/c/coli serve --host 127.0.0.1 --port 8000 --model-id smoke >server.log 2>&1 &
+          COLI_MODEL="$PWD/model.colibri" OMP_NUM_THREADS=4 engine/c/coli serve --host 127.0.0.1 --port 8000 --model-id smoke --ctx 4096 >server.log 2>&1 &
           pid=$!
           for i in {1..90}; do curl -fsS http://127.0.0.1:8000/v1/models && break; kill -0 "$pid"; sleep 2; done
           python3 - <<'PY'
           import json,time,urllib.request
           def ask(prompt):
-              body=dict(model='smoke',messages=[dict(role='user',content=prompt)],stream=True,max_tokens=180,temperature=0)
+              body=dict(model='smoke',messages=[dict(role='user',content=prompt)],stream=True,max_tokens=800,temperature=0)
               req=urllib.request.Request('http://127.0.0.1:8000/v1/chat/completions',json.dumps(body).encode(),{'Content-Type':'application/json'})
               start=time.monotonic(); first=None; result=''
               with urllib.request.urlopen(req,timeout=120) as r:
@@ -48,6 +48,7 @@ jobs:
                       if data==b'[DONE]': break
                       for x in json.loads(data).get('choices',[]):
                           text=x.get('delta',{}).get('content') or ''
+                          if x.get('finish_reason'): print('Finish reason:',x['finish_reason'],flush=True)
                           if text and first is None: first=time.monotonic()-start
                           result+=text
               print('First visible content seconds:',first,'Total:',time.monotonic()-start)
