@@ -461,3 +461,17 @@ Example: tapping Brake at rest does not complete the brake step; entering the ma
 Example: last server confirmation is sequence 10 at position 100; local sequences 11 and 12 each add one unit in a simplified replay. Restore to 100 and replay to 102; a late snapshot for an older tick must not roll back the camera. Common mistakes: trusting client lap times, interpolating the local driver instead of predicting, unbounded reliable backlogs, comparing monotonic clocks across devices, hiding divergence with smoothing. Edge cases: dupes, reordering, burst loss, stale epoch, background-tab throttling, reconnect at finish, and input-history exhaustion. The synthetic test verifies contract mechanics; it does not measure live latency or replace two-client impairment testing.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-netcode.yml).
+
+## EMBER/RIDGE: Car physics tuning deep dive
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Lock units (m, kg, s), fixed simulation step, test mass, axle load and driven wheels before tuning. Log travel, normal loads, signed wheel slip, yaw rate and throttle. Verify static sag and left/right symmetry on level ground. Estimate wheel spring rate as static wheel load divided by desired sag; start with damping c = 2 ζ √(km) using sprung mass at that corner, then account for suspension motion ratio. Keep bump stops progressive; never give an airborne wheel ground force.
+2. Test straight braking then steady circle before combining inputs. Calculate longitudinal slip from wheel surface speed minus longitudinal ground speed with a bounded low-speed denominator. Estimate lateral slip angle from local contact velocity and soften at walking speed. Apply a combined grip limit proportional to normal force; throttle and cornering compete for that budget. Tune front/rear response independently from peak grip.
+3. Use a repeatable drift entry, hold, and recovery course. Log entry speed, yaw overshoot and actual steering, then tune rear breakaway progression and countersteer assist separately. Reduce assist near recovery; do not hide a discontinuous tire model with camera shake. Re-test wet and dry surfaces.
+4. Choose ratios by wheel torque and drivetrain limits, not speed alone. Add upper/lower shift thresholds plus dwell and torque blending. Begin with an open differential, then trial limited torque bias or locking under throttle; tune coast separately to avoid entry understeer. Bound delivered wheel torque to what the drivetrain can supply.
+5. Compare a fixed replay across frame rates, curb strikes, wheel lift, reverse, lockup and respawn. Log stopping distance, slip at peak force, recovery overshoot and shift events; evaluate subjective feel independently.
+
+Example: 3 kN static wheel load and 0.10 m sag imply 30 kN/m at the wheel. A wheel requesting 3 kN braking and 4 kN lateral on a 4 kN grip budget scales both requests by 0.8. Common mistakes: inconsistent coordinate signs, applying friction twice, tuning drift before static load, shifting repeatedly on a threshold. Edge cases: NaN telemetry, near-zero speed, drivetrain reversal, unloaded inside wheel. Synthetic tests do not validate vehicle feel.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-car-tuning.yml).
