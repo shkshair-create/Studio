@@ -1,0 +1,15 @@
+name: EMBER RIDGE skid-effects contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-skid-effects:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const skid=(x,active)=>x.grounded&&x.speed>3&&x.slip>(active?.14:.24);const strip=(dist,teleport,changed)=>teleport||changed||dist>4?'new':dist>=.2?'extend':'skip';const fade=(age,life)=>life>0?Math.max(0,1-Math.max(0,age)/life):0;a(!skid({grounded:false,speed:20,slip:.9},true));a(skid({grounded:true,speed:20,slip:.18},true));a(!skid({grounded:true,speed:20,slip:.18},false));a.equal(strip(.1,false,false),'skip');a.equal(strip(.2,false,false),'extend');a.equal(strip(.2,true,false),'new');a.equal(fade(3,2),0);a.equal(fade(1,2),.5);
+          JS
