@@ -769,3 +769,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: two 63,125 ms attempts share rank 1; persisted insertion order decides which appears first. Resetting time trial leaves drift records intact. Common mistakes: sorting formatted strings, using one global reset key, and claiming device-local data is a global ranked result.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-local-leaderboard.yml).
+
+## EMBER/RIDGE: Accessible racing controls and cues
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Inventory critical cues: next gate, wrong way, race start, collision warning and pause. Pair color with a shape, icon, label or pattern, and sound with text or visual equivalent. Verify bright/dark backgrounds and visually distinct palettes; color simulation is a screening step, not user testing.
+2. Define an optional one-hand mode with left/right mirrored thumb zones and selectable auto-throttle plus clearly reachable brake and pause. Avoid requiring simultaneous distant inputs. Allow remapping, reject conflicting bindings, and clear held inputs on blur, pause and pointer cancellation. Preserve keyboard navigation and an easy restore-defaults control.
+3. Respect larger text and configurable HUD scaling; reflow captions and warnings before shrinking fonts. Keep essential cues outside unsafe screen insets. Ensure focus visibility and restore it after pause/settings. Test common long strings and both portrait and landscape.
+4. Caption meaningful cues with named sources and brief direction where useful. Independent subtitle and voice volume controls are required; muting the game must not remove selected captions. Deduplicate repeated cues and rate-limit spoken/screen-reader announcements. Provide reduced motion and non-flashing alternatives.
+5. Verify muted races, one-hand completion, keyboard focus, narrow layout at large text, captions during rapid cues, and change settings mid-race. Collect feedback from users of the intended interaction modes before claiming real accessibility.
+
+Example: an upcoming turn uses an arrow and label as well as an orange cue, while the voice alert also has a subtitle. Common mistakes: color-only gates, captions covering controls, auto-throttle continuing during pause, and rendering HUD text only in canvas with no accessible equivalents.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-race-accessibility.yml).
