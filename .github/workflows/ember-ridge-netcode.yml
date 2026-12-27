@@ -1,0 +1,19 @@
+name: EMBER RIDGE netcode contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-netcode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const apply=(s,x)=>x.epoch!==s.epoch||x.tick<=s.tick||x.ack<s.ack?s:{...s,tick:x.tick,ack:x.ack,pos:x.pos+s.pending.filter(i=>i.seq>x.ack).reduce((n,i)=>n+i.delta,0),pending:s.pending.filter(i=>i.seq>x.ack)};
+          const base={epoch:1,tick:20,ack:9,pos:95,pending:[{seq:10,delta:1},{seq:11,delta:1},{seq:12,delta:1}]};
+          let s=apply(base,{epoch:1,tick:21,ack:10,pos:100});a.equal(s.pos,102);a.deepEqual(s.pending.map(i=>i.seq),[11,12]);a.equal(apply(s,{epoch:1,tick:20,ack:10,pos:90}),s);a.equal(apply(s,{epoch:0,tick:30,ack:11,pos:1}),s);
+          const display=(x,y,t)=>t>x.tick+8&&t>y.tick+2?y.pos:x.pos+(y.pos-x.pos)*Math.max(0,Math.min(1,(t-x.tick)/(y.tick-x.tick)));
+          a.equal(display({tick:10,pos:20},{tick:14,pos:28},12),24);a.equal(display({tick:10,pos:20},{tick:14,pos:28},25),28);
+          JS
