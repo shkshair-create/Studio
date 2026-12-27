@@ -685,3 +685,17 @@ Credit: Studio-authored EMBER/RIDGE skill. Scope: fictional track props only.
 Example: a fence with threshold 20 breaks at normal impulse 25 even if only two of its six decorative fragments fit the pool. Common mistakes: fracturing every mesh at runtime, spawning near-infinite pieces, awarding repeated points, and mistaking a brush for a hard hit. Edge cases: prop already unloaded, invalid impulse, race reset and recycled handles stale in callbacks.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-prop-breakage.yml).
+
+## EMBER/RIDGE: Spectator stands, animation LOD and sound
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Place seating in authored sections. Give seats stable IDs and a seeded choice of spectator model, palette, animation offset and occupancy. Keep entrances clear and bound variant counts to avoid one draw call per person. Profile nearby and distant stands separately.
+2. Animate near groups with a small rigged or baked loop palette; use instanced baked silhouettes at middle distance and stands baked into a distant mesh or billboard. Use distance hysteresis and cap per-frame transitions. Preserve silhouette, colors and approximate pose timing across tiers. Never change crowd density every time the camera turns.
+3. Drive idle-to-cheer through race events (pass, overtake, finish), a per-section cooldown and a stable event ID. Schedule small seeded offsets, vary amplitude and decay back to idle. Update far sections at a lower rate while preserving timing. Replay seeking clears queued reactions and rebuilds from the replay tick.
+4. Give each stand a positional ambient bed and a few pooled cheer one-shots rather than hundreds of emitters. Prioritize nearby stands, cap crowd voices, and duck crowd audio under important race cues using smooth ramps. Provide independent crowd volume; preserve visual feedback when muted.
+5. Test entry to stands, reverse direction, repeated laps, fast camera cuts, mute, reduced motion and low-tier phones. Measure draw calls, average and p95 frame time, audio peaks and concurrent voices. The fixture validates policy settings, not appearance or loudness.
+
+Example: near-detail enters inside 40 m and stays until past 48 m to avoid toggling at a distance boundary. Common mistakes: synchronized cheer loops, individual audio emitters, excess animation bones and instant LOD flips. Edge cases: no spectators, replay direction switch, occluded stands, identical event IDs and sound clipping at the finish.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-spectator-stands.yml).
