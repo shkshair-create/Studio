@@ -1,0 +1,15 @@
+name: EMBER RIDGE track-editor contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-track-editor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const valid=d=>{if(d.v!==1||d.gates.length>20||!d.gates.every(x=>typeof x.id==='string'&&Number.isFinite(x.x)&&Math.abs(x.x)<1000))return false;const ids=new Set(d.gates.map(x=>x.id));if(ids.size!==d.gates.length||!ids.has(d.start)||!ids.has(d.finish)||d.edges.some(e=>!e.every(i=>ids.has(i))))return false;const seen=new Set();const walk=x=>x===d.finish||!seen.has(x)&&(seen.add(x),d.edges.some(e=>e[0]===x&&walk(e[1])));return !!walk(d.start);};const good={v:1,gates:[{id:'a',x:0},{id:'b',x:1}],start:'a',finish:'b',edges:[['a','b']]};a(valid(good));a(!valid({...good,edges:[['b','a']]}));a(!valid({...good,edges:[['a','z']]}));a(!valid({...good,gates:[{id:'a',x:Infinity},{id:'b',x:1}]}));
+          JS

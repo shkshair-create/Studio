@@ -615,3 +615,17 @@ Credit: Studio-authored EMBER/RIDGE skill. Free source candidates to verify per 
 Example: an orange painted fairing is dielectric even if its glossy highlight is bright; exposed aluminum at a chip gets a metal mask. Common mistakes: sampling a highlight as base color, storing roughness as sRGB, baking ambient shadows into albedo, and clipping highlight detail. Edge cases: layered metal flakes, dirt coverage, clear coats, mixed lighting and compressed normals.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-real-materials.yml).
+
+## EMBER/RIDGE: Player track editor and sharing
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define a versioned document with stable IDs, bounded transforms, template asset IDs, a start and directed checkpoint graph. Store only data, no scripts, external assets or executable fields. Assign objects explicit roles so gates and decorations are not inferred from names.
+2. Implement Place → Edit → Validate → Test → Return. Use a ghost preview, grid/angle snapping toggles, placement bounds and labeled touch actions. Record changes as reversible commands; coalesce a continuous drag into one history entry. Keep the authored draft and test clone separate.
+3. Validate schema, finite bounds, IDs and references before building meshes. Then validate gate reachability, directed order, adequate clearance, closed circuit or finish reachability, and limits for low-end devices. Highlight offending objects and distinguish errors that block tests/sharing from warnings that allow either.
+4. Test drive with the same collision geometry used in play. Allow quick reset and return camera focus to the last edited piece. Invalidate the previous test pass when any gameplay geometry changes. Keep immutable validated revisions for shared downloads.
+5. Export compact JSON with schema version and template IDs. On import use byte and item limits, an allowlisted schema and a separate staging draft. Never overwrite an existing track or publish a revision silently. Test undo/redo, incomplete circuits, unreachable gates, invalid files, and touch editing on a small screen.
+
+Example: deleting a checkpoint endpoint highlights its dangling edge; fixing the edge allows a new test lap but does not automatically publish. Common mistakes: visual mesh differs from collider, hidden snapping changes elevation, import overwrites drafts, and testing stale revisions. Edge cases: two gates overlap, draft restored at older versions, cyclic alternate, and optional decorations exceed budget.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-track-editor.yml).
