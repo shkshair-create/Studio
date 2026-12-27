@@ -437,3 +437,15 @@ Example: A defines the supported preference and default; B lets a user change an
 Example: a median of 24 ms and p95 of 37 ms fails a 30 ms p95 gate despite acceptable typical play. If half resolution sharply improves the same run, inspect fill and render targets before reducing physics fidelity. Common mistakes: averages only, editor benchmarks, confusing RAM estimates with GPU allocations, and comparing different race content. Edge cases: WebGL context loss, GPU timing unavailable/disjoint, thermal drift, invalid telemetry, first-shader compilation, and loss of focus. The fixture checks percentile, frame-budget and mip-byte math; it is not a measured Redmi 8 result.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-profiling.yml).
+
+## EMBER/RIDGE: First-race onboarding and tutorial design
+
+1. Write a first-race success path: steer through a wide gate, brake before a gentle turn, recover from a missed gate, then complete a short lap. Put the player on a forgiving solo track with no opponent or time penalty. Keep assisted handling optional and explain how to change it.
+2. Teach one action at a time using the active input family (touch, keyboard or pad). Show the instruction before the obstacle, then fade after a demonstrated action. Count steer only when the correct direction is held long enough, brake only when input coincides with meaningful slowdown, and gate passage only from the race event, not proximity or a button tap.
+3. Implement explicit states steer → brake → gate → done. Distinguish prompted input from achievement. Consume unique gameplay event IDs and ignore future-step events. Store the highest completed step under a tutorial version, but do not treat skip as a demonstrated skill. Provide Skip and Replay from the menu, both accessible without driving.
+4. After repeated failure, offer a hint, slower pace or reset to the last safe checkpoint; avoid involuntary progression. Stop timers on pause, clear stuck controls on blur, and preserve validated progress when the player reconnects or reloads. Never block the menu behind a tutorial success.
+5. Verify touch and keyboard separately. Observe at least one fresh player before tuning hints: record time to first valid action, per-step retries, skips and completion, without collecting identifiers. Compare completion with later unprompted performance and avoid judging success by speed alone.
+
+Example: tapping Brake at rest does not complete the brake step; entering the marked zone, pressing Brake and reducing speed from 18 to 11 m/s does. Common mistakes: teaching through long paragraphs, progressing from button presses alone, hiding exit, repeating prompts for advanced players. Edge cases: replay after skip, stale saved versions, unexpected input-device swap, duplicate telemetry, pause mid-action and missed gates. The check exercises the flow contract, not actual usability.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-onboarding.yml).
