@@ -1,0 +1,15 @@
+name: EMBER RIDGE environment-themes contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-environment-themes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const valid=(t,base)=>t.gate===base.gate&&t.linePattern===base.linePattern&&t.grip===base.grip&&t.peak<=t.cap;const b={gate:'triangle',linePattern:'dashed',grip:'wet',peak:15,cap:20};a(valid({...b,reflections:false},b));a(!valid({...b,grip:'dry'},b));a(!valid({...b,linePattern:'none'},b));a(!valid({...b,peak:21},b));
+          JS
