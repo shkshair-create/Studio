@@ -1,0 +1,58 @@
+name: 3D batch 2 executable fixtures
+on:
+  push:
+    branches: [professional-3d-game-skills]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  shader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run shader reference fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const clamp=x=>Math.min(1,Math.max(0,x)); const mask=(x,quality)=>quality?clamp(x)**2:clamp(x); for(const q of [0,1]){a.equal(mask(-1,q),0);a.equal(mask(2,q),1);a.equal(mask(.5,q),q?.25:.5)}
+          JS
+  terrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run terrain reference fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const h=(s,x,y)=>(Math.imul(s+31*x,2654435761)^Math.imul(y,1597334677))>>>0;const chunk=(s,c)=>Array.from({length:9},(_,x)=>Array.from({length:9},(_,y)=>h(s,8*c+x,y)));a.deepEqual(chunk(4,0),chunk(4,0));a.notDeepEqual(chunk(5,0),chunk(4,0));a.deepEqual(chunk(4,0)[8],chunk(4,1)[0]);
+          JS
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run save reference fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const k='studio:save';const db=new Map();const write=(s,n)=>{try{s.set(k,JSON.stringify({v:2,n}));return true}catch{return false}};const read=s=>{try{const o=JSON.parse(s.get(k));return Number.isSafeInteger(o.n)&&[1,2].includes(o.v)?{v:2,n:o.n}:null}catch{return null}};a.equal(read(db),null);a.equal(write(db,7),true);a.deepEqual(read(db),{v:2,n:7});db.set(k,'{"v":1,"n":3}');a.deepEqual(read(db),{v:2,n:3});a.equal(write({set(){throw Error('quota')}},5),false);a.equal(read(db).n,3);db.set(k,'{');a.equal(read(db),null);
+          JS
+  juice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run juice reference fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          let until=0,shake=0;function hit(t,reduced){until=t+80;shake=reduced?0:Math.min(5,shake+3);return {cue:true,shake}};hit(10,false);a.equal(hit(11,false).shake,5);a.ok(90<until);a.ok(91>=until);a.deepEqual(hit(100,true),{cue:true,shake:0});
+          JS
+  network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run network reference fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          let x=0,seq=0;const host=d=>{if(![1,-1].includes(d))return false;x+=d;seq++;return true};const snapshot=()=>({x,seq});const receive=(old,v)=>v.seq>=old.seq?v:old;const first=snapshot();a.equal(host(8),false);host(1);const delayed=snapshot();host(1);const latest=snapshot();a.deepEqual(receive(receive(first,latest),delayed),latest);a.deepEqual(receive(first,latest),snapshot());
+          JS

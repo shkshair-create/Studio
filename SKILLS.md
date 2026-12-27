@@ -40,3 +40,11 @@
 - [Video Style Blueprint](VIDEO-STYLE-BLUEPRINT.md) — video companion to [Passive Reverse Engineering](PASSIVE-REVERSE-ENGINEERING.md); [ffprobe reference](https://ffmpeg.org/ffprobe.html).
 - [Video Shot Boundaries](https://ffmpeg.org/ffmpeg-filters.html#scdet) — use FFmpeg’s free local scene detector to propose hook cut points: `ffmpeg -i input.mp4 -vf "scdet=t=15,metadata=mode=print:key=lavfi.scd.time" -an -f null -`. Treat timestamps as candidates; review for flash, dissolve, and camera-motion false positives before editing. Source: FFmpeg project; synthetic hard-cut/no-cut smoke test: [.github/workflows/video-shot-boundaries.yml](.github/workflows/video-shot-boundaries.yml).
 - [Professional browser 3D game development](PRO-3D-GAME-DEVELOPMENT.md) — Three.js engine, PBR materials and lighting, effects, sound, visual polish, cannon-es physics and controls, and CC0 asset intake.
+
+## 3D Game Skills — Batch 2
+
+- [Shader and VFX authoring](PRO-3D-GAME-SKILLS-BATCH-2.md#shader-and-vfx-authoring) — Studio original.
+- [Seeded procedural terrain](PRO-3D-GAME-SKILLS-BATCH-2.md#seeded-procedural-terrain) — Studio original.
+- [Browser save with localStorage](PRO-3D-GAME-SKILLS-BATCH-2.md#browser-save-with-localstorage) — Studio original.
+- [Game feel and accessibility](PRO-3D-GAME-SKILLS-BATCH-2.md#game-feel-and-accessibility) — Studio original.
+- [Multiplayer basics without paid infrastructure](PRO-3D-GAME-SKILLS-BATCH-2.md#multiplayer-basics-without-paid-infrastructure) — Studio original.
