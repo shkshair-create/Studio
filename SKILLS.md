@@ -755,3 +755,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: player hits gate 2 at 12.1 s, recorded ghost at 12.4 s, display −0.3 s. Common mistakes: placing a collider on the ghost, mismatching track versions, using frame count for time and showing invalid comparison at an unmatched gate.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-ghost-racing.yml).
+
+## EMBER/RIDGE: Local leaderboards and scoped resets
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Key boards by mode, track revision, car or rules class and assists policy. Use integer tick or millisecond times; keep drift-score ordering separate from lap-time ordering. Record only completed valid runs and stable attempt IDs, not online identity. Keep old revisions labeled rather than blending them into current ranks.
+2. Specify sorting per mode: time ascending or score descending; if genuinely tied, show a shared rank and use persisted insertion sequence then attempt ID for stable display. Do not infer ordering from wall-clock time. Validate finite bounded scores and times before sorting. Round display separately so apparent ties are explainable.
+3. Serialize each board with a schema version and a size cap. Update idempotently by attempt ID and retain the top entries. For personal-best-only views, keep one entry per local profile without silently removing data from the full board. Save transactionally where possible; signal quota failures rather than presenting unsaved records as durable.
+4. Reset only the selected board after a clearly labeled in-game confirmation. Keep unrelated modes, settings, replays and progression unless a separate action explicitly selects them. Use a revision/epoch so a delayed write from before the reset cannot restore deleted rows. Offer local export first if supported.
+5. Verify ties, cutoffs, duplicate attempts, clock changes, unavailable storage, corrupt rows, non-current track revisions and scoped reset while a race ends. Readability and keyboard focus require actual UI testing.
+
+Example: two 63,125 ms attempts share rank 1; persisted insertion order decides which appears first. Resetting time trial leaves drift records intact. Common mistakes: sorting formatted strings, using one global reset key, and claiming device-local data is a global ranked result.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-local-leaderboard.yml).
