@@ -1,0 +1,58 @@
+name: Backup Studio snapshot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/backup-sync.yml']
+permissions:
+  contents: read
+concurrency:
+  group: studio-backup-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          path: studio
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: shkshair-create/signal-desk-agent-backup
+          ref: main
+          token: ${{ secrets.BACKUP_TOKEN }}
+          path: backup
+      - name: Build and verify snapshot
+        working-directory: backup
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_sha=$(git -C ../studio rev-parse HEAD)
+          source_tree=$(git -C ../studio rev-parse HEAD^{tree})
+          git fetch --update-shallow --no-tags ../studio HEAD
+          git rm -r --cached --ignore-unmatch -- studio-snapshot
+          git read-tree --prefix=studio-snapshot/ FETCH_HEAD
+          result_tree=$(git write-tree)
+          test "$(git rev-parse "$result_tree:studio-snapshot")" = "$source_tree"
+          while IFS= read -r -d '' path; do
+            [[ "$path" == studio-snapshot/* ]] || exit 1
+          done < <(git diff --cached --name-only -z --no-renames)
+          echo "Verified source tree for Studio commit $source_sha"
+          if git diff --cached --quiet; then
+            echo 'Backup already matches Studio main.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit --no-verify -m "Refresh Studio snapshot ($source_sha)"
+          if [[ "$EVENT_NAME" == 'pull_request' ]]; then
+            git push --dry-run origin HEAD:refs/heads/main
+          else
+            git push origin HEAD:refs/heads/main
+          fi
