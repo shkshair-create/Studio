@@ -825,3 +825,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a brief contact loss after a curb forces a new strip; no ribbon spans the airborne gap. Common mistakes: emitting each render frame, leaving decals forever, spawning smoke in place, and hiding brake cues in dense VFX. Edge cases: zero-length normals, surface asset missing, teleport, exhausted decal ring and replay seek.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-skid-effects.yml).
+
+## EMBER/RIDGE: Cosmetic dents and scratches
+
+Credit: Studio-authored EMBER/RIDGE skill. Cosmetic visuals never modify driving performance.
+
+1. Divide the body into stable visual panels with authored damage bounds and material masks. Keep rigidbody, collision shell, wheel geometry, mass and tuning outside this subsystem. Consume validated impact events with stable tick IDs, normal impulse and panel-local point.
+2. Map light impacts to scratch decals and moderate ones to a bounded dent blend shape; choose among authored variants with stable per-event seeds. Clamp local deformation and avoid moving attachment points, plates, headlights or wheel clearance. Use panel-local coordinates so decals follow the car across respawn or camera changes.
+3. Coalesce repeated contacts and cap decals/morphs per panel. Keep a low-tier appearance preset: baked overlays and fewer blend shapes rather than runtime mesh reconstruction. Only cosmetic budgets may differ by tier. Preserve race damage presentation as a replay event stream with a reset flag.
+4. Define exactly when cosmetics reset: repair menu, new race or explicit reset. Do not persist graphics handles or edit the shared vehicle asset. Destroy decal handles at eviction, invalidate pending work by generation and clear replay state when seeking back across the hit.
+5. Test increasing impact, repeated traffic contact, opposite panel, cartoony over-deformation, low tier, online snapshots and replay determinism. Compare lap and physics telemetry with visuals enabled vs disabled. Review scratches from near and far and check for z-fighting separately.
+
+Example: three small hits allocate at most two scratches on a panel; physics remains byte-for-byte unaffected by that cosmetic state. Common mistakes: mutating a shared mesh, attaching decals in world space, applying the same hit repeatedly and tying paint damage to grip. Edge cases: missing panel, invalid impulse, reusing a parked model and a seek before the hit.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-damage-visuals.yml).
