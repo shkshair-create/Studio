@@ -699,3 +699,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: near-detail enters inside 40 m and stays until past 48 m to avoid toggling at a distance boundary. Common mistakes: synchronized cheer loops, individual audio emitters, excess animation bones and instant LOD flips. Edge cases: no spectators, replay direction switch, occluded stands, identical event IDs and sound clipping at the finish.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-spectator-stands.yml).
+
+## EMBER/RIDGE: Open-world streaming on low-memory phones
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Partition terrain into stable chunk IDs; each owns its collision, visual tiers, bounded spawn descriptors and dependencies. Shared assets use reference counts. Keep coarse worldwide landmarks resident and make high-detail rooms/chunks separately replaceable.
+2. Predict near-future demand using route direction and speed; reserve collision-critical chunks before decorative chunks. Start load at a smaller entry threshold and retain until a wider exit threshold. Use distance-to-arrival and estimated bytes/transcode time to rank requests. Apply bounded concurrency and pause optional work on a sudden route change.
+3. Stage fetch → decode → GPU upload → activation. Budget time and bytes per frame for uploads. Keep coarse meshes until high detail is ready; crossfade in a short overlap and match boundary silhouette, lighting and road elevations. Never let a car enter a chunk with missing collision: keep the previous safe route or stop at an authored transition.
+4. Budget peak memory as resident + decode scratch + upload overlap, not just downloaded bytes. Evict distant unpinned chunks first, release dependencies exactly once and cancel stale requests with a generation ID. Keep selected physics and mission state outside the visual chunk; restore it by stable IDs after reload. Start low on Redmi 8-class hardware and measure real peak memory, frame time and thermal drift before committing limits.
+5. Run high-speed seam crossings, sustained backtracking, teleport, low-bandwidth or offline, context loss and repeated load/unload. Track unresolved dependencies, eviction/reload counts, late collision, pop-in and p95 frame time. A fixture checks budget/pinning logic, not hardware performance.
+
+Example: with a 100 MB illustrative budget and 80 MB resident, a request needing 12 MB resident plus 12 MB scratch is deferred or preceded by eviction. Common mistakes: no hysteresis, freeing pinned assets, treating fetch success as readiness and overcommitting during decode. Edge cases: aborted uploads complete late, client backgrounds mid-stream, stale generation and two owners share one texture.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-world-streaming.yml).
