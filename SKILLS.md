@@ -671,3 +671,17 @@ Credit: Studio-authored EMBER/RIDGE skill. Intended for fictional racing simulat
 Example: a civilian with sufficient front gap but insufficient target-lane rear gap stays behind instead of forcing a merge. Common mistakes: responding only to front gaps, deadlocking a blocked intersection, abrupt steering noise, recycling a visible car and allowing low-rate traffic to reserve a zone twice. Edge cases: signal changes mid-crossing, missing lane connector, overlapping spawns, zero-length lanes and replay determinism.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-traffic-ai.yml).
+
+## EMBER/RIDGE: Breakable racing props and debris budgets
+
+Credit: Studio-authored EMBER/RIDGE skill. Scope: fictional track props only.
+
+1. Give each prop a stable ID, simplified collider, impact threshold, available pre-fractured variants and reset policy. Distinguish lightweight cones that tip from fences with one scripted break. Author collision and visual proxies together, then check normal orientation and unit scales.
+2. Gather simulation contact events once per tick. Rank candidates by normal impulse (or a normalized engine equivalent); suppress repeated events for the same broken prop and ignore tangential brushes. Use seeded variant choice from prop ID and race tick; on replay replay the event rather than re-running contact decisions.
+3. Separate meaningful collision from visual fragments. Keep authoritative colliders for any gameplay-relevant part; short-lived visual debris must never affect rank or steer cars. Bound spawn energy, avoid initial overlaps and use cheaper visual particles in low tiers. Keep identical prop gameplay behavior across graphics tiers.
+4. Set budgets for live fragments and spawn per tick. Recycle distant cosmetic pieces at expiry, below speed threshold after settling, on chunk eviction, and on reset. Cancel pending effects before returning pooled handles; on pool exhaustion drop cosmetic fragments rather than skipping the gameplay break. Profile dense collisions on target phones.
+5. Test brushes, hard hits, duplicate contacts, multi-car pileups, low-memory tier, chunk reload and rewind. Check the prop stays broken across unloaded chunks if the race rules require persistence. Measure worst-case frame cost and memory separately from synthetic policy tests.
+
+Example: a fence with threshold 20 breaks at normal impulse 25 even if only two of its six decorative fragments fit the pool. Common mistakes: fracturing every mesh at runtime, spawning near-infinite pieces, awarding repeated points, and mistaking a brush for a hard hit. Edge cases: prop already unloaded, invalid impulse, race reset and recycled handles stale in callbacks.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-prop-breakage.yml).
