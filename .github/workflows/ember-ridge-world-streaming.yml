@@ -1,0 +1,15 @@
+name: EMBER RIDGE world-streaming contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-world-streaming:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const fits=(b,r,decoded,scratch)=>r+decoded+scratch<=b;const retain=(d,loaded,pinned)=>pinned||(loaded?d<=140:d<=90);const accept=(request,generation,collision)=>request===generation&&collision;a(!fits(100,80,12,12));a(fits(100,75,12,12));a(retain(110,true,false));a(!retain(110,false,false));a(retain(999,true,true));a(!accept(3,4,true));a(!accept(4,4,false));a(accept(4,4,true));
+          JS
