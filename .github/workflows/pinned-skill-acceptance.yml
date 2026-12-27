@@ -1,0 +1,60 @@
+name: Pinned upstream skill acceptance
+on:
+  push:
+    branches: [pinned-skill-acceptance]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  verification-before-completion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md -o skill.md
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const source = require('node:fs').readFileSync('skill.md','utf8');
+          a.match(source,/NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE/i);
+          const verdict = (current, revision) => current.revision !== revision ? 'unverified' : current.exit === 0 && current.failures === 0 ? 'pass' : 'fresh failure; do not claim completion';
+          const old = {revision:'old',exit:0,failures:0};
+          const fresh = {revision:'current',exit:1,failures:1};
+          a.equal(verdict(old,'current'),'unverified');
+          a.equal(verdict(fresh,'current'),'fresh failure; do not claim completion');
+          a.equal(verdict({...fresh,exit:0,failures:0},'current'),'pass');
+          JS
+  frontend-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -fsSL --max-time 30 https://raw.githubusercontent.com/anthropics/skills/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md -o skill.md
+          grep -qi typography skill.md
+          npm install --ignore-scripts --no-audit --no-fund --save-exact playwright-core@1.51.1
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const {chromium} = require('playwright-core');
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome'});
+            try{
+              for(const width of [390,1280]){
+                const page=await browser.newPage({viewport:{width,height:800}});
+                await page.setContent('<main><header>West Hall Library / Visiting guide</header><h1>Quiet Hours</h1><p>Find the next quiet opening without creating an account.</p><button aria-expanded="false" aria-controls="hours">Show quiet hours</button><p id="hours" hidden>Monday–Friday, 9 AM–11 AM.</p></main><style>*{box-sizing:border-box}body{margin:0;background:#f5efdd;color:#192f29;font:16px system-ui}main{max-width:65rem;margin:auto;padding:clamp(1.25rem,5vw,4rem)}h1{font:clamp(3rem,12vw,8rem) Georgia}button{padding:12px;background:#192f29;color:white}button:focus-visible{outline:3px solid #9a351c;outline-offset:4px}</style>');
+                await page.evaluate(()=>{const b=document.querySelector('button'),h=document.querySelector('#hours');b.onclick=()=>{h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));};});
+                a.equal(await page.locator('h1').textContent(),'Quiet Hours');
+                a.match(await page.locator('header').textContent(),/West Hall Library/);
+                a.equal(await page.locator('input').count(),0);
+                a.equal(await page.locator('#hours').isVisible(),false);
+                a.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+                await page.keyboard.press('Tab');
+                a.equal(await page.locator('button').evaluate(el=>el===document.activeElement&&el.matches(':focus-visible')),true);
+                await page.keyboard.press('Enter');
+                a.equal(await page.locator('#hours').isVisible(),true);
+                a.match(await page.locator('#hours').textContent(),/9 AM–11 AM/);
+                a.equal(await page.locator('button').getAttribute('aria-expanded'),'true');
+                a.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
