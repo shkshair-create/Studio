@@ -1,0 +1,16 @@
+name: EMBER RIDGE arcade-pursuit contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-arcade-pursuit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const spawn=(units,cap,s)=>units<cap&&s.ready&&!s.visible&&!s.occupied;const tick=(st,input)=>{if(st.done||input.paused)return st;const time=input.grace?st.time+input.dt:0;return {time,done:time>=3&&input.safe};};
+          a(spawn(1,2,{ready:true,visible:false,occupied:false}));a(!spawn(2,2,{ready:true}));a(!spawn(0,2,{ready:true,visible:true}));const s={time:2,done:false};a.equal(tick(s,{paused:true,grace:true,dt:2,safe:true}),s);a(!tick(s,{grace:true,dt:1,safe:false}).done);a(tick(s,{grace:true,dt:1,safe:true}).done);a.equal(tick(s,{grace:false,dt:2,safe:true}).time,0);
+          JS

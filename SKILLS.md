@@ -545,3 +545,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: at 70 m behind on a clear straight a rival may target up to 1.04× its baseline pace but never exceed the shared vehicle limit. Common mistakes: boosting in corners, measuring Euclidean distance across hairpins, and imposing deterministic-perfect opponents on beginner mode. Edge cases: lapped cars, tied progress, disconnected route segments and zero-length spline intervals.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-rival-ai.yml).
+
+## EMBER/RIDGE: Fictional arcade police pursuit AI
+
+Credit: Studio-authored EMBER/RIDGE skill. Scope: fictional closed-course gameplay only; abstract race-game rules, not real-world pursuit or evasion tactics.
+
+1. Author pursuit events as optional closed-course challenges. Represent phases as idle, countdown, active, grace, escaped and ended. Use a visible heat meter and explain escape as reaching a fictional safe-zone trigger after the scripted grace timer. Keep these rules independent of street layouts or real policing procedures.
+2. Define scripted spawn sockets on the level. Activate only at a race tick when a socket is free, has loaded collision data, is outside the camera view, and the arriving opponent cannot immediately touch a car. Cap active units and add a spawn cooldown. If every socket is blocked, defer rather than teleporting an opponent onto the course.
+3. Drive opponents along authored lane splines using the same grip and braking constraints as rivals. Choose between maintain lane, back off, reset and finish based on simple simulation signals. Avoid artificial collisions, prevent stuck groups with controlled resets to safe sockets, and never increase physics authority by tier.
+4. Scale difficulty with active unit cap, reaction time and duration of a visible fictional grace meter, not hidden snap spawns or unavoidable contact. Tie the escape transition to an in-game safe-zone event after a minimum uninterrupted grace duration. Reset the timer on a scripted challenge reset; freeze it on pause. Reward exactly once using the challenge event ID.
+5. Test active-to-grace and grace-to-escaped transitions, pause/resume, occupied sockets, loading gaps, cap limits, abort and respawn. Playtest challenge readability and performance on low-tier devices. Make flashing lights optional and include non-audio cue equivalents.
+
+Example: tier one permits two units; if both are active or a third socket is visible, leave the spawn pending. Common mistakes: spawning inside camera view, changing physics rules under the player, granting rewards twice or using real-world tactics as game guidance. Edge cases: expired timer before safe-zone contact, multiple triggers on one tick, rapidly paused challenges, and inaccessible sockets.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-arcade-pursuit.yml).
