@@ -53,3 +53,13 @@
 
 - [Verification Before Completion](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md) — Jesse Vincent / obra (Superpowers), MIT. Require fresh evidence before claiming success; the fixture rejects stale green evidence after a fresh failure.
 - [Frontend Design](https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md) — Anthropic, Apache-2.0. Design to the brief; the browser fixture checks compact and desktop layouts, overflow and keyboard access.
+
+## Professional 3D systems
+
+Studio originals. The [five-job Actions workflow](.github/workflows/3d-systems-acceptance.yml) runs deterministic reference models. Validate rendering and performance separately in the target engine and scene.
+
+- **Enemy AI — patrol, chase, search:** Use navmesh waypoints for patrol, line-of-sight plus range for chase, then last-known position and a timeout to resume patrol. Separate perception from path following; expose state and path debug overlays. Test lost line of sight, invalid paths and timeout transitions.
+- **3D particles and VFX:** Choose world or local simulation space deliberately. Pool emitters and cap simultaneous particles, expire old particles, and reset reused state. Profile transparency overdraw and compare effect readability in a crowded scene.
+- **Animation systems:** Set skeleton and root-motion ownership, blend idle and locomotion by speed, then apply foot IK after blending. Verify blend endpoints and normalized weights, and inspect clips in-engine for foot sliding and transition pops.
+- **Day/night lighting and baked GI:** Wrap the cycle across midnight and vary direct sun, sky and exposure smoothly. Use baked indirect light for static surfaces and probes for moving meshes; avoid baking a strong noon direct-light contribution into a scene that must also look correct at night. Inspect dawn, noon and night in the target scene.
+- **LOD and optimization:** Select by projected screen size, use hysteresis to prevent flicker, and lower triangle counts progressively while preserving silhouettes. Capture CPU/GPU frame times along a consistent camera route on target hardware; tune LOD, shadows and culling from measurements.
