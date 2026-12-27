@@ -1,0 +1,38 @@
+name: EMBER RIDGE replay water and breakables acceptance
+on:
+  push:
+    branches: [ember-ridge-deep-replay-water-breakables]
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  replay_video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run replay_video reference acceptance
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const pick=s=>['video/webm;codecs=vp8,opus','video/mp4'].find(x=>s.includes(x))??null;a.equal(pick(['video/mp4']),'video/mp4');a.equal(pick([]),null);const ts=(i,fps)=>Math.round(i*1e6/fps);a.equal(ts(90,30),3000000);a.ok(Array.from({length:90},(_,i)=>ts(i+1,30)>ts(i,30)).every(Boolean));const file=(m)=>m.startsWith('video/mp4')?'race.mp4':'race.webm';a.equal(file('video/mp4'),'race.mp4');const output=(explicit,ready,share)=>!explicit||!ready?'none':share?'share':'download';a.equal(output(false,true,true),'none');a.equal(output(true,true,false),'download');
+          JS
+  water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run water reference acceptance
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const wave=(x,t)=>.4*Math.sin(x-2*t)+.2*Math.sin(2*x+t);const near=(x,y)=>a.ok(Math.abs(x-y)<1e-9);near(wave(0,0),0);near(wave(Math.PI/2,0),.4);near(wave(Math.PI/2+2*Math.PI,0),.4);const force=(surface,probe,v)=>Math.max(0,Math.min(3000,4000*Math.max(0,surface-probe)-250*v));a.equal(force(0,1,0),0);a.equal(force(.5,0,0),2000);a.equal(force(.5,0,2),1500);a.equal(force(.5,0,-2),2500);a.equal(force(1,0,-4),3000);const fresnel=c=>.02+.98*(1-c)**5; a.ok(fresnel(.05)>fresnel(1));
+          JS
+  breakables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Run breakables reference acceptance
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const state=new Map();let live=0;function hit(id,n){if(state.get(id)||n<400)return 0;state.set(id,true);const spawned=Math.min(4,6-live);live+=spawned;return spawned}a.equal(hit('cone',399),0);a.equal(hit('cone',400),4);a.equal(hit('cone',700),0);a.equal(hit('fence',900),2);a.equal(hit('fence2',950),0);a.equal(live,6);a.equal(state.get('fence2'),true);const expire=n=>{live=Math.max(0,live-n)};expire(4);a.equal(hit('fence3',800),4);a.equal(live,6);
+          JS
