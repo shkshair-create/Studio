@@ -601,3 +601,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: if a new bundle is missing a required track mesh, the old complete version stays active and remains playable offline. Common mistakes: caching all network responses, claiming install means offline-ready, dropping existing caches during races, and promising offline ranked results. Edge cases: stale reload, two open tabs, denied storage, offline at first load and interrupted optional packs.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-pwa-offline.yml).
+
+## EMBER/RIDGE: Reference-matched PBR materials on mobile
+
+Credit: Studio-authored EMBER/RIDGE skill. Free source candidates to verify per asset before import: Poly Haven, ambientCG or self-captured photos; retain source URL, author, license and edits. No exact physical values can be recovered from one uncontrolled photo.
+
+1. Identify substrate, coating, wear and real scale. Collect neutral color reference and several highlight angles; use diffuse light, fixed white balance/exposure, a gray reference and scale marker. Avoid clipping, mixed illumination and phone HDR; retain originals. If the only reference is an uncontrolled photo, document uncertainty and match appearance across lights rather than claiming measured values.
+2. Build base color from areas without deep shadows or baked highlights; remove uneven lighting conservatively. Compare linear-color values in the renderer under neutral light before adding grade. Infer roughness by highlight width against a roughness wedge at matched viewing angles and lighting. Treat bare conductors as metallic and painted, rubber or dusty surfaces as dielectric; mask genuine transitions instead of guessing metalness from brightness.
+3. Assemble sRGB base color and linear roughness/metalness/occlusion maps. Verify packing and normal-map orientation in the target renderer, measure texture scale against known geometry, and tune normal intensity using grazing shots. Compare calibrated reference crops under diffuse, directional and overcast lighting; log where the material still differs and repeat.
+4. Build a mobile tier using one small packed map, low-resolution tiling normals or a flat normal where silhouette dominates, and restrained environment reflections. Keep material classification, average color and roughness contrast before spending on subtle detail. Compare reflective and wet materials under identical cameras. Measure memory and draw calls; do not assume a texture resolution fits every device.
+5. Test wet rubber, anodized alloy, matte plastic and glossy paint in daylight and dusk; check UV seams, mip shimmer, exposure, color management, mobile degradation, and photos with unknown lighting. Store controlled screenshots and performance measurements separately from the synthetic fixture.
+
+Example: an orange painted fairing is dielectric even if its glossy highlight is bright; exposed aluminum at a chip gets a metal mask. Common mistakes: sampling a highlight as base color, storing roughness as sRGB, baking ambient shadows into albedo, and clipping highlight detail. Edge cases: layered metal flakes, dirt coverage, clear coats, mixed lighting and compressed normals.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-real-materials.yml).
