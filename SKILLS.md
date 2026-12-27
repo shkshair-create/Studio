@@ -741,3 +741,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: if a v2 save moves volume into settings, preserve XP exactly during migration; a corrupted active JSON record falls back to the valid backup. Common mistakes: saving live simulation objects, resetting after one parse error, persisting stale calculated stats, and treating write attempts as success. Edge cases: private browsing, disk pressure, two tabs, legacy missing fields and a save from a future game build.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-local-save.yml).
+
+## EMBER/RIDGE: Personal-best ghost racing
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. At lap start bind track revision, ruleset, car class and simulation tick rate. Record timestamped poses, checkpoint ticks and reset flags; do not record names or unrelated inputs. Commit only a completed legal lap into a bounded ring and keep the previous best on a cancelled/invalid race.
+2. Render ghost as a noncolliding translucent entity with stable readability over bright and dark road surfaces. Hide or dim it near the player; expose opacity/off controls. Play on the attempt clock, not wall time. Bracket samples for interpolation; snap on explicit resets and never extrapolate after the final tick.
+3. Compare split time on matching checkpoint IDs, never nearest Euclidean position. A negative player-minus-ghost delta means ahead. Show pending when no matching split exists; avoid hard-to-read rapid delta changes. For alternate routes comparable only at common checkpoints, withhold continuous deltas until a common gate.
+4. Version storage and validate before playback. Reject incompatible track revisions or sample overflow. Maintain monotonic ticks, allow bounded resampling, and make seek reconstruct the same pose independently of prior playback. A different car class is practice-only unless equivalence is explicitly designed.
+5. Test reset, invalid lap, pause, resize, backwards seek, close overlap and offline storage failure; verify one lap at several render rates and inspect repeatability. The fixture does not render a ghost.
+
+Example: player hits gate 2 at 12.1 s, recorded ghost at 12.4 s, display −0.3 s. Common mistakes: placing a collider on the ghost, mismatching track versions, using frame count for time and showing invalid comparison at an unmatched gate.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-ghost-racing.yml).
