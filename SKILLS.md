@@ -143,3 +143,61 @@ Studio originals. See the [photo and split-screen acceptance workflow](.github/w
 **Edge cases:** Odd dimensions, device disconnect while accelerating, background or focus loss, orientation changes with active touches, simultaneous finish, a disconnected player during pause, and two devices joining at the same time.
 
 **Acceptance:** The executable split-screen job checks full coverage on odd portrait and landscape sizes, pointer ownership across the divider, independent cancellation and neutral input on disconnect. Engine sign-off: verify two real inputs on one phone or display, stress both cameras and HUDs, and compare frame time against the device budget.
+
+## EMBER/RIDGE — deep world, garage and track tools
+
+Studio originals. The [three-job Actions workflow](.github/workflows/ember-ridge-world-custom-track.yml) validates deterministic reference logic; the engine sign-off listed below remains separate.
+
+### Open-world free-roam streaming
+
+**Goal:** Keep a continuous 3D driving surface and a stable frame budget while distant world cells load and unload. Prototype a corridor with one high-speed crossing before expanding to a full map.
+
+1. **Build a chunk manifest.** Split world X/Z into stable grid IDs with floor division; keep world origin and grid orientation explicit. Give each chunk an always-available low-detail proxy, detailed meshes, aligned collision, bounds and dependency IDs. Bake neighboring road edges from shared samples; render and physics must use the same road seam.
+2. **Schedule from motion, not only distance.** Load a near ring and prioritize cells intersecting the vehicle’s velocity lookahead. Derive lookahead from peak speed times measured p95 ready time plus a safety margin. Keep a larger retain ring for hysteresis. Cap simultaneous tasks and cache by bytes rather than only by chunk count.
+3. **Separate loading from activation.** Queue → load/decode → stage collider and meshes → validate dependencies → activate. Install colliders at a simulation boundary before releasing the proxy, and use LOD cross-fade or dither for visuals. Spread GPU uploads and object instantiation across frames; decoding off-thread alone will not prevent hitches.
+4. **Handle stale work and failure.** Tag requests with a zone generation; discard late completions after teleport or unload and release their assets. Pin current and neighboring collision cells. If a dependency fails, keep the proxy and a safe road surface; avoid enabling a detailed road with missing collision.
+5. **Measure a repeatable route.** Run at top speed, reverse across the seam, teleport and retry with delayed assets. Log time to collision-ready, main-thread upload time, p95/p99 frame time and peak resident memory. Tune the rings and fallback based on results.
+
+**Small example:** With 128 m cells, X=-0.1 maps to column -1. Prefetch within two rings and retain through three. A cell leaving the prefetch ring is not evicted until it leaves the retain ring. A load finishing after a teleport cannot swap out the new zone’s proxy.
+
+**Common mistakes:** Truncating negative coordinates, dropping collision before replacing it, using equal load/unload radii, and instantiating a full chunk on one frame.
+
+**Edge cases:** Diagonal corner crossing, moving in reverse, rapid teleport, corrupt dependency, shared texture still in use, low-memory pressure and LOD seams under changing light.
+
+**Acceptance:** The world job checks negative coordinates, hysteresis, stale generations and collision-ready gating. In-engine, record a top-speed traversal with staged delays and confirm no fall-through, acceptable pop-in and frame times within the chosen budget.
+
+### Vehicle customization: paint, vinyl and performance parts
+
+**Goal:** Preview and save a stable 3D build; cosmetic edits must not change handling. Begin with one vehicle, one tire slot, two paint finishes and one vinyl layer.
+
+1. **Define a versioned build.** Store stable vehicle and part IDs, palette or validated color, finish, and a bounded ordered list of decals with UV transform and opacity. Keep assets and compatibility in a catalog; never serialize engine handles or calculated stats.
+2. **Render cosmetics on a preview copy.** Use per-vehicle material instances so garage edits never repaint opponents. Separate base color and roughness controls. Project vinyl onto a UV atlas or decal mesh; clamp scale and opacity and define order. Test mirrored UVs, seams and decals over transparent parts.
+3. **Validate mechanical slots.** Require compatible chassis, slot, unlock and local points before staging an install. Recalculate derived stats from immutable base values and the complete selected set in deterministic order. Clamp final values and show an honest delta for grip, mass or acceleration; do not sum deltas from repeated previews.
+4. **Commit once or cancel cleanly.** Keep draft and live builds separate. Confirm applies one validated record and charges in-game points once; cancel discards the draft. Persist ownership separately from equipped state when unequipping owned parts is allowed. Migrate old saves, replace removed IDs with stock and flag the change.
+5. **Validate the result on track.** Compare stock and modified vehicles using the same input route and surface. Check that visual-only changes leave timing/physics unaffected and that a mechanical change has the advertised direction without invalid combinations.
+
+**Small example:** A car with grip 0.8 previews a compatible dirt tire adding 0.1 and costing 40 of 50 points. The stored build stays unchanged until Apply; the new build shows 10 points and 0.9 grip. Reapplying the same part does not charge again. A new paint color leaves grip at 0.9.
+
+**Common mistakes:** Editing shared materials, trusting client-provided stats, applying preview deltas repeatedly, and resaving missing assets as if installed.
+
+**Edge cases:** Locked or wrong chassis part, insufficient points, repeated Apply, cancel after multiple previews, unknown part after migration, decals on mirrored panels and loss of save access.
+
+**Acceptance:** The garage job checks compatibility, draft isolation, points, duplicate equip, JSON round-trip and cosmetic independence. In-engine, compare garage and track materials and repeat the same tuning course before and after equipping.
+
+### 3D map and track editor: turns, gates, save and share
+
+**Goal:** Let a creator lay out and validate an offline race course, save a draft and export a portable data-only track. Start with point-to-point; support closed loops only after defining separate validation rules.
+
+1. **Model the track, not the scene tree.** Use versioned JSON with stable node/gate IDs, coordinates, width, bank, checkpoint order and allowed prop IDs. Author spline control points with snap and a terrain raycast. Store commands for undo/redo rather than rebuilding a saved scene on every drag.
+2. **Place turns and gates.** Sample the spline by arc length; build road geometry and collision from the same profile. Place gates by distance along the spline and orient their normal along the tangent. Validate width, curvature, slope, and start/finish clearances against vehicle dimensions; flag disconnected or self-intersecting sections unless an authored bridge has verified vertical clearance.
+3. **Separate draft validation from race acceptance.** Allow incomplete drafts but only play or share a valid layout. Check unique IDs, finite and bounded coordinates, permitted version and counts, forward gate spacing and ordering, allowed props, and traversability. Preview each error at the relevant node rather than silently deleting data.
+4. **Save and share safely.** Save a local draft and export a bounded UTF-8 JSON file from an explicit action; never include executable scripts, local paths, or private data. On import, parse and validate into a fresh data object before replacing a draft. Reject unsupported versions and oversized files; if a valid export is shared, the recipient still validates independently.
+5. **Playtest the accepted snapshot.** Lock the race to one immutable track revision. Drive through the start, turns and finish at low and high speed, in both directions where allowed. Check reverse or duplicate gate hits, collision seams, and geometry after export/import.
+
+**Small example:** Start at 0 m, turn gate at 35 m, finish at 80 m. A copied gate ID or moving the turn to 2 m fails validation; undo restores the last valid draft. Export/import must preserve ordered IDs and gate positions.
+
+**Common mistakes:** Checking gate spacing using straight-line rather than spline distance, silently switching the running race to an edited draft, evaluating imported code, and requiring a paid sharing backend for local JSON export.
+
+**Edge cases:** Negative or non-finite coordinates, duplicate start, reversed order, over-tight turn, bridges crossing an existing section, huge imports, unknown prop ID and unsupported schema.
+
+**Acceptance:** The track job tests JSON round-trip, unique IDs, ordering, gate spacing, yaw bounds and unsupported versions. In-engine sign-off adds full geometry validation, invalid-import UI, undo/redo and a complete race on an exported/imported track.
