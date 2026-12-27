@@ -783,3 +783,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: an upcoming turn uses an arrow and label as well as an orange cue, while the voice alert also has a subtitle. Common mistakes: color-only gates, captions covering controls, auto-throttle continuing during pause, and rendering HUD text only in canvas with no accessible equivalents.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-race-accessibility.yml).
+
+## EMBER/RIDGE: Procedural engine, skid and siren tuning
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Expose RPM, normalized load, gear, tire slip, speed, grounded state and material from the simulation. Clamp invalid telemetry, map stopped and idle separately, and smooth each parameter over elapsed time. Use a short scripted replay for repeatable changes; audio must never feed back into race state.
+2. Start with a four-stroke firing-rate target of RPM × cylinders / 120 for evenly spaced cycles, then listen against the intended fictional engine character. Build a harmonic stack with limited upper partials, filtered intake and exhaust noise, and load-dependent gains. Use band-limited sources and omit partials close to Nyquist; retain continuity through pitch ramps. Crossfade across RPM bands and add a short unload transient at shifts instead of restarting the oscillator.
+3. Map tire slip to filtered noise with surface-specific bands. Require contact and minimum speed; use separate entry/exit thresholds to avoid flutter. Ramp gain and filter cutoff when grip changes. For the fictional siren, modulate oscillator frequency smoothly between two bounded tones and put it on its own adjustable cue bus; fade at spawn/despawn rather than popping.
+4. Gain-stage each bus independently, retain margin while engine+skid+siren overlap, and monitor both peak and mono intelligibility. Duck ambience instead of pushing the siren louder. Offer a reduced dynamic range preset and independent cue control, with visual equivalents. Stop suspended audio cleanly on pause, and resume only with confirmed context availability.
+5. Compare level-matched A/B passes for idle, throttle sweep, shifts, wet drift, siren pass and background resume. Listen on headphones and a phone speaker; log clipping, masking, ramp glitches and CPU source counts. The fixture tests math, not audio output.
+
+Example: an evenly spaced four-cylinder four-stroke at 3000 RPM gives 100 firing pulses per second; shape the exhaust vowel using low harmonics without making the fundamental the only audible component. Common mistakes: sharp gain steps, treating RPM as frequency directly, scoring airborne skid noise, phase resets, clipping on overlaps and showing a cue while the audio has not started. Edge cases: invalid RPM, interrupted audio, missing asset fallback and multiple rivals.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-synthesis-tuning.yml).
