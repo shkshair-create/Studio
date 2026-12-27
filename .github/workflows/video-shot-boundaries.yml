@@ -1,0 +1,28 @@
+name: Video shot boundaries smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: [video-shot-boundaries]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify known cut and no-cut control
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg; then sudo apt-get update -qq; sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          ffmpeg -v error -f lavfi -i color=black:s=160x90:r=25:d=1 -f lavfi -i color=white:s=160x90:r=25:d=1 -lavfi 'concat=n=2:v=1:a=0,scdet=t=15,metadata=mode=print:key=lavfi.scd.time:file=cut.txt' -f null -
+          ffmpeg -v error -f lavfi -i color=black:s=160x90:r=25:d=2 -vf 'scdet=t=15,metadata=mode=print:key=lavfi.scd.time:file=control.txt' -f null -
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          def cuts(name):
+              return [float(x) for x in re.findall(r'lavfi\.scd\.time=([0-9.]+)',Path(name).read_text())]
+          found=cuts('cut.txt')
+          assert len(found)==1 and abs(found[0]-1)<.05, found
+          assert not cuts('control.txt')
+          print('PASS: one hard cut at 1.00s, zero in no-cut control')
+          PY

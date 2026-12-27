@@ -25,3 +25,4 @@
 - [Namaz Card](NAMAZ-CARD.md) — [AlAdhan API](https://aladhan.com/prayer-times-api) and [terms](https://aladhan.com/credits-and-terms).
 
 - [Video Style Blueprint](VIDEO-STYLE-BLUEPRINT.md) — video companion to [Passive Reverse Engineering](PASSIVE-REVERSE-ENGINEERING.md); [ffprobe reference](https://ffmpeg.org/ffprobe.html).
+- [Video Shot Boundaries](https://ffmpeg.org/ffmpeg-filters.html#scdet) — use FFmpeg’s free local scene detector to propose hook cut points: `ffmpeg -i input.mp4 -vf "scdet=t=15,metadata=mode=print:key=lavfi.scd.time" -an -f null -`. Treat timestamps as candidates; review for flash, dissolve, and camera-motion false positives before editing. Source: FFmpeg project; synthetic hard-cut/no-cut smoke test: [.github/workflows/video-shot-boundaries.yml](.github/workflows/video-shot-boundaries.yml).
