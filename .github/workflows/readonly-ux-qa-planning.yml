@@ -1,0 +1,53 @@
+name: Read-only skill acceptance
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [studio-readonly-ux-qa-planning]
+permissions: {}
+jobs:
+  design-qa-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read pinned upstream text without executing it
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/Owl-Listener/designer-skills/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-ops/skills/design-qa-checklist/SKILL.md' -o source.md
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/Owl-Listener/designer-skills/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/LICENSE' -o license.txt
+          grep -Fx 'name: design-qa-checklist' source.md
+          grep -qi 'MIT License' license.txt
+      - name: Run Studio-authored synthetic acceptance fixture
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const release=r=>[390,1280].every(w=>r.some(x=>x.width===w&&x.overflow===false&&x.focus===true&&x.matchesBrief===true)); const good=[390,1280].map(width=>({width,overflow:false,focus:true,matchesBrief:true})); assert(release(good)); assert(!release(good.slice(1))); for(const bad of [{overflow:true},{focus:false},{matchesBrief:false}]) assert(!release([{...good[0],...bad},good[1]]));
+          JS
+  accessibility-test-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read pinned upstream text without executing it
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/Owl-Listener/designer-skills/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/accessibility-test-plan/SKILL.md' -o source.md
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/Owl-Listener/designer-skills/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/LICENSE' -o license.txt
+          grep -Fx 'name: accessibility-test-plan' source.md
+          grep -qi 'MIT License' license.txt
+      - name: Run Studio-authored synthetic acceptance fixture
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const accept=p=>p.status==='planned'&&p.checks.some(c=>c.method==='keyboard'&&c.expected==='visible focus')&&p.checks.some(c=>c.method==='screen reader'&&c.expected==='state announced')&&p.checks.every(c=>c.evidence==='pending'); const good={status:'planned',checks:[{method:'keyboard',expected:'visible focus',evidence:'pending'},{method:'screen reader',expected:'state announced',evidence:'pending'}]}; assert(accept(good)); assert(!accept({...good,checks:good.checks.slice(1)})); assert(!accept({...good,status:'passed'}));
+          JS
+  planning-and-task-breakdown:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read pinned upstream text without executing it
+        run: |
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/skills/planning-and-task-breakdown/SKILL.md' -o source.md
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/addyosmani/agent-skills/702dac3bb2282d8c88c003acb15070e21331cd08/LICENSE' -o license.txt
+          grep -Fx 'name: planning-and-task-breakdown' source.md
+          grep -qi 'MIT License' license.txt
+      - name: Run Studio-authored synthetic acceptance fixture
+        run: |
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const accept=p=>!p.overwritesOpenPlan&&p.tasks.every((t,i)=>t.outcome&&t.criterion&&t.verify&&t.dependencies.every(d=>p.tasks.slice(0,i).some(x=>x.id===d)));const task=(id,dependencies)=>({id,dependencies,outcome:'user sees saved preference',criterion:'preference survives reload',verify:'observe synthetic reload'});const good={overwritesOpenPlan:false,tasks:[task('a',[]),task('b',['a'])]};assert(accept(good));assert(!accept({...good,tasks:[...good.tasks].reverse()}));assert(!accept({...good,overwritesOpenPlan:true}));assert(!accept({...good,tasks:[task('x',['x'])]}));
+          JS

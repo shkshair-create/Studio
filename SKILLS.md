@@ -363,3 +363,40 @@ Credit: [Addy Osmani, Source-Driven Development](https://github.com/addyosmani/a
 4. Return one row per claim with supported, contradicted or unverified status and a no-execution handoff. Do not run examples, install packages, or change source as part of this skill.
 
 **Example:** An official offline-caching section for v3 verifies v3, not the v2 shipped on a device. **Pitfalls/edges:** a URL that redirects to latest, preview features, missing anchors, different platforms and official pages that disagree. **Acceptance:** The research job rejects wrong-version, unofficial and non-supporting evidence.
+
+## Read-only ready-made adaptations: UX, QA and planning
+
+Treat pinned upstream Markdown as reference text only. Do not run upstream commands, tools, scripts, install steps, or linked workflows. The Actions checks use Studio-authored synthetic fixtures; they do not certify live products or agent behavior.
+
+### design-qa-checklist
+
+Original: [Owl-Listener/designer-skills — pinned source](https://github.com/Owl-Listener/designer-skills/blob/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/design-ops/skills/design-qa-checklist/SKILL.md) · [MIT License](https://github.com/Owl-Listener/designer-skills/blob/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/LICENSE) · Actions job: `design-qa-checklist`.
+
+1. Extract the brief's user goal, visual hierarchy, required states, and breakpoints. Create rows for each viewport and state rather than approving one screenshot.
+2. Compare type scale, spacing, content order, truncation, and treatment against the approved brief. For narrow layout, inspect the longest labels and empty/error states; use a desktop run to check line lengths and alignment.
+3. Walk controls with Tab and Shift+Tab. Record visible focus, expected reading order, reversible interactions, and any unexpected horizontal scrolling.
+4. File mismatches with expected vs actual, viewport, steps, screenshot and severity. Mark unobserved states pending; retest after remediation.
+
+Example: Quiet Hours at 390 and 1280 px. The schedule disclosure has a visible focus ring and works without a pointer. A long translated label must wrap rather than force horizontal scrolling. Common mistakes: signing off from desktop only, assuming screenshots prove keyboard behavior, and checking only the default state. Edge cases: zoom, long labels, empty data, and focus after an expandable region closes.
+
+### accessibility-test-plan
+
+Original: [Owl-Listener/designer-skills — pinned source](https://github.com/Owl-Listener/designer-skills/blob/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/prototyping-testing/skills/accessibility-test-plan/SKILL.md) · [MIT License](https://github.com/Owl-Listener/designer-skills/blob/42241ae6e1f74a536a731923b4ea3ec24a3a6a43/LICENSE) · Actions job: `accessibility-test-plan`.
+
+1. Identify high-value journeys and put each under test with setup, inputs, expected outcome, evidence field and owner. Prioritize blocking defects, not raw issue count.
+2. Write keyboard-only, screen-reader, and zoom/reflow cases. Include dynamic states and clear expected focus or announcements. No installation, scanning or participant contact during planning.
+3. Set every new case to pending. Document needed browsers, assistive technology and evidence gaps without claiming the test has run.
+4. Classify severity by user impact, give reproduction details for findings when evidence exists, and plan focused retests plus a short regression walk.
+
+Example: Focus the schedule button with Tab, activate with Enter, then expect visible focus and expanded state announced. On collapse, focus stays on the control. Common mistakes: treating an automated scan as accessibility sign-off, or confusing a written expectation with an observed result. Edge cases: modal focus return, live errors, clipped focus on narrow screens, and disabled controls.
+
+### planning-and-task-breakdown
+
+Original: [addyosmani/agent-skills — pinned source](https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/planning-and-task-breakdown/SKILL.md) · [MIT License](https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/LICENSE) · Actions job: `planning-and-task-breakdown`.
+
+1. Read the request, boundaries, and existing plan status. Keep this adaptation in planning mode: do not install, build, deploy, execute commands or write implementation.
+2. Draw dependency arrows, resolve cycles, and split work into vertical slices that yield one observable user outcome. Mark unresolved dependencies explicitly.
+3. Give each slice an ID, deliverable, owner if known, acceptance criterion, and evidence an eventual implementer would collect. Set checkpoints before risky handoffs.
+4. Sequence dependencies first; only parallelize independent slices once shared contracts are settled. If another incomplete plan conflicts, flag it without overwriting.
+
+Example: A defines the supported preference and default; B lets a user change and reload it to see the saved value. B depends on A; evidence is a witnessed reload in a synthetic scenario. Common mistakes: ordering by technical layer, vague criteria, confounding a planned check with a pass. Edge cases: circular dependencies, unclear owner, shared migrations, and an already-active plan.
