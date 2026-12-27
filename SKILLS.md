@@ -299,3 +299,19 @@ Studio originals. The [two dedicated Actions jobs](.github/workflows/ember-ridge
 **Edge cases:** Several cars cross in the same tick, overlapping stands, reverse direction, replay seek or restart, split-screen listener disagreement, unload while a cheer plays, volume changes mid-burst and a full voice pool.
 
 **Acceptance:** The spectator job checks stable appearance variation, directional trigger behavior, deduplication, cooldown boundaries and capped/muted gain. Engine sign-off: replay a packed grid twice, check zone-specific reactions and visual sync, then profile peak active rigs and audio voices on a representative phone.
+
+## Upstream documentation skill — Documentation and ADRs
+
+Original: [Addy Osmani, agent-skills / documentation-and-adrs](https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/skills/documentation-and-adrs/SKILL.md), [MIT](https://github.com/addyosmani/agent-skills/blob/702dac3bb2282d8c88c003acb15070e21331cd08/LICENSE). Studio integration: **read-only guidance**, not a plugin or executable import. Upstream commands are examples; do not run, install, fetch more sources, or deploy anything on the strength of this entry. Use separately authorized repository reads to verify claims.
+
+1. Identify the audience and the decision or change; gather the approved requirements and compare them with the actual repository state. Distinguish confirmed behavior from a proposal.
+2. Write an architecture decision record with status, context, constraints, chosen approach, alternatives and consequences. Include an explicit revisit trigger for outstanding assumptions.
+3. Update the smallest affected docs. Check paths, flags, examples, versions and qualifiers against the source material. Preserve the earlier change log; append a dated correction instead of rewriting old evidence.
+4. Check drift with observed revision ancestry. If the code changed after the doc, mark stale. If the doc changed after code, that is only a recency signal, not proof of correctness. If history diverges, is missing or stops at a shallow boundary, mark freshness unknown and report why.
+5. Hand off with the exact documentation changes, evidence gaps, and acceptance criteria. Never infer deployment or test success from documentation alone.
+
+**Example:** For EMBER/RIDGE replay export, record local download as default, explicit native share as optional, and automatic uploads as a rejected alternative. State the consequence: no public share link by default. Verify supported containers separately before documenting MP4 compatibility.
+
+**Pitfalls and edge cases:** Missing alternatives, a stronger guarantee than the evidence, repo moves or renamed paths, both files resolving to a shallow boundary, diverged branches, absent feature flags, and code and docs changing in the same commit while still disagreeing.
+
+**Acceptance:** [Studio’s own fixture](.github/workflows/upstream-adr-acceptance.yml) reads the pinned upstream text and license without execution, then checks mandatory decision context and conservative drift handling for stale, divergent and incomplete history. It does not invoke an agent or certify documentation independently.
