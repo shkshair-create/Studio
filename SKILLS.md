@@ -201,3 +201,61 @@ Studio originals. The [three-job Actions workflow](.github/workflows/ember-ridge
 **Edge cases:** Negative or non-finite coordinates, duplicate start, reversed order, over-tight turn, bridges crossing an existing section, huge imports, unknown prop ID and unsupported schema.
 
 **Acceptance:** The track job tests JSON round-trip, unique IDs, ordering, gate spacing, yaw bounds and unsupported versions. In-engine sign-off adds full geometry validation, invalid-import UI, undo/redo and a complete race on an exported/imported track.
+
+## EMBER/RIDGE — deep replay video, water and breakables
+
+Studio originals. The [three separate Actions jobs](.github/workflows/ember-ridge-replay-water-breakables.yml) test reference logic; perform the engine and device sign-off for each feature before release.
+
+### Replay to downloadable or shareable video
+
+**Goal:** Turn a short recorded race segment into a playable local video without advancing the live race or silently uploading footage. Start with one 10-second clip at 720p/30, a fixed replay camera and game audio only.
+
+1. **Record a replay, not the screen.** Save a versioned track/build ID, fixed-tick poses, camera cuts and discrete events. Sample/interpolate transforms independently of render speed and preserve the event order at every seek. Use keyframes or snapshots when deterministic input playback cannot reproduce collisions across builds.
+2. **Establish a single export clock.** In deterministic export, render frame i at i/fps and encode at the corresponding timestamp. In a real-time canvas capture fallback, measure dropped frames rather than promising exact export timing. Generate audio against the same timeline or mix game audio into the capture stream; never request microphone access for replay audio.
+3. **Choose a supported format.** Probe candidate container/codec pairs at runtime, and handle encoder initialization failure after an optimistic probe. Choose WebM when supported; expose MP4 only if the target can actually encode and mux it. Use the recorder’s actual MIME/container for file naming. Do not rename WebM to MP4 or treat raw video chunks as a complete container.
+4. **Bound export resources.** Limit resolution, duration, bitrate and queue depth. Retain only the selected clip, provide progress and cancel, then flush and close the encoder before constructing the file. Tear down streams and render targets on backgrounding, errors or user cancel.
+5. **Deliver locally.** Preview and offer Download. Offer native file sharing only on explicit user action and when the device accepts that file; on unsupported share or cancel, keep the file available for download. Revoke temporary object URLs after use and keep all uploads off by default.
+
+**Small example:** At 30 FPS, a three-second clip has frames 0–89; the end boundary is 3,000,000 microseconds. MP4-only capability selects MP4; no supported formats leaves the replay playable but marks export unavailable.
+
+**Common mistakes:** Using variable frame time as simulation time, drifting audio clocks, mismatching MIME and extension, keeping every frame in RAM, and reporting success before encoder finalization.
+
+**Edge cases:** Empty or trimmed selection, audio-disabled export, app backgrounding, video-only codecs, memory failure, tainted canvas assets, canceled file share and interrupted export.
+
+**Acceptance:** The replay job checks format selection, timestamp order, extension and explicit share/download rules. Engine sign-off: export two known clips, verify actual container/duration and playable A/V sync on desktop and mobile, then cancel an export and confirm no stale streams or downloads.
+
+### 3D water: waves, buoyancy and reflection
+
+**Goal:** Create credible coastline, deep water and shallow crossings without destroying mobile frame rate. Start with a flat basin and one floating test body before adding ocean scale.
+
+1. **Share a water sampling function.** Return world-space height, normal and optional flow from position and simulation time. Start with two small periodic wave terms; use the same phase and origin in gameplay and graphics. Let decorative ripples detail the surface without changing physics.
+2. **Use bounded buoyancy probes.** Put probes at stable hull positions; calculate submersion relative to local wave height. Apply upward spring force plus velocity damping at each probe; clamp tensile or extreme forces. Choose mass, probe stiffness and damping together; inspect tilt recovery before adding drag and flow.
+3. **Plan the driving transition.** Distinguish shallow wheel contact from floating or no-drive depth. Change traction smoothly, put splashes at actual entry points, and use speed/depth thresholds so wheel effects do not flicker around the shoreline. Provide safe reset behavior rather than dropping a car into unloaded terrain.
+4. **Budget reflections and shading.** Separate reflected sky, surface fresnel, depth tint and foam. Use a stable sky/environment fallback on low settings; reserve screen-space or planar reflection for higher tiers and fall back when scene data is missing. Prevent water from recursively rendering its own reflection.
+5. **Tune on a repeatable route.** Measure dry-to-wet entry, a settled hull, a side roll and a long view across the water. Check fixed-step stability, CPU probe cost and GPU transparency/reflection cost. Compare quality tiers with the same camera position and weather.
+
+**Small example:** A probe 0.5 m below its sampled surface with stiffness 4,000 N/m contributes 2,000 N at rest. Upward motion reduces that force; downward motion increases it up to the clamp. Above-water probes should not pull the hull toward the water.
+
+**Common mistakes:** Different render/physics wave phases, sharing one height under an entire hull, adding drag using frame time twice, using reflection rays that have no off-screen fallback, and treating physics as validated by appearance.
+
+**Edge cases:** Water boundary and overlapping volumes, fast motion between samples, negative coordinates, very steep waves, spawn below surface, camera crossing the surface and loss of screen-space reflection data.
+
+**Acceptance:** The water job checks periodic sampling, submersion, directional damping, force bounds and stronger grazing-angle reflectance. Engine sign-off: validate no sinking or energy blow-up across supported physics steps and record reflection fallback and mobile frame costs.
+
+### Destructible 3D roadside objects and debris
+
+**Goal:** Let cones topple and weak fences break in the game without repeat scoring, runaway physics or random differences on replay. Begin with one prefab of each and a shared event budget.
+
+1. **Define durable and visual state separately.** Give each object a stable ID and one authored transition: intact → toppled/broken → reset. Cones can switch from sleeping to dynamic; weak fences can swap to a prepared broken mesh. Keep the transition logic independent of how many debris pieces render.
+2. **Evaluate impacts once.** Use gameplay collision impulse or approach-speed criteria, not persistent contact count; filter the racer and intended collider and deduplicate by object and simulation event. Record an ordered event with object ID, tick and a deterministic cosmetic seed for replay.
+3. **Swap colliders at a physics boundary.** Remove the intact collider only when the replacement state is ready. Apply capped gameplay impulses and keep cosmetic fragments from blocking the race; separate collision layers for a displaced cone versus harmless visual debris.
+4. **Pool and bound debris.** Set per-object and global caps, finite lifetimes, sleep thresholds and distance culling. Prefer visual-only particles for distant breaks, and always update the broken state even when the fragment budget is full. Reset all transforms, velocities and ownership when a pooled fragment is reused.
+5. **Restore on restart or unload.** Restore intact state from the authoritative scene snapshot or persisted track-event stream as appropriate. Pool cleanup must not change checkpoint, timing or score state. Verify same-tick duplicate impacts and repeated restart in a dense scene.
+
+**Small example:** With a threshold of 400 units, 399 is ignored and 400 switches the object to broken. With a global cap of six fragments, a four-fragment fence leaves room for only two from the next object. A third object still breaks with zero fragments; expiring four fragments restores capacity.
+
+**Common mistakes:** Spawning on every contact callback, deleting the collider mid-step, rewarding breakage twice, letting shards jam the course, and forgetting to reset pooled velocity and state.
+
+**Edge cases:** Two cars hit the same fence in one tick, rewind through an event, a breakable is unloaded before debris expiry, full debris pool, zero impulse impacts, and restart during a collision callback.
+
+**Acceptance:** The breakables job tests threshold boundaries, duplicate impacts, shared budget exhaustion and reclaimed capacity. Engine sign-off: replay the same run, densely hit props on the weakest target, and verify collider transitions, stable tick time and bounded active bodies.
