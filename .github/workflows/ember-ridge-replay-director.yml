@@ -1,0 +1,17 @@
+name: EMBER RIDGE replay-director contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-replay-director:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const choose=(rigs,last,now,min)=>{const available=rigs.filter(x=>x.visible).sort((x,y)=>y.score-x.score||x.id.localeCompare(y.id));return now-last.time<min&&available.some(x=>x.id===last.id)?last.id:available[0]?.id??'safe-chase';};
+          const frames=(count,fps,rate)=>Array.from({length:count},(_,i)=>i/fps*rate);
+          a.equal(choose([{id:'rear',visible:true,score:4},{id:'road',visible:false,score:10}],{id:'rear',time:0},4,2),'rear');a.equal(choose([],{id:'road',time:4},4,2),'safe-chase');a.equal(choose([{id:'road',visible:true,score:1},{id:'rear',visible:true,score:4}],{id:'road',time:4},5,2),'road');a.deepEqual(frames(3,2,.5),[0,.25,.5]);
+          JS

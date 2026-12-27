@@ -489,3 +489,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: dry coeff 1.0, wet 0.6 and wetness 0.5 give 0.8 using a linear starter model. Common mistakes: tied graphics and grip, instantaneous wetness, fog hiding mandatory signals, wiper chatter, transparent overdraw. Edge cases: indoor sections, state restore, reduced effects, long pauses, empty weather timeline, invalid dt and replay seeks.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-weather-system.yml).
+
+## EMBER/RIDGE: Cinematic replay camera director
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Record a versioned replay stream: fixed-tick car poses, track revision, event IDs, weather seed and sound cue markers. Export camera choices separately so editorial changes never alter the race. On playback bracket snapshot ticks and interpolate translation and shortest-path orientation; snap across reset/teleport flags.
+2. Author safe candidate rigs: chase, roadside, fixed overhead, and low-speed orbit. Store subject, focal distance, duration, valid track segment and framing bounds. Score visibility, event fit and shot diversity, use seeded tie breaks, and reserve a chase fallback. Critical events must not force an obstructed view.
+3. Create a shot list with a minimum hold, cooldown per rig and priority events. Cut on gate pass or apex only if the target is visible and the shot advances the story. Avoid rapid reversals of screen direction, hard zooms, and flickering cuts. Reset velocity and smoothing at hard cuts and replay seeks; reduced motion should keep a stable framing mode.
+4. Make export time explicit: frame n represents n/fps on an output timeline; slow motion maps output time to replay time continuously. For free offline export, prefer a supported local browser encoder; detect support before promising WebM or MP4. Reuse the same shot list for preview and export, keep audio time mapping explicit, and probe the produced file to confirm format, duration and sync. If reliable encoding is unavailable, show that rather than renaming extensions.
+5. Inspect 9:16 and landscape framing, HUD-safe crops, late rival arrivals, near-wall clipping, and a replay seek just before a cut. Verify visible car and consistent frame count at export. Keep gameplay recording and actual soundtrack rights separate from camera logic.
+
+Example: a roadside camera blocked by a barrier loses to a visible chase camera even at the finish. A 120-frame 30 fps export is four seconds; with half-speed playback it spans two seconds of replay. Common mistakes: using wall-clock time, cutting during the most readable action, interpolating between teleports, and silent audio desync. Edge cases: no events, all rigs blocked, reduced motion, unsupported codec, interrupted export and camera cuts on the last frame.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-replay-director.yml).
