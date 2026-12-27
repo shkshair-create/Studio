@@ -1,0 +1,16 @@
+name: EMBER RIDGE weather-system contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-weather-system:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const clamp=x=>Math.max(0,Math.min(1,x));const step=(w,r,d,dt)=>clamp(w+(r*(1-w)-d*w)*Math.max(0,dt));const grip=(w,a,b)=>a+(b-a)*clamp(w);const wipe=(fast,r)=>fast?r>.45:r>.65;
+          a(step(.3,.8,.1,.1)>.3);a(step(.3,0,.1,.1)<.3);a.equal(step(.3,1,0,-1),.3);a.equal(grip(.5,1,.6),.8);a(wipe(true,.55));a(!wipe(false,.55));a(wipe(false,.8));
+          JS

@@ -475,3 +475,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: 3 kN static wheel load and 0.10 m sag imply 30 kN/m at the wheel. A wheel requesting 3 kN braking and 4 kN lateral on a 4 kN grip budget scales both requests by 0.8. Common mistakes: inconsistent coordinate signs, applying friction twice, tuning drift before static load, shifting repeatedly on a threshold. Edge cases: NaN telemetry, near-zero speed, drivetrain reversal, unloaded inside wheel. Synthetic tests do not validate vehicle feel.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-car-tuning.yml).
+
+## EMBER/RIDGE: Weather systems and wet grip
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define a seeded, tick-indexed weather timeline holding rain intensity, fog density, wind and evaporation. The race authority records weather seed and event ticks in replay; do not derive grip from particle counts or render framerate.
+2. Track bounded wetness per road sector. Integrate rainfall toward saturation and dry via material-dependent drainage, sun and sheltered masks. Sample neighboring sectors continuously at tire contact or blend wetness on boundary crossings. Derive friction from dry and wet coefficients with material-specific response. Never silently change all tires when a single wheel touches a puddle.
+3. Render rain as camera-local pooled particles with distance culling and a low-tier density cap. Blend fog by optical depth while keeping near gates readable. Couple distant fog lighting with sky color, but expose reduced-effects options independently of physics.
+4. Make cockpit droplets accumulate with rain. Sweep using a wiper phase driven by elapsed time, clearing only the swept mask. Choose slow/fast mode with threshold hysteresis and allow a manual override. Third-person views do not need a windshield overlay. Use audio loops with gain ramps and crossfades for rainfall and wet tires.
+5. Test dry → drizzle → storm → recovery over the same run. Compare wetness and wheel friction through replay and across tiers. Verify wiper transition, fog visibility and performance on low hardware separately; capture the worst wet checkpoint without mistaking synthetic tests for art approval.
+
+Example: dry coeff 1.0, wet 0.6 and wetness 0.5 give 0.8 using a linear starter model. Common mistakes: tied graphics and grip, instantaneous wetness, fog hiding mandatory signals, wiper chatter, transparent overdraw. Edge cases: indoor sections, state restore, reduced effects, long pauses, empty weather timeline, invalid dt and replay seeks.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-weather-system.yml).
