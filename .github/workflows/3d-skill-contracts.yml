@@ -1,0 +1,45 @@
+name: 3D skill mock contracts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  contract:
+    name: Skill contract (${{ matrix.skill }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - skill: 1
+            heading: 'Three.js engine'
+          - skill: 2
+            heading: 'Realistic materials and lighting'
+          - skill: 3
+            heading: 'Effects'
+          - skill: 4
+            heading: 'Sound'
+          - skill: 5
+            heading: 'Visual polish'
+          - skill: 6
+            heading: 'Physics and controls'
+          - skill: 7
+            heading: 'Free asset intake'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate guide contract and reject missing-section fixture
+        env:
+          SKILL: ${{ matrix.skill }}
+          HEADING: ${{ matrix.heading }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          pattern = r'^## ' + os.environ['SKILL'] + r'\. ' + re.escape(os.environ['HEADING']) + r'\n(.*?)(?=^## |\Z)'
+          def check(text):
+              match = re.search(pattern, text, re.M | re.S)
+              return bool(match and re.search(r'\btest\b', match[1], re.I))
+          guide = Path('PRO-3D-GAME-DEVELOPMENT.md').read_text()
+          assert check(guide), 'missing skill section or test guidance'
+          assert not check(re.sub(pattern, '', guide, flags=re.M | re.S)), 'negative fixture unexpectedly passed'
+          assert '(PRO-3D-GAME-DEVELOPMENT.md)' in Path('SKILLS.md').read_text()
+          PY
