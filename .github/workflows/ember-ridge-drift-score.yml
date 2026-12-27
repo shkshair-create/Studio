@@ -1,0 +1,16 @@
+name: EMBER RIDGE drift-score contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-drift-score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const tick=(s,i)=>{if(i.hardBreak)return {pending:0,bank:s.bank,gap:0};if(i.eligible)return {...s,pending:s.pending+i.dt*10*Math.min(3,i.mult),gap:0};const gap=s.gap+i.dt;return gap>.4?{bank:s.bank+s.pending,pending:0,gap:0}:{...s,gap};};
+          let s={pending:0,bank:4,gap:0};s=tick(s,{eligible:true,dt:.5,mult:9});a.equal(s.pending,15);s=tick(s,{dt:.25});a.equal(s.pending,15);a.equal(tick(s,{hardBreak:true}).bank,4);s=tick(s,{dt:.2});a.equal(s.bank,19);a.equal(s.pending,0);a.equal(tick(s,{dt:1}).bank,19);
+          JS
