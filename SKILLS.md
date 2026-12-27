@@ -63,3 +63,13 @@ Studio originals. The [five-job Actions workflow](.github/workflows/3d-systems-a
 - **Animation systems:** Set skeleton and root-motion ownership, blend idle and locomotion by speed, then apply foot IK after blending. Verify blend endpoints and normalized weights, and inspect clips in-engine for foot sliding and transition pops.
 - **Day/night lighting and baked GI:** Wrap the cycle across midnight and vary direct sun, sky and exposure smoothly. Use baked indirect light for static surfaces and probes for moving meshes; avoid baking a strong noon direct-light contribution into a scene that must also look correct at night. Inspect dawn, noon and night in the target scene.
 - **LOD and optimization:** Select by projected screen size, use hysteresis to prevent flicker, and lower triangle counts progressively while preserving silhouettes. Capture CPU/GPU frame times along a consistent camera route on target hardware; tune LOD, shadows and culling from measurements.
+
+## 3D racing presentation and timing
+
+Studio originals. Run [the five acceptance jobs](.github/workflows/3d-racing-presentation.yml) for reference math and event behavior, then validate in the target engine.
+
+- **Engine audio synthesis and mixing:** Drive oscillator or loop pitch from RPM and firing cadence; blend load, exhaust, tire and wind layers using smoothed gains. Use a separate gain bus for checkpoint/start-gate cues, trigger cues on state edges, and reserve headroom. Check idle-to-redline sweeps, repeated gate contacts and cue audibility under a full mix.
+- **3D rain and fog:** Bound camera-local rain particles and blend fog by view distance; vary wetness on materials independently of particle count. Use weather quality tiers and preserve checkpoint silhouettes in dense fog. Profile worst-case overdraw in-engine.
+- **3D minimap and HUD:** Project X/Z positions relative to the player, rotate by heading only in heading-up mode, and clamp markers to safe areas. Show lap, split and checkpoint state independently of frame rate. Check both map orientations, narrow layouts and text readability.
+- **Ghost replay and race timing:** Capture poses at fixed simulation ticks, interpolate for display and version track/replay data. Measure splits with monotonic ticks, accept checkpoints in order and suppress repeats. Ghost playback must not collide or affect the timer.
+- **Cutscene and cinematic cameras:** Author 3D position and aim tracks on an explicit timeline, ease moves, use deliberate cuts, and expose skip/reduced-motion controls. Restore the gameplay camera and input on both skip and completion. Inspect occlusion and framing in-engine.
