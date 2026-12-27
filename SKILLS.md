@@ -643,3 +643,17 @@ Credit: Studio-authored EMBER/RIDGE skill.
 Example: a requested 3840×2160 crop with a 1920-pixel max becomes 1920×1080; no simulated 4K label. Common mistakes: screen-capturing UI and private overlays, distorting aspect ratio, blocking live multiplayer, and leaving the camera altered after cancel. Edge cases: encode returns null, invalid dimensions, unavailable share dialog and interrupted context.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-photo-mode.yml).
+
+## EMBER/RIDGE: Vehicle customization and balance
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Create a catalog with stable vehicle, slot, part, paint and vinyl IDs. Store cosmetic layers separately from functional equipment. Define compatibility by vehicle and slot, including conflicts and required companions. Keep the canonical vehicle baseline immutable.
+2. In the garage, edit an isolated preview. For paint use authorized palettes and a consistent neutral light rig. Vinyl layers use bounded UV position, scale, angle and deterministic layer order; mirror explicitly rather than combining two transforms that might flip text. Limit layer count and precompose on low-tier devices. Do not accept arbitrary remote textures.
+3. Derive stats from the validated slot list and baseline, not from cached preview bars. Slot modifiers should expose trade-offs: lighter tires could improve response but reduce durability, for example. Clamp final values and use fixed composition order. Cosmetic changes never alter grip or ranked class. Define class budgets on the authority, and test extreme combinations on the same track and tires.
+4. Confirm only a complete compatible loadout. Persist versioned IDs and transforms, not derived numbers; migrate retired IDs to documented defaults while retaining the original save if validation fails. Keep the last committed setup on cancel. Ranked races use a validated snapshot locked at countdown.
+5. Test purchase-free presets, blocked part combinations, paint and vinyl independence, unknown IDs, duplicate slots, removed assets, mirrored text, pause during preview, and save/reload. Inspect visual seams and frame cost on a real phone; contract fixtures do not prove game balance.
+
+Example: a +45 kW part paired with a 230 kW baseline and 250 kW class cap resolves to 250 kW in the preview and consumes the appropriate class budget; changing orange paint to black changes nothing in the stat model. Common mistakes: treating painted metal as bare metal, counting the same slot twice, silently switching a retired part and allowing race-time tuning. Edge cases: invalid transforms, old saves, loading failures and tier-specific materials.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-customization.yml).

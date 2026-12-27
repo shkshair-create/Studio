@@ -1,0 +1,15 @@
+name: EMBER RIDGE customization contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-customization:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const parts={turbo:{car:'ridge',slot:'engine',kw:45},slick:{car:'ridge',slot:'tires',kw:0}};const derive=(car,items,cosmetic)=>{const seen=new Set();let kw=230;for(const id of items){const p=parts[id];if(!p||p.car!==car||seen.has(p.slot))return null;seen.add(p.slot);kw+=p.kw;}return Math.min(kw,250);};a.equal(derive('ridge',['turbo'],'orange'),250);a.equal(derive('ridge',['turbo'],'black'),250);a.equal(derive('other',['turbo'],'black'),null);a.equal(derive('ridge',['turbo','turbo'],'black'),null);a.equal(derive('ridge',['unknown'],'black'),null);
+          JS
