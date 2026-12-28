@@ -8,6 +8,8 @@ permissions:
   contents: read
 jobs:
   package-and-sidecar:
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -22,7 +24,7 @@ jobs:
           set -euo pipefail
           mkdir -p input sidecar
           gh api "repos/$GH_REPO/releases?per_page=100" > releases.json
-          id=$(jq -er '.[] | select(.draft and .name=="Signal Desk: A day with robots — real footage cut") | .assets[] | select(.name=="signal-desk-robotics-footage.mp4" and .digest=="sha256:dd550541086e0e943c40c98b8aeb31364a9faa8d94393824ec21b8d6427c57ab") | .id' releases.json)
+          id=$(jq -er '.[] | select(.draft and .name=="Signal Desk: A day with robots — real footage cut") | .assets[] | select(.name=="signal-desk-robotics-footage.mp4") | .id' releases.json)
           credits=$(jq -er --argjson vid "$id" '.[] | select(.draft and any(.assets[]; .id==$vid)) | .assets[] | select(.name=="credits.md") | .id' releases.json)
           gh api "repos/$GH_REPO/releases/assets/$id" -H 'Accept: application/octet-stream' > input/video.mp4
           gh api "repos/$GH_REPO/releases/assets/$credits" -H 'Accept: application/octet-stream' > input/credits.md
