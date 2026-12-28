@@ -1,0 +1,157 @@
+name: Robert editorial review
+on:
+  push:
+    branches: [main, robert-editorial]
+    paths: [.github/workflows/robert-editorial.yml, robert.mp3, BOSS-ORDERS.md]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: robert-editorial-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install free local tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
+      - name: Render original illustrations and timed English editorial captions
+        env:
+          BRANCH: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          mkdir -p out frames
+          ffprobe -v error -show_entries format=duration -of csv=p=0 robert.mp3 > duration.txt
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+          import textwrap
+          chapters = [
+            (0,'THE SCENARIO','A day with robots','A hypothetical day, not a prediction.'),
+            (16,'THE SCENARIO','Possibility, not certainty','Every example has conditions and limits.'),
+            (29,'AT HOME','Morning routines','A robot navigates clutter; a kitchen machine arranges dishes.'),
+            (44,'AT HOME','A reminder, not a caregiver','A simple alert might remind someone to take medicine.'),
+            (53,'AT HOME','When the robot stops','Unexpected objects or a power cut can require human help.'),
+            (63,'ON THE ROAD','Assistance, not autonomy','A car might slow for obstacles or warn before a lane change.'),
+            (78,'ON THE ROAD','Weather changes the picture','Rain, fog, glare and sudden pedestrians can confuse the system.'),
+            (92,'ON THE ROAD','Who sees the journey?','Ask who can access route data and how long it is retained.'),
+            (104,'HEALTH & SCHOOL','Robots can carry supplies','Moving medicines or records could save nursing staff time.'),
+            (114,'HEALTH & SCHOOL','A tool in the surgeon’s hands','Precision can improve; responsibility and emergency decisions stay human.'),
+            (130,'HEALTH & SCHOOL','Teachers still teach','A robot can offer a logic game, but it does not replace the teacher.'),
+            (138,'HEALTH & SCHOOL','A sensor can call for help','The family and doctor still make the decisions.'),
+            (146,'WORK & DELIVERY','Heavy lifting at work','Robotic arms may reduce strain; people maintain equipment and safety barriers.'),
+            (159,'WORK & DELIVERY','The pavement is shared','A small delivery robot could carry packets along narrow routes.'),
+            (168,'WORK & DELIVERY','Battery. Repairs. Liability.','Who pays for maintenance or takes responsibility for a collision?'),
+            (177,'WORK & DELIVERY','The cost of convenience','What a large company can absorb may burden a small shop.'),
+            (188,'AFTER DARK','Back to the dock','Charging, software updates and safety are part of the picture.'),
+            (205,'AFTER DARK','Convenience has a cost','Every new convenience brings a responsibility.'),
+            (210,'THE TAKEAWAY','Sense. Decide. Act.','Sensors observe, a computer decides, mechanical parts act.'),
+            (222,'THE TAKEAWAY','Context changes performance','The environment, training and design shape what the robot can do.'),
+            (229,'THE TAKEAWAY','One technology, many contexts','Factories, hospitals, farms, homes and cities use robots differently.'),
+            (236,'THE TAKEAWAY','What might improve next?','Better sensing, softer grippers, coordination and easier training.'),
+            (245,'THE TAKEAWAY','Benefits and limits','Robots can relieve people of dangerous tasks, but cost, power, safety and trust matter.'),
+            (260,'THE TAKEAWAY','Work will not change evenly','Some tasks may change; new roles and skills may emerge.'),
+            (270,'THE TAKEAWAY','Who is accountable?','Responsibility, data protection and machine decisions are still open questions.'),
+            (279,'THE TAKEAWAY','Look past the hype','Weigh the benefits and limits; do not decide on rumours or emotion.'),
+            (287,'THE TAKEAWAY','Technology should serve people','Human safety and relationships come first.'),
+            (296,'THE TAKEAWAY','Possibilities, not predictions','The future described here is an illustration, not a promise.'),
+            (302,'THE TAKEAWAY','End of the robotics series','History, how robots work, benefits and limits, and what might come next.'),
+            (312,'THE TAKEAWAY','Thank you for listening','SIGNAL DESK  /  ROBOTICS PODCAST FINALE'),
+          ]
+          duration=float(Path('duration.txt').read_text())
+          assert 314<duration<340 and all(a[0]<b[0] for a,b in zip(chapters,chapters[1:]))
+          fonts='/usr/share/fonts/truetype/dejavu/'
+          def font(n,b=False): return ImageFont.truetype(fonts+('DejaVuSans-Bold.ttf' if b else 'DejaVuSans.ttf'),n)
+          palette=['#66e6ff','#ffc772','#93e1ba','#d3b3ff','#ffae92','#8cbaff','#83e6df']
+          zones=list(dict.fromkeys(c[1] for c in chapters))
+          timeline=[]
+          for i,(start,zone,title,caption) in enumerate(chapters):
+              k=zones.index(zone); color=palette[k]
+              im=Image.new('RGB',(1280,720),'#0d1828'); d=ImageDraw.Draw(im)
+              for x in range(0,1280,40): d.line((x,0,x,720),fill='#142237')
+              for yy in range(0,720,40): d.line((0,yy,1280,yy),fill='#142237')
+              d.rectangle((0,0,1280,94),fill='#0a1320')
+              d.text((56,28),'SIGNAL DESK',font=font(28,True),fill='white')
+              d.text((1224,31),'ROBOTICS  /  PODCAST FINALE',font=font(21),fill=color,anchor='ra')
+              d.text((56,145),f'{k+1:02d}  /  {zone}',font=font(22,True),fill=color)
+              d.multiline_text((56,209),textwrap.fill(title,22),font=font(53,True),fill='white',spacing=9)
+              d.rounded_rectangle((765,136,1216,514),24,fill='#152639',outline=color,width=2)
+              def line(points,w=7): d.line(points,fill=color,width=w,joint='curve')
+              def box(coords,r=12): d.rounded_rectangle(coords,r,outline=color,width=6)
+              def circle(x,y,r): d.ellipse((x-r,y-r,x+r,y+r),outline=color,width=6)
+              if k==1:
+                  line([(816,303),(993,190),(1170,303)]); box((856,283,1130,449)); box((935,340,1048,411),28); circle(974,373,8); circle(1009,373,8)
+              elif k==2:
+                  line([(814,440),(946,208)]); line([(1170,440),(1037,208)]); box((935,313,1055,381),20); circle(948,384,11); circle(1041,384,11); d.arc((906,250,1083,357),215,325,fill=color,width=6)
+              elif k==3:
+                  box((852,216,1132,432)); line([(992,255),(992,382)],20); line([(928,319),(1056,319)],20)
+              elif k==4:
+                  box((846,411,1136,442)); line([(870,410),(926,280),(1022,238),(1077,296)],18); circle(926,280,16); circle(1022,238,16); box((1042,328,1136,410))
+              elif k==5:
+                  box((842,341,1138,425)); box((948,377,1032,424)); circle(988,279,58); d.ellipse((1010,213,1088,291),fill='#152639'); line([(989,377),(989,402)])
+              else:
+                  box((914,242,1070,386),28); circle(958,304,13); circle(1026,304,13); line([(964,351),(1020,351)]); line([(992,242),(992,202)]); circle(992,196,8)
+                  if k==6:
+                      for xx in (855,993,1130): circle(xx,434,10)
+                      line([(855,434),(993,434),(1130,434)],3)
+              d.rectangle((0,541,1280,720),fill='#090f19')
+              d.rectangle((56,569,62,662),fill=color)
+              d.multiline_text((84,568),textwrap.fill(caption,65),font=font(32),fill='white',spacing=8)
+              d.rectangle((0,713,1280,720),fill='#1c2e40'); d.rectangle((0,713,int(1280*(i+1)/len(chapters)),720),fill=color)
+              p=Path(f'frames/{i:02d}.png'); im.save(p)
+              stop=chapters[i+1][0] if i+1<len(chapters) else duration
+              timeline.extend([f"file '{p.name}'",f'duration {stop-start:.3f}'])
+          timeline.append(f"file '{p.name}'")
+          Path('frames/concat.txt').write_text('\n'.join(timeline)+'\n')
+          PY
+          limit=()
+          if [[ "$BRANCH" != refs/heads/main ]]; then limit=(-t 3); fi
+          ffmpeg -hide_banner -loglevel error -f concat -safe 1 -i frames/concat.txt -i robert.mp3 \
+            -map 0:v -map 1:a -vf 'fps=30,format=yuv420p' -c:v libx264 -preset medium -crf 16 \
+            -c:a aac -b:a 160k -movflags +faststart -shortest "${limit[@]}" out/signal-desk-robert-editorial.mp4
+          f=out/signal-desk-robert-editorial.mp4
+          test "$(stat -c%s "$f")" -lt 100000000
+          ffmpeg -v error -xerror -i "$f" -f null -
+          ffprobe -v error -show_streams -show_format -of json "$f" > out/technical-qc.json
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=json.loads(Path('out/technical-qc.json').read_text())
+          assert {s['codec_name'] for s in p['streams']}=={'h264','aac'}
+          expected=float(Path('duration.txt').read_text()) if os.environ['BRANCH']=='refs/heads/main' else 3
+          assert abs(float(p['format']['duration'])-expected)<0.45
+          print('Encode, decode, audio/video, duration, and size checks passed.')
+          PY
+          if [[ "$BRANCH" == refs/heads/main ]]; then
+            ffmpeg -v error -i "$f" -vf 'fps=1/45,scale=320:180,tile=4x2' -frames:v 1 out/contact-sheet.jpg
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robert-editorial-review
+          path: out/
+          if-no-files-found: error
+  review-release:
+    needs: render
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: robert-editorial-review
+          path: out
+      - name: Upload to a draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "robert-editorial-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" \
+            --title 'Signal Desk: A day with robots — editorial review' \
+            --notes 'Original Robert narration, original illustrations and English editorial captions. Hypothetical scenarios, not predictions. Technical checks passed; draft for human editorial review.' | tee -a "$GITHUB_STEP_SUMMARY"
