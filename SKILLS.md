@@ -4,6 +4,8 @@
 
 # Studio skills
 
+- [Robert Editorial Review](.github/workflows/robert-editorial.yml) — original Urdu narration, timed English editorial captions and illustrated scenes, with a technically checked draft Release for review.
+
 - [Boss Order Reader](.github/workflows/boss-orders.yml) — checks the latest dated order on main, acknowledges supported requests in Actions, and attempts a free FFmpeg draft for the Robert briefing. Unknown orders require manual review.
 
 
