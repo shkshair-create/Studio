@@ -118,4 +118,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "hera-news-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" --title 'Signal Desk: Hera’s third asteroid — editorial review' --notes-file out/credits.md
+        run: |
+          gh release create "hera-news-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" --title 'Signal Desk: Hera’s third asteroid — editorial review' --notes-file out/credits.md
