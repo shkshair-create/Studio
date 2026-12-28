@@ -1,0 +1,15 @@
+name: EMBER RIDGE day-night contract
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  deep-day-night:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test Studio-authored fixture
+        run: |
+          node <<'JS'
+          const a=require('node:assert/strict');
+          const wrap=x=>Number.isFinite(x)?((x%1)+1)%1:0;const lights=(v,on,override)=>override??(on?v<.35:v<.25);a.equal(wrap(1.25),.25);a.equal(wrap(-.25),.75);a.equal(wrap(NaN),0);a(lights(.3,true));a(!lights(.3,false));a(!lights(.35,true));a(!lights(.1,false,false));
+          JS

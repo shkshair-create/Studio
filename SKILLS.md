@@ -858,3 +858,17 @@ Credit: Studio-authored EMBER/RIDGE skill. Cosmetic visuals never modify driving
 Example: three small hits allocate at most two scratches on a panel; physics remains byte-for-byte unaffected by that cosmetic state. Common mistakes: mutating a shared mesh, attaching decals in world space, applying the same hit repeatedly and tying paint damage to grip. Edge cases: missing panel, invalid impulse, reusing a parked model and a seek before the hit.
 
 [Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-damage-visuals.yml).
+
+## EMBER/RIDGE: Day-night lighting and headlights
+
+Credit: Studio-authored EMBER/RIDGE skill.
+
+1. Define normalized simulation time and a loop: dawn, noon, dusk, night. Sample authored curves for sun altitude, sky, ambient fill, fog and exposure. Blend the end to the start of the loop. Bind replay to a recorded epoch and race tick, not local wall clock; freeze offline paused races consistently.
+2. Place sun and moon lights by authored paths. Fade sun around the horizon and bring up cool moon/sky fill without a discontinuity. Test reflective materials against changes in sky and exposure. Recompute expensive probes only at chosen key moments, with crossfade.
+3. Set headlights from ambient luminance using separate on/off thresholds and an optional driver override. Use stable beam shapes aimed with vehicle attitude, but avoid many shadow-casting sources on mobile. Keep meaningful illumination and reflectors on the low tier via baked road-edge lighting or projected non-shadowing light. Never let dark treatment erase route geometry or cue contrast.
+4. Keep race and UI readability independent of grading. Add redundant checkpoint shapes and signs; check night glare, tunnel entry and backlit sunrise. Disable strong exposure pumping or rapid flashes in reduced-effects mode. Allow time-of-day queue changes only at controlled boundaries.
+5. Test midnight wrap, pause and replay, invalid time, manual override, dusk hysteresis and low-tier light limits. Compare a repeatable test lap on both tiers; the fixture checks time and decisions, not rendered lighting.
+
+Example: automatic headlights enter below luminance 0.25 and remain on until luminance reaches 0.35. Common mistakes: guessing time from the phone, snapping sky color at midnight, all headlights casting shadows and obscured directional signage. Edge cases: fog at noon, tunnel exit, missing light probe and replay seek.
+
+[Dedicated synthetic Actions fixture](.github/workflows/ember-ridge-day-night.yml).
