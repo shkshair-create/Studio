@@ -3,8 +3,6 @@ on:
   push:
     branches: [main, boss-order-reader]
     paths: [BOSS-ORDERS.md, SKILLS.md, .github/workflows/boss-orders.yml]
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
