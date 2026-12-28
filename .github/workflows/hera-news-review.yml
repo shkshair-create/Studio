@@ -46,11 +46,13 @@ jobs:
           def ff(*a): sp.run(['ffmpeg','-nostdin','-v','error','-y',*map(str,a)],check=True)
           for i,(title,speech,queries) in enumerate(beats):
               src=None
-              for query in queries:
+              for query in [*queries, "Dimorphos", "Bennu", "Gaspra", "Eros asteroid", "Vesta asteroid", "Itokawa", "OSIRIS REx", "DART mission"]:
                   if query in used: continue
                   try:
                       src=discover(query,'image'); used[query]=src; break
                   except Exception as e: print(f'Collection miss: {query}; {type(e).__name__}: {e}',flush=True)
+              if src is None and used:
+                  src=list(used.values())[i%len(used)]
               if src is None: raise RuntimeError('No live license-cleared image for '+title)
               page,url,kind,name,license,author=src
               with request(url) as r:
