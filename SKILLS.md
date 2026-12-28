@@ -4,6 +4,8 @@
 
 # Studio skills
 
+- [Narration Audio QC](.github/workflows/narration-audio-qc.yml) — advisory meter for integrated loudness, true peak and long quiet intervals. Pass a same-run artifact containing exactly one of narration.wav, narration.mp3 or video.mp4; it reports JSON without altering audio or publishing. Sources: [FFmpeg loudnorm and silencedetect](https://ffmpeg.org/ffmpeg-filters.html) and [EBU R 128](https://tech.ebu.ch/publications/r128).
+
 - [WebVTT Editorial Sidecar and Readability Check](.github/workflows/robot-draft-finishing.yml) — exports timed English editorial cue titles without changing the video, rejects malformed, overlapping and overlong cues, and flags fast reading speeds. The Robot proof also calls the existing finishing workflow against a checksum-pinned, read-only draft asset. Source: [W3C WebVTT](https://www.w3.org/TR/webvtt1/).
 
 - [Caption Styling Presets](.github/workflows/video-finishing-skills.yml) — Newsroom and Documentary ASS lower-thirds; validates cue timing and forbids control overrides. Source: [libass](https://github.com/libass/libass) and [FFmpeg](https://ffmpeg.org/).
