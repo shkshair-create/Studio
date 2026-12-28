@@ -1,3 +1,7 @@
+## Boss briefing
+
+- [Boss briefing: operating instructions and audio](./BOSS-BRIEFING.md)
+
 # Studio skills
 
 
