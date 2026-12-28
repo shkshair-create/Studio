@@ -1,0 +1,124 @@
+name: Signal Desk Hera news episode
+on:
+  push:
+    branches: [main, hera-news-review]
+    paths: [.github/workflows/hera-news-review.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Run the Wikimedia collection skill and render the report
+        run: |
+          python3 - <<'PY'
+          import hashlib, html, json, math, os, re, subprocess as sp, textwrap, time
+          from pathlib import Path
+          from urllib.parse import urlencode, urlparse
+          from urllib.request import Request, urlopen
+          src=Path('.github/workflows/signal-desk-footage.yml').read_text()
+          begin=src.index('          allowed='); end=src.index('          if os.getenv(')
+          exec(textwrap.dedent(src[begin:end]))
+          # Commons has public-domain records with structured confirmation but no LicenseUrl.
+          exact_approved=approved
+          def approved(i):
+              return exact_approved(i) or (meta(i,'Copyrighted').lower()=='false' and meta(i,'LicenseShortName').lower()=='public domain' and not clean(meta(i,'Restrictions')) and 'NASA' in clean(meta(i,'Artist')).upper())
+          mock()
+          beats=[
+            ('Hera is not done yet','A spacecraft studying two asteroids just got a new destination. On December twenty second, the European Space Agency announced that Hera will visit a third asteroid: Benguella. This is Signal Desk. Here is what the detour could tell us.', ['Hera spacecraft asteroid ESA','DART spacecraft NASA','asteroid Bennu NASA']),
+            ('The follow-up to DART','In twenty twenty two, NASA intentionally sent the Dart spacecraft into Dimorphos, a small moon orbiting the asteroid Didymos. Hera is now following up at the same system. The point is to understand what the impact changed, rather than simply know that it changed the orbit.', ['Dimorphos DART NASA','Didymos DART NASA','DART DRACO NASA']),
+            ('A crater about a field wide','Japan’s space agency says Hera found a crater roughly the size of a soccer field. Its thermal camera also tracked the moon’s cooling in shadow. Those observations can help researchers distinguish loose grains from larger rocks. These are early findings, not the final analysis.', ['Dimorphos close up DART NASA','asteroid Ryugu JAXA','Bennu boulders NASA']),
+            ('A new target in 2028','Benguella is about twelve kilometers across. ESA says scientists do not yet know its spectral type, shape or spin. The plan is for a one day flyby on May eighth, twenty twenty eight, after an eleven month cruise. There is no close up of Benguella in this video.', ['asteroid Gaspra NASA','asteroid Eros NASA','asteroid Bennu NASA']),
+            ('Why go back?','Hera is scheduled to return to Didymos and Dimorphos at the end of twenty twenty eight. Comparing the same places after an interval could show whether the surfaces, or the boulders around them, have changed. One mission, two visits to the asteroid pair, and a new world in between.', ['Didymos Dimorphos NASA','DART spacecraft NASA','asteroid Vesta NASA']),
+            ('What to watch next','Watch for the detailed mapping and the measurements of the small moon, which scientists can use to interpret the impact. The flyby is a mission plan, not a completed trip. For Signal Desk, thanks for listening.', ['DART asteroid NASA','asteroid Bennu NASA','asteroid Eros NASA']),
+          ]
+          Path('input').mkdir(); Path('work').mkdir()
+          notes=['Signal Desk — Hera’s third asteroid','English synthetic narration produced locally with eSpeak NG; not Robert’s voice.','Archival and illustrative imagery only. No image is presented as Benguella or as a new Hera observation.','', '## Reporting sources','- ESA (22 December 2026): https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid','- JAXA (2 December 2026): https://hera.isas.jaxa.jp/wp-hera/en/5117/','','## Visual credits']
+          clips=[]; cues=[]; pos=0; used={}
+          def ff(*a): sp.run(['ffmpeg','-nostdin','-v','error','-y',*map(str,a)],check=True)
+          for i,(title,speech,queries) in enumerate(beats):
+              src=None
+              for query in [*queries, "Dimorphos", "Bennu", "Gaspra", "Eros asteroid", "Vesta asteroid", "Itokawa", "OSIRIS REx", "DART mission"]:
+                  if query in used: continue
+                  try:
+                      src=discover(query,'image'); used[query]=src; break
+                  except Exception as e: print(f'Collection miss: {query}; {type(e).__name__}: {e}',flush=True)
+              if src is None and used:
+                  src=list(used.values())[i%len(used)]
+              if src is None: raise RuntimeError('No live license-cleared image for '+title)
+              page,url,kind,name,license,author=src
+              with request(url) as r:
+                  assert urlparse(r.geturl()).hostname=='upload.wikimedia.org'
+                  data=r.read(45000001)
+              assert 0<len(data)<=45000000
+              p=f'work/{i}.image'; Path(p).write_bytes(data)
+              notes.append(f'- {title}: {author} — {page} — {name} {license}; cropped/animated; SHA-256 {hashlib.sha256(data).hexdigest()}')
+              wav=f'work/{i}.wav'; sp.run(['espeak-ng','-v','en-us+m3','-s','152','-w',wav,speech],check=True)
+              dur=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',wav])); frames=math.ceil((dur+.35)*30); length=frames/30
+              cues.append(dict(start=round(pos+.2,3),end=round(pos+min(8,length-.1),3),text=title)); pos+=length
+              video=f'work/s{i}.mp4'; clips.append(Path(video).name)
+              vf=f"scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x101728,setsar=1,zoompan=z='1.01+0.065*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={frames}:s=1280x720:fps=30,fade=in:d=0.30,fade=out:st={length-.3}:d=0.30,drawbox=x=36:y=31:w=337:h=50:color=0x0d1829@0.93:t=fill,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SIGNAL DESK / SPACE BRIEF':fontsize=20:fontcolor=white:x=50:y=45,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:text='ARCHIVAL / ILLUSTRATIVE':fontsize=18:fontcolor=white:box=1:boxcolor=0x0d1829@0.9:boxborderw=9:x=w-tw-46:y=48,format=yuv420p"
+              ff('-i',p,'-i',wav,'-vf',vf,'-af',f'highpass=f=70,volume=0.85,aresample=48000,apad,atrim=duration={length}','-t',length,'-c:v','libx264','-threads','2','-preset','fast','-crf','18','-maxrate','3M','-bufsize','5M','-c:a','aac','-b:a','128k','-ar','48000',video)
+          nl=chr(10); Path('work/concat.txt').write_text(nl.join(f"file '{p}'" for p in clips)+nl)
+          # Re-encode audio after concat to keep one continuous timestamped AAC track.
+          ff('-f','concat','-safe','1','-i','work/concat.txt','-c:v','copy','-af','aresample=48000:async=1:first_pts=0','-c:a','aac','-movflags','+faststart','input/video.mp4')
+          Path('input/captions.json').write_text(json.dumps(cues))
+          Path('input/credits.md').write_text(nl.join(notes)+nl)
+          print(f'Live Wikimedia license gate selected {len(used)} visual files. Total runtime: {pos:.2f} s.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hera-source-review
+          path: input/
+          if-no-files-found: error
+  captions-and-preflight:
+    needs: editorial
+    uses: ./.github/workflows/video-finishing-skills.yml
+    with:
+      artifact: hera-source-review
+  finish-review:
+    needs: captions-and-preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hera-source-review
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-finishing-review
+          path: out
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Burn newsroom captions and decode-check final bytes
+        run: |
+          cp input/credits.md out/credits.md
+          f=out/signal-desk-hera-review.mp4
+          ffmpeg -v error -i input/video.mp4 -vf ass=out/newsroom.ass -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 -maxrate 3M -bufsize 5M -c:a copy -movflags +faststart "$f"
+          test "$(stat -c%s "$f")" -lt 100000000
+          ffmpeg -v error -xerror -i "$f" -f null -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,duration -of json "$f" > out/final-technical-qc.json
+          sha256sum "$f" > out/final-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hera-final-review
+          path: out/
+      - name: Upload to a new draft release only
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "hera-news-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" --title 'Signal Desk: Hera’s third asteroid — editorial review' --notes-file out/credits.md
