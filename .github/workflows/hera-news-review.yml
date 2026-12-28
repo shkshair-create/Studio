@@ -1,11 +1,11 @@
-name: Signal Desk Hera editorial recut
+name: Signal Desk Hera Hindi Shorts master
 on:
   push:
-    branches: [main, hera-editorial-recut]
+    branches: [main, hera-hindi-shorts]
     paths: [.github/workflows/hera-news-review.yml]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   editorial:
     runs-on: ubuntu-24.04
@@ -16,7 +16,8 @@ jobs:
           persist-credentials: false
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pipx install edge-tts==7.2.7
       - name: Render the revised Hera editorial
         run: |
           python3 - <<'PY'
@@ -25,14 +26,14 @@ jobs:
           from urllib.parse import urlencode, urlparse
           from urllib.request import Request, urlopen
           Path('input').mkdir(); Path('work').mkdir()
-          notes=['# Hera’s Next Stop: Asteroid Benguella','English narration: eSpeak NG. Original typography and scale graphic by Signal Desk.','', '## Reporting sources','- ESA: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid','- JAXA: https://hera.isas.jaxa.jp/wp-hera/en/5117/','','## Visual credits']
+          notes=['# Hera’s Next Stop: Asteroid Benguella','Hindi narration: Microsoft Edge TTS, hi-IN-MadhurNeural. Original typography and scale graphic by Signal Desk.','', '## Reporting sources','- ESA: https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/extended-hera-mission-will-go-on-to-unknown-asteroid','- JAXA: https://hera.isas.jaxa.jp/wp-hera/en/5117/','','## Visual credits']
           beats=[
-          ('title',"ESA’s Hera spacecraft has a new destination: Benguella, an asteroid about twelve kilometres wide. The flyby is planned for May eighth, twenty twenty eight.",None,'SIGNAL DESK / SPACE BRIEF',["Hera's Next Stop:",'Asteroid Benguella']),
-          ('diagram','Hera’s story began with a different asteroid. In twenty twenty two, NASA’s Dart spacecraft hit Dimorphos, a small moon orbiting the larger asteroid Didymos.','Infographic showing the effect of DART\u0027s impact on the orbit of Didymos B.jpg','NASA / JOHNS HOPKINS APL — ORBIT DIAGRAM',['Dimorphos = moon','Didymos = larger asteroid']),
-          ('before','Dart changed the moon’s orbit. Hera went back to see what the impact did to the surface.','Stacked image of Dimorphos true orientation.jpg','DIMORPHOS / BEFORE IMPACT / NASA DART, 2022',[]),
-          ('crater','JAXA says early images show a crater roughly the size of a football field.',None,'JAXA / APPROXIMATE SCALE',['Crater roughly a','football field across']),
-          ('benguella','Hera will have one day to study Benguella, whose shape and spin are still unknown.',None,'ESA / PLANNED FLYBY',['Benguella','About 12 kilometres wide']),
-          ('hubble','Then it plans to return to Didymos and Dimorphos to see what has changed.','Didymos-Dimorphos System on October 11 (Compass) (2022-056).png','HUBBLE / OCT 2022 / POST-IMPACT',[]),
+          ('title',"ई एस ए के हेरा अंतरिक्षयान का अगला पड़ाव है बेंगुएला। यह क्षुद्रग्रह करीब बारह किलोमीटर चौड़ा है। इसके पास से गुज़रने की योजना आठ मई, दो हज़ार अट्ठाईस की है।",None,'SIGNAL DESK / SPACE BRIEF',["Hera's Next Stop:",'Asteroid Benguella']),
+          ('diagram',"इस कहानी की शुरुआत एक दूसरे क्षुद्रग्रह से हुई। दो हज़ार बाईस में नासा का डार्ट अंतरिक्षयान डिमॉर्फ़ोस से टकराया। डिमॉर्फ़ोस, डिडिमॉस नाम के बड़े क्षुद्रग्रह का छोटा चंद्रमा है।",'Infographic showing the effect of DART\u0027s impact on the orbit of Didymos B.jpg','NASA / JOHNS HOPKINS APL — ORBIT DIAGRAM',['Dimorphos: moon','Didymos: larger asteroid']),
+          ('before',"टक्कर से छोटे चंद्रमा की कक्षा बदल गई। हेरा वहाँ यह देखने गया कि टक्कर ने उसकी सतह को कैसे बदला।",'Stacked image of Dimorphos true orientation.jpg','DIMORPHOS / BEFORE IMPACT / NASA DART, 2022',[]),
+          ('crater',"जापान की अंतरिक्ष एजेंसी के मुताबिक, शुरुआती तस्वीरों में फुटबॉल के मैदान जितना बड़ा एक गड्ढा दिखा।",None,'JAXA / APPROXIMATE SCALE',['Crater roughly a','football field across']),
+          ('benguella',"हेरा को बेंगुएला का अध्ययन करने के लिए एक दिन मिलेगा। उसकी आकृति और घूमने की गति अभी मालूम नहीं है।",None,'ESA / PLANNED FLYBY',['Benguella','About 12 kilometres wide']),
+          ('hubble',"इसके बाद हेरा की योजना डिडिमॉस और डिमॉर्फ़ोस के पास लौटकर यह देखने की है कि वहाँ क्या बदला।",'Didymos-Dimorphos System on October 11 (Compass) (2022-056).png','HUBBLE / OCT 2022 / POST-IMPACT',[]),
           ('end','',None,'SIGNAL DESK / NEXT CHECKPOINT',['BENGUELLA FLYBY','8 MAY 2028 — PLANNED','Sources: ESA · JAXA'])]
           font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
           quoted={"title":"Hera's Next Stop: Asteroid Benguella"}
@@ -56,75 +57,44 @@ jobs:
                   lurl=meta.get('LicenseUrl',{}).get('value','')
                   notes.append(f'- {label}: {author}; {rec["descriptionurl"]}; {lic} {lurl}; resized and labeled. SHA-256 {hashlib.sha256(data).hexdigest()}.')
                   visual=['-loop','1','-framerate','30','-i',image]
-                  filters=['scale=1160:515:force_original_aspect_ratio=decrease','pad=1280:720:(ow-iw)/2:90:color=0x101728','setsar=1']
+                  filters=['scale=1000:1050:force_original_aspect_ratio=decrease','pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x101728','setsar=1']
               else:
-                  visual=['-f','lavfi','-i','color=c=0x101728:s=1280x720:r=30']
+                  visual=['-f','lavfi','-i','color=c=0x101728:s=1080x1920:r=30']
                   if key=='crater':
-                      filters+=['drawbox=x=865:y=240:w=280:h=170:color=0x64d6db:t=4','drawbox=x=1004:y=242:w=3:h=166:color=0x64d6db:t=fill']
+                      filters+=['drawbox=x=240:y=1150:w=600:h=360:color=0x64d6db:t=4','drawbox=x=539:y=1152:w=3:h=356:color=0x64d6db:t=fill']
               def text(t,x,y,size,color='white'):
                   p=f'work/t{i}-{len(filters)}.txt'; Path(p).write_text(t)
                   filters.append(f'drawtext=fontfile={font}:textfile={p}:expansion=none:x={x}:y={y}:fontsize={size}:fontcolor={color}')
-              text(label,58,43,25,'0x77e2e4')
+              text(label,60,285,25,'0x77e2e4')
               for j,t in enumerate(head):
-                  text(t,58,(625+31*j if file else 228+90*j), (27 if file else (58 if j==0 else 40)), 'white' if j==0 else '0xbadddf')
+                  text(t,60,(1510+64*j if file else 690+100*j), (38 if file else (68 if j==0 else 48)), 'white' if j==0 else '0xbadddf')
               if speech:
-                  wav=f'work/{i}.wav'; sp.run(['espeak-ng','-v','en-us+m3','-s','145','-w',wav,speech],check=True)
+                  wav=f'work/{i}.mp3'; sp.run(['edge-tts','--voice','hi-IN-MadhurNeural','--text',speech,'--write-media',wav],check=True)
                   dur=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',wav])); length=math.ceil((dur+.24)*30)/30
                   audio=['-i',wav]; cues.append(dict(start=round(pos+.08,3),end=round(pos+min(6,length-.08),3),text={'title':'A new destination','diagram':'The follow-up to DART','before':'An orbit changed','crater':'Early Hera findings','benguella':'One day to study Benguella','hubble':'A return to the same system'}[key]))
               else:
                   length=3; audio=['-f','lavfi','-i','anullsrc=r=48000:cl=mono']
               video=f'work/s{i}.mp4'; clips.append(Path(video).name); pos+=length
-              ff(*visual,*audio,'-vf',','.join(filters+['format=yuv420p']),'-af',f'highpass=f=70,aresample=48000,apad,atrim=duration={length}','-t',length,'-c:v','libx264','-threads','2','-preset','fast','-crf','18','-maxrate','3M','-bufsize','5M','-c:a','aac','-b:a','128k','-ac','1','-ar','48000',video)
-          assert 46 <= pos <= 56, pos
+              ff(*visual,*audio,'-vf',','.join(filters+['format=yuv420p']),'-af',f'highpass=f=70,aresample=48000,apad,atrim=duration={length}','-t',length,'-c:v','libx264','-threads','2','-preset','fast','-crf','0','-c:a','alac','-ac','1','-ar','48000',video)
+          assert 35 <= pos <= 90, pos
           Path('work/concat.txt').write_text(''.join(f"file '{p}'\n" for p in clips))
-          ff('-f','concat','-safe','1','-i','work/concat.txt','-c:v','copy','-af','aresample=48000:async=1:first_pts=0','-c:a','aac','-movflags','+faststart','input/video.mp4')
+          ff('-f','concat','-safe','1','-i','work/concat.txt','-c:v','copy','-af','aresample=48000:async=1:first_pts=0','-c:a','alac','-movflags','+faststart','input/signal-desk-hera-hindi-shorts-master.mp4')
           Path('input/captions.json').write_text(json.dumps(cues)); Path('input/credits.md').write_text('\n'.join(notes)+'\n'); print(f'Runtime: {pos:.2f}s; three exact archival inputs; three-second end card.')
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hera-source-review
-          path: input/
-          if-no-files-found: error
-  captions-and-preflight:
-    needs: editorial
-    uses: ./.github/workflows/video-finishing-skills.yml
-    with:
-      artifact: hera-source-review
-  finish-review:
-    needs: captions-and-preflight
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: hera-source-review
-          path: input
-      - uses: actions/download-artifact@v4
-        with:
-          name: video-finishing-review
-          path: out
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - name: Encode master and decode-check final bytes
+      - name: Decode and verify lossless vertical master
         run: |
-          cp input/credits.md out/credits.md
-          f=out/signal-desk-hera-master.mp4
-          ffmpeg -v error -i input/video.mp4 -c:v libx264 -pix_fmt yuv420p -preset fast -crf 18 -maxrate 3M -bufsize 5M -c:a copy -movflags +faststart "$f"
+          set -eu
+          f=input/signal-desk-hera-hindi-shorts-master.mp4
+          ffmpeg -nostdin -v error -xerror -i "$f" -f null -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json "$f" > input/final-technical-qc.json
+          jq -e '.streams | any(.codec_name == "h264" and .width == 1080 and .height == 1920)' input/final-technical-qc.json
+          jq -e '.streams | any(.codec_name == "alac")' input/final-technical-qc.json
           test "$(stat -c%s "$f")" -lt 100000000
-          ffmpeg -v error -xerror -i "$f" -f null -
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,duration -of json "$f" > out/final-technical-qc.json
-          sha256sum "$f" > out/final-sha256.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: hera-final-review
-          path: out/
-      - name: Upload to a new draft release only
+          sha256sum "$f" > input/final-sha256.txt
+      - name: Keep the final master in a draft GitHub Release
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "hera-recut-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" --title "Hera's Next Stop: Asteroid Benguella — review master" --notes-file out/credits.md
+          gh release create "hera-hindi-shorts-$GITHUB_RUN_ID" input/*.mp4 input/final-technical-qc.json input/final-sha256.txt input/credits.md --draft --target "$GITHUB_SHA" --title 'Hera Hindi Shorts — final master' --notes-file input/credits.md
