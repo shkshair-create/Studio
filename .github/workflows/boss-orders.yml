@@ -2,7 +2,7 @@ name: Boss orders
 on:
   push:
     branches: [main, boss-order-reader]
-    paths: [BOSS-ORDERS.md, .github/workflows/boss-orders.yml]
+    paths: [BOSS-ORDERS.md, SKILLS.md, .github/workflows/boss-orders.yml]
   schedule:
     - cron: '23 * * * *'
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
           import hashlib, os, re
           from pathlib import Path
           def detect(text):
-              sections = re.split(r'(?m)^#{1,6} (\d{4}-\d{2}-\d{2})[ \t]*$', text)
+              sections = re.split(r'(?m)^(?:#{1,6} )?(\d{4}-\d{2}-\d{2})[ \t]*$', text)
               for i in range(len(sections)-2, 0, -2):
                   date, body = sections[i:i+2]
                   body = body.strip()
@@ -42,7 +42,7 @@ jobs:
           if os.environ['MODE'] == 'mock':
               assert detect('')[0] is False
               assert detect('## 2026-01-01\nUnknown order')[0] is False
-              fixture = '# 2026-12-28\nBoss ka naya order: robert.mp3 (Studio repo main me, https://github.com/shkshair-create/Studio/blob/main/robert.mp3) is audio se Signal Desk ke liye video banao.'
+              fixture = '2026-12-28\n\nBoss ka naya order: robert.mp3 (Studio repo main me, https://github.com/shkshair-create/Studio/blob/main/robert.mp3) is audio se Signal Desk ke liye video banao.'
               assert detect(fixture)[0] and detect(fixture) == detect(fixture+'\n')
               assert not detect(fixture+'\n## 2026-12-29\nUnknown order')[0]
               assert detect(fixture.replace('2026-12-28','2026-12-29'))[1] != detect(fixture)[1]
