@@ -1,0 +1,88 @@
+name: Robot draft finishing proof
+on:
+  push:
+    branches: [main, robot-draft-finishing]
+    paths: [.github/workflows/robot-draft-finishing.yml, SKILLS.md]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package-and-sidecar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read and verify the pinned draft assets without changing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p input sidecar
+          gh api "repos/$GH_REPO/releases?per_page=100" > releases.json
+          id=$(jq -er '.[] | select(.draft and .name=="Signal Desk: A day with robots — real footage cut") | .assets[] | select(.name=="signal-desk-robotics-footage.mp4" and .digest=="sha256:dd550541086e0e943c40c98b8aeb31364a9faa8d94393824ec21b8d6427c57ab") | .id' releases.json)
+          credits=$(jq -er --argjson vid "$id" '.[] | select(.draft and any(.assets[]; .id==$vid)) | .assets[] | select(.name=="credits.md") | .id' releases.json)
+          gh api "repos/$GH_REPO/releases/assets/$id" -H 'Accept: application/octet-stream' > input/video.mp4
+          gh api "repos/$GH_REPO/releases/assets/$credits" -H 'Accept: application/octet-stream' > input/credits.md
+          echo 'dd550541086e0e943c40c98b8aeb31364a9faa8d94393824ec21b8d6427c57ab  input/video.mp4' | sha256sum -c -
+          echo 'b7027458a8c6f1bc66d8dfebc52018dd8a8865658cff9aeedebd6673994ff784  input/credits.md' | sha256sum -c -
+      - name: Test and generate a timed WebVTT review sidecar
+        run: |
+          python3 - <<'PY'
+          import ast, html, json, math, re, textwrap
+          from pathlib import Path
+          def stamp(s):
+              n=round(s*1000); return f'{n//3600000:02}:{n//60000%60:02}:{n//1000%60:02}.{n%1000:03}'
+          def export(cues, runtime):
+              if not math.isfinite(runtime) or runtime<=0 or not isinstance(cues,list) or not 1<=len(cues)<=600: raise ValueError('Invalid timeline')
+              prev=0; blocks=[]; issues=[]
+              for i,c in enumerate(cues,1):
+                  a,b,t=c['start'],c['end'],c['text'].strip()
+                  if not all(type(v) in (int,float) and math.isfinite(v) for v in (a,b)) or a<prev or b>runtime or b-a<.35: raise ValueError('Overlapping, short or out-of-range cue')
+                  if not t or any(ord(x)<32 or ord(x) in (8234,8235,8236,8237,8238,8294,8295,8296,8297) for x in t): raise ValueError('Unsafe cue text')
+                  lines=textwrap.wrap(t,42,break_long_words=False)
+                  if len(lines)>2 or any(len(x)>42 for x in lines): raise ValueError('Cue exceeds two readable lines')
+                  if len(t)/(b-a)>20: issues.append({'cue':i,'characters_per_second':round(len(t)/(b-a),1)})
+                  blocks.append(chr(10).join([str(i),f'{stamp(a)} --> {stamp(b)}',*map(lambda x:html.escape(x,quote=False),lines)])); prev=b
+              nl=chr(10)
+              return 'WEBVTT'+nl+nl+'NOTE English editorial summaries, not verbatim subtitles.'+nl+nl+(nl+nl).join(blocks)+nl,issues
+          def reject(c):
+              try: export(c,4)
+              except ValueError: return
+              raise AssertionError('Expected rejection')
+          x={'start':0.5,'end':2,'text':'A < B & C'}
+          v,_=export([x],4); assert '00:00:00.500 --> 00:00:02.000' in v and 'A &lt; B &amp; C' in v
+          reject([x,dict(x,start=1)]); reject([dict(x,end=4.1)]); reject([dict(x,text='x'*43)])
+          assert export([dict(x,end=1,text='A longer line for a short interval')],4)[1]
+          text=Path('.github/workflows/signal-desk-footage.yml').read_text()
+          match=re.search(r'(?ms)^ {10}chapters = (\[.*?^ {10}\])',text)
+          beats=ast.literal_eval(match.group(1)); assert len(beats)==30
+          runtime=318.696
+          cues=[]
+          for i,(start,zone,title,_) in enumerate(beats):
+              end=beats[i+1][0] if i+1<len(beats) else runtime
+              cues.append(dict(start=start,end=min(end,start+11.8),text=title))
+          v,issues=export(cues,runtime)
+          Path('input/captions.json').write_text(json.dumps(cues,ensure_ascii=False))
+          Path('sidecar/robot-editorial.en.vtt').write_text(v)
+          Path('sidecar/caption-readability.json').write_text(json.dumps(dict(cues=len(cues),duration_seconds=runtime,fast_cues=issues,type='editorial summaries'),indent=2))
+          print(f'WebVTT fixtures passed; {len(cues)} original draft cue titles exported; {len(issues)} fast-cue warnings.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robot-proof-input
+          path: input/
+          retention-days: 2
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: robot-caption-sidecar
+          path: sidecar/
+          if-no-files-found: error
+  finishing-proof:
+    needs: package-and-sidecar
+    uses: ./.github/workflows/video-finishing-skills.yml
+    with:
+      artifact: robot-proof-input
