@@ -1,0 +1,220 @@
+name: Signal Desk footage edition
+on:
+  push:
+    branches: [main, signal-desk-footage]
+    paths: [.github/workflows/signal-desk-footage.yml, BOSS-ORDERS.md]
+  workflow_dispatch:
+    inputs:
+      auto_assets:
+        description: Use Wikimedia license-gated collection instead of the reviewed stock package
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: signal-desk-footage-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BRANCH: ${{ github.ref }}
+      AUTO: ${{ inputs.auto_assets }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Acknowledge supported Studio order
+        run: |
+          grep -Fq 'is audio se Signal Desk ke liye video banao.' BOSS-ORDERS.md
+          grep -Fq '/blob/main/robert.mp3' BOSS-ORDERS.md
+          echo 'ACK: Robert robotics podcast, realistic footage edition' >> "$GITHUB_STEP_SUMMARY"
+      - name: Install free production tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg python3-pil fonts-dejavu-core
+      - name: Verify licenses, collect media and render
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, hashlib, html, json, math, os, re, subprocess as sp, textwrap
+          from pathlib import Path
+          from urllib.parse import urlencode, urlparse
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageDraw, ImageFont
+          for d in ['media','work','out']: Path(d).mkdir(exist_ok=True)
+          stock = {"7868161":["https://www.pexels.com/video/kids-tinkering-with-robots-7868161/","https://videos.pexels.com/video-files/7868161/7868161-hd_1280_720_25fps.mp4","video"],"7868350":["https://www.pexels.com/video/a-female-teacher-and-students-working-together-for-a-school-project-7868350/","https://videos.pexels.com/video-files/7868350/7868350-hd_1280_720_25fps.mp4","video"],"8328048":["https://www.pexels.com/video/a-man-and-a-woman-looking-at-a-robotic-arm-8328048/","https://videos.pexels.com/video-files/8328048/8328048-hd_1280_720_25fps.mp4","video"],"8566526":["https://www.pexels.com/photo/low-angle-shot-of-robot-8566526/","https://images.pexels.com/photos/8566526/pexels-photo-8566526.jpeg?auto=compress&cs=tinysrgb&w=1800","image"],"8566558":["https://www.pexels.com/video/a-robotic-vacuum-cleaning-the-floor-8566558/","https://videos.pexels.com/video-files/8566558/8566558-hd_1280_720_30fps.mp4","video"],"8566631":["https://www.pexels.com/photo/delivery-robot-on-pavement-8566631/","https://images.pexels.com/photos/8566631/pexels-photo-8566631.jpeg?auto=compress&cs=tinysrgb&w=1800","image"],"8566759":["https://www.pexels.com/video/a-line-up-of-robotic-rovers-8566759/","https://videos.pexels.com/video-files/8566759/8566759-hd_1280_720_30fps.mp4","video"],"8566775":["https://www.pexels.com/video/an-unmanned-robot-rover-on-the-move-8566775/","https://videos.pexels.com/video-files/8566775/8566775-hd_720_1280_30fps.mp4","video"],"16938947":["https://www.pexels.com/video/ocelotwood-16938947/","https://videos.pexels.com/video-files/16938947/16938947-hd_1280_720_30fps.mp4","video"],"20271800":["https://www.pexels.com/video/cars-in-the-street-in-ealing-london-england-20271800/","https://videos.pexels.com/video-files/20271800/20271800-uhd_2520_1080_24fps.mp4","video"],"32386529":["https://www.pexels.com/video/robotic-arm-in-modern-factory-setting-32386529/","https://videos.pexels.com/video-files/32386529/13814860_1280_720_100fps.mp4","video"],"32386590":["https://www.pexels.com/video/advanced-robotics-in-automated-factory-32386590/","https://videos.pexels.com/video-files/32386590/13814637_1280_720_100fps.mp4","video"],"33009376":["https://www.pexels.com/video/surgeon-operating-robotic-surgery-system-33009376/","https://videos.pexels.com/video-files/33009376/14067725_1280_720_60fps.mp4","video"],"33009380":["https://www.pexels.com/video/robotic-assisted-surgical-procedure-in-progress-33009380/","https://videos.pexels.com/video-files/33009380/14067704_1280_720_60fps.mp4","video"],"33941680":["https://www.pexels.com/video/night-drive-through-rainy-city-streets-33941680/","https://videos.pexels.com/video-files/33941680/14402710_1718_720_25fps.mp4","video"]}
+          stock={int(k):v for k,v in stock.items()}
+          stock[0]=['https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100413','https://incompetech.com/music/royalty-free/mp3-royaltyfree/Griphop.mp3','audio']
+          allowed={('creativecommons.org','/licenses/by/4.0/'),('creativecommons.org','/licenses/by/3.0/'),('creativecommons.org','/publicdomain/zero/1.0/'),('creativecommons.org','/publicdomain/mark/1.0/')}
+          def clean(x): return html.unescape(re.sub('<[^>]*>','',x)).replace('\n',' ').strip()
+          def meta(i,k): return i.get('extmetadata',{}).get(k,{}).get('value','')
+          def approved(i):
+              l=urlparse(meta(i,'LicenseUrl')); author=clean(meta(i,'Artist'))
+              return l.scheme in ('http','https') and (l.hostname,l.path.rstrip('/')+'/') in allowed and not clean(meta(i,'Restrictions')) and ('/licenses/by/' not in l.path or bool(author))
+          def request(url): return urlopen(Request(url,headers={'User-Agent':'SignalDeskStudio/1.0 (https://github.com/shkshair-create/Studio)'}),timeout=35)
+          def discover(query,kind):
+              args=dict(action='query',generator='search',gsrsearch=query,gsrnamespace=6,gsrlimit=24,prop='imageinfo',iiprop='url|mime|size|extmetadata',format='json',formatversion=2,maxlag=5)
+              with request('https://commons.wikimedia.org/w/api.php?'+urlencode(args)) as r: data=json.load(r)
+              accept={'image':('image/jpeg','image/png'),'video':('video/webm','video/mp4'),'audio':('audio/ogg','audio/mpeg','application/ogg')}[kind]
+              for p in sorted(data.get('query',{}).get('pages',[]),key=lambda x:x.get('index',999)):
+                  i=p.get('imageinfo',[{}])[0]
+                  if i.get('mime') not in accept or not 0<i.get('size',0)<45000000 or not approved(i): continue
+                  if kind=='image' and (i.get('width',0)<1024 or i.get('width',0)<i.get('height',0)): continue
+                  if kind=='video' and i.get('width',0)<640: continue
+                  if urlparse(i['url']).hostname!='upload.wikimedia.org': continue
+                  return [i['descriptionurl'],i['url'],kind,meta(i,'LicenseShortName'),meta(i,'LicenseUrl'),clean(meta(i,'Artist')) or 'Public-domain source; see file page']
+              raise RuntimeError('No suitable license-verified '+kind+' for '+query)
+          def mock():
+              f=lambda url,artist='Photo author',r='': {'extmetadata':{k:{'value':v} for k,v in [('LicenseUrl',url),('Artist',artist),('Restrictions',r)]}}
+              assert approved(f('https://creativecommons.org/licenses/by/4.0/'))
+              assert approved(f('https://creativecommons.org/publicdomain/zero/1.0/',''))
+              for path in ['by-nc','by-nd','by-sa']: assert not approved(f('https://creativecommons.org/licenses/'+path+'/4.0/'))
+              assert not approved(f('https://creativecommons.org/licenses/by/4.0/',''))
+              assert not approved(f('https://creativecommons.org/licenses/by/4.0/',r='Personality rights'))
+              assert not approved(f('https://example.com/licenses/by/4.0/'))
+          mock()
+          if os.getenv('AUTO','').lower()=='true':
+              # Optional collection is a gated input to the same renderer, not a public publishing step.
+              stock[8566526]=discover('humanoid robot filetype:bitmap','image')
+              stock[8566631]=discover('delivery robot filetype:bitmap','image')
+              stock[8328048]=discover('industrial robot arm filetype:video','video')
+              stock[0]=discover('instrumental hip hop filetype:audio','audio')
+          def download(key):
+              src,url,kind,*credit=stock[key]
+              host=urlparse(url).hostname
+              hosts={'videos.pexels.com','images.pexels.com','incompetech.com','upload.wikimedia.org'}
+              assert url.startswith('https://') and host in hosts
+              with request(url) as r:
+                  assert urlparse(r.url).hostname in hosts
+                  data=r.read(45000001)
+              assert 0<len(data)<=45000000
+              path=Path(f'media/{key}.media'); path.write_bytes(data)
+              if not credit:
+                  credit=(['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','Griphop — Kevin MacLeod'] if key==0 else ['Pexels License','https://www.pexels.com/license/','Pexels contributor; see source page'])
+              return key,(str(path),kind,src,credit,hashlib.sha256(data).hexdigest())
+          def run(*args): sp.run(args,check=True)
+          def ff(*args): run('ffmpeg','-nostdin','-hide_banner','-loglevel','error','-y',*map(str,args))
+          def probe(path,selector='format=duration'):
+              return sp.check_output(['ffprobe','-v','error','-show_entries',selector,'-of','json',str(path)],text=True)
+          chapters = [
+            (0,'THE SCENARIO','A day with robots','A hypothetical day, not a prediction.'),
+            (16,'THE SCENARIO','Possibility, not certainty','Every example has conditions and limits.'),
+            (29,'AT HOME','Morning routines','A robot navigates clutter; a kitchen machine arranges dishes.'),
+            (44,'AT HOME','A reminder, not a caregiver','A simple alert might remind someone to take medicine.'),
+            (53,'AT HOME','When the robot stops','Unexpected objects or a power cut can require human help.'),
+            (63,'ON THE ROAD','Assistance, not autonomy','A car might slow for obstacles or warn before a lane change.'),
+            (78,'ON THE ROAD','Weather changes the picture','Rain, fog, glare and sudden pedestrians can confuse the system.'),
+            (92,'ON THE ROAD','Who sees the journey?','Ask who can access route data and how long it is retained.'),
+            (104,'HEALTH & SCHOOL','Robots can carry supplies','Moving medicines or records could save nursing staff time.'),
+            (114,'HEALTH & SCHOOL','A tool in the surgeon’s hands','Precision can improve; responsibility and emergency decisions stay human.'),
+            (130,'HEALTH & SCHOOL','Teachers still teach','A robot can offer a logic game, but it does not replace the teacher.'),
+            (138,'HEALTH & SCHOOL','A sensor can call for help','The family and doctor still make the decisions.'),
+            (146,'WORK & DELIVERY','Heavy lifting at work','Robotic arms may reduce strain; people maintain equipment and safety barriers.'),
+            (159,'WORK & DELIVERY','The pavement is shared','A small delivery robot could carry packets along narrow routes.'),
+            (168,'WORK & DELIVERY','Battery. Repairs. Liability.','Who pays for maintenance or takes responsibility for a collision?'),
+            (177,'WORK & DELIVERY','The cost of convenience','What a large company can absorb may burden a small shop.'),
+            (188,'AFTER DARK','Back to the dock','Charging, software updates and safety are part of the picture.'),
+            (205,'AFTER DARK','Convenience has a cost','Every new convenience brings a responsibility.'),
+            (210,'THE TAKEAWAY','Sense. Decide. Act.','Sensors observe, a computer decides, mechanical parts act.'),
+            (222,'THE TAKEAWAY','Context changes performance','The environment, training and design shape what the robot can do.'),
+            (229,'THE TAKEAWAY','One technology, many contexts','Factories, hospitals, farms, homes and cities use robots differently.'),
+            (236,'THE TAKEAWAY','What might improve next?','Better sensing, softer grippers, coordination and easier training.'),
+            (245,'THE TAKEAWAY','Benefits and limits','Robots can relieve people of dangerous tasks, but cost, power, safety and trust matter.'),
+            (260,'THE TAKEAWAY','Work will not change evenly','Some tasks may change; new roles and skills may emerge.'),
+            (270,'THE TAKEAWAY','Who is accountable?','Responsibility, data protection and machine decisions are still open questions.'),
+            (279,'THE TAKEAWAY','Look past the hype','Weigh the benefits and limits; do not decide on rumours or emotion.'),
+            (287,'THE TAKEAWAY','Technology should serve people','Human safety and relationships come first.'),
+            (296,'THE TAKEAWAY','Possibilities, not predictions','The future described here is an illustration, not a promise.'),
+            (302,'THE TAKEAWAY','End of the robotics series','History, how robots work, benefits and limits, and what might come next.'),
+            (312,'THE TAKEAWAY','Thank you for listening','SIGNAL DESK  /  ROBOTICS PODCAST FINALE'),
+          ]
+          shots=[[8566526,8328048,32386590],[8328048,32386529],[8566558],[8566558,8566526],[8566558],[20271800,33941680],[33941680,20271800],[20271800,33941680],[33009376],[33009376,33009380],[7868350,7868161],[7868161,33009376],[16938947,32386529],[8566775,8566631],[8566631,8566759],[8566759,8566775],[8566558,8566526],[8566526,33941680],[8328048,32386590],[32386529,8328048],[32386590,33009376,7868161],[32386529,8328048],[16938947,33009376],[16938947,7868350],[8566759,20271800],[8328048,7868161],[7868350,8328048],[8566526,8566631],[32386590,8566759],[8566526]]
+          full=os.environ['BRANCH']=='refs/heads/main'
+          length=float(json.loads(probe('robert.mp3'))['format']['duration'])
+          assert len(shots)==len(chapters) and 314<length<340
+          needed={0,*[n for row in shots for n in row]}
+          with cf.ThreadPoolExecutor(max_workers=5) as pool: media=dict(pool.map(download,sorted(needed)))
+          for path,kind,*_ in media.values():
+              if kind=='image':
+                  with Image.open(path) as im: im.verify()
+              else: probe(path,'stream=codec_type')
+          notes=['Original Urdu narration: Robert.mp3. English on-screen text is an editorial summary.','Stock imagery illustrates hypothetical scenarios; no endorsement is implied.','Music is edited, looped and mixed beneath narration.','', '### Media credits']
+          for key,(path,kind,src,credit,digest) in media.items():
+              notes.append(f'- {credit[2]} — {src} — {credit[0]}: {credit[1]} (SHA-256 {digest})')
+          Path('out/credits.md').write_text('\n'.join(notes)+'\n')
+          W,H,F=1280,720,30
+          def font(n,b=False): return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',n)
+          def card(i):
+              _,zone,title,caption=chapters[i]; im=Image.new('RGBA',(W,H)); d=ImageDraw.Draw(im)
+              for yy in range(470,H): d.line((0,yy,W,yy),fill=(6,12,23,int(217*((yy-470)/250)**0.55)))
+              d.rounded_rectangle((44,38,234,79),8,fill='#0c182b'); d.text((58,46),'SIGNAL DESK',font=font(21,True),fill='white')
+              d.rounded_rectangle((910,42,1236,76),6,fill=(8,17,30,225)); d.text((1220,47),'ROBOTICS  /  ILLUSTRATIVE FOOTAGE',font=font(14,True),fill='white',anchor='ra')
+              d.rounded_rectangle((44,524,1236,676),12,fill=(6,13,25,218)); d.rectangle((44,537,50,662),fill='#68e5f5')
+              d.text((69,541),zone,font=font(18,True),fill='#68e5f5')
+              d.text((69,565),title,font=font(38,True),fill='white')
+              d.multiline_text((70,617),textwrap.fill(caption,84),font=font(23),fill='#e5eef7',spacing=1)
+              path=f'work/c{i:02d}.png'; im.save(path); return path
+          jobs=[]
+          for i,beat in enumerate(chapters if full else chapters[:2]):
+              end=chapters[i+1][0] if i+1<len(chapters) else length
+              dur=end-beat[0] if full else 3
+              count=max(2,math.ceil(dur/6)) if full else 1
+              total=round(dur*F)
+              for j in range(count): jobs.append((i,j,(total*(j+1)//count)-(total*j//count),shots[i][j%len(shots[i])],card(i)))
+          def shot(job):
+              i,j,frames,id,overlay=job; path,kind,*_=media[id]; duration=frames/F
+              if kind=='image':
+                  source=['-i',path]
+                  base=f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,zoompan=z='1.02+0.060*on/{frames}':x='iw/2-iw/zoom/2+12*on/{frames}':y='ih/2-ih/zoom/2':d={frames}:s=1280x720:fps=30"
+              else:
+                  vd=float(json.loads(probe(path))['format']['duration'])
+                  offset=(i*1.7+j*0.91)%max(0.1,vd-duration-0.2)
+                  source=['-stream_loop','-1','-ss',offset,'-i',path]
+                  base='scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,fps=30'
+              dipin=0.26 if j==0 and (i==0 or chapters[i][1]!=chapters[i-1][1]) else 0.10
+              islast=i+1==len(chapters) or chapters[i][1]!=chapters[i+1][1]
+              last=j==max(k[1] for k in jobs if k[0]==i)
+              dipout=0.26 if islast and last else 0.10
+              filter=f'[0:v]{base}[plate];[plate][1:v]overlay=0:0,fade=t=in:d={dipin},fade=t=out:st={duration-dipout}:d={dipout},format=yuv420p[v]'
+              out=f'work/s{i:02d}-{j:02d}.mp4'
+              ff(*source,'-i',overlay,'-filter_complex_threads','1','-filter_complex',filter,'-map','[v]','-an','-frames:v',frames,'-c:v','libx264','-threads','2','-preset','fast','-crf','20','-maxrate','1900k','-bufsize','2400k',out)
+              return Path(out).name
+          with cf.ThreadPoolExecutor(max_workers=2) as pool: clips=list(pool.map(shot,jobs))
+          Path('work/concat.txt').write_text(''.join(f"file '{p}'\n" for p in clips))
+          expected=length if full else 6
+          f='out/signal-desk-robotics-footage.mp4'
+          ff('-f','concat','-safe','1','-i','work/concat.txt','-i','robert.mp3','-stream_loop','-1','-i',media[0][0],'-filter_complex',f'[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=65,loudnorm=I=-16:TP=-2:LRA=8[n];[2:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=75,lowpass=f=4200,volume=0.075,afade=t=in:d=1.8,afade=t=out:st={expected-2}:d=2[m];[n][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=false[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-ar','48000','-t',expected,'-movflags','+faststart',f)
+          ff('-xerror','-i',f,'-f','null','-')
+          stats=json.loads(probe(f,'format=duration,size:stream=codec_name,width,height,avg_frame_rate,duration'))
+          assert {a['codec_name'] for a in stats['streams']}=={'h264','aac'}
+          assert abs(float(stats['format']['duration'])-expected)<0.35
+          assert all(abs(float(a['duration'])-expected)<0.35 for a in stats['streams'])
+          assert 0<Path(f).stat().st_size<100000000
+          Path('out/technical-qc.json').write_text(json.dumps(stats,indent=2)+'\n')
+          if full: ff('-i',f,'-vf','fps=1/38,scale=320:180,tile=4x2','-frames:v','1','out/contact-sheet.jpg')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+              print(f'License fixtures, media decode, stream duration and size passed: {Path(f).stat().st_size} bytes.',file=summary)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signal-desk-footage-review
+          path: out/
+          if-no-files-found: error
+  draft:
+    needs: render
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: signal-desk-footage-review
+          path: out
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "signal-desk-footage-${{ github.run_id }}" out/* --draft --target "$GITHUB_SHA" --title 'Signal Desk: A day with robots — real footage cut' --notes-file out/credits.md | tee -a "$GITHUB_STEP_SUMMARY"
