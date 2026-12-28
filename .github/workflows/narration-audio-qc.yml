@@ -1,0 +1,76 @@
+name: Narration audio QC
+on:
+  push:
+    branches: [main, narration-audio-qc]
+    paths: [.github/workflows/narration-audio-qc.yml, SKILLS.md]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      artifact:
+        description: Same-run artifact containing narration.wav, narration.mp3, or video.mp4
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      SOURCE: ${{ inputs.artifact }}
+    steps:
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        if: inputs.artifact != ''
+        with:
+          name: ${{ inputs.artifact }}
+          path: incoming
+      - name: Score loudness, peak headroom and unintended silence
+        run: |
+          python3 - <<'PY'
+          import json, math, os, re, subprocess as sp
+          from pathlib import Path
+          out=Path('review'); out.mkdir()
+          def run(*a): return sp.run(a,check=True,text=True,capture_output=True,timeout=120)
+          def ff(*a): return run('ffmpeg','-nostdin','-hide_banner','-y',*map(str,a))
+          def audit(path):
+              info=json.loads(run('ffprobe','-v','error','-show_entries','format=duration:stream=codec_type','-of','json',str(path)).stdout)
+              if sum(x['codec_type']=='audio' for x in info['streams'])!=1: raise ValueError('Expected exactly one audio stream')
+              duration=float(info['format']['duration'])
+              if not math.isfinite(duration) or not 1<=duration<=1200: raise ValueError('Duration outside 1–1200 seconds')
+              stats=ff('-v','info','-xerror','-i',path,'-map','0:a:0','-af','silencedetect=noise=-45dB:d=0.9,loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json','-f','null','-').stderr
+              chunks=re.findall(r'\{[^{}]*"input_i"[^{}]*\}',stats,re.S)
+              if not chunks: raise ValueError('No loudness measurement')
+              meter=json.loads(chunks[-1]); lu=float(meter['input_i']); peak=float(meter['input_tp'])
+              silence=[float(x) for x in re.findall(r'silence_duration:\s*([0-9.]+)',stats)]
+              flags=[]
+              if not math.isfinite(lu): flags.append('No measurable program loudness')
+              elif not -21<=lu<=-13: flags.append('Integrated loudness outside -21 to -13 LUFS review band')
+              if math.isfinite(peak) and peak>-1: flags.append('True peak above -1 dBTP')
+              if any(x>=1.8 for x in silence): flags.append('At least one quiet interval of 1.8 seconds or longer')
+              return dict(file=path.name,duration_seconds=duration,integrated_lufs=lu if math.isfinite(lu) else None,true_peak_dbtp=peak if math.isfinite(peak) else None,quiet_intervals_seconds=silence,review_flags=flags)
+          if not os.environ.get('SOURCE'):
+              for name,flt in [('nominal','volume=8dB'),('quiet','volume=-30dB'),('over','volume=18dB'),('gap',"volume='if(between(t,1,4),0,2.5)':eval=frame")]:
+                  ff('-v','error','-f','lavfi','-i','sine=frequency=440:sample_rate=48000:duration=6','-af',flt,'-c:a','pcm_f32le',name+'.wav')
+              results={n:audit(Path(n+'.wav')) for n in ('nominal','quiet','over','gap')}
+              assert not results['nominal']['review_flags'],results['nominal']
+              assert any('Integrated' in f for f in results['quiet']['review_flags'])
+              assert any('True peak' in f for f in results['over']['review_flags'])
+              assert any('quiet interval' in f for f in results['gap']['review_flags'])
+          else:
+              base=Path('incoming'); items=[base/n for n in ('narration.wav','narration.mp3','video.mp4') if (base/n).is_file()]
+              if len(items)!=1: raise ValueError('Provide exactly one supported audio or video file')
+              results={'review':audit(items[0])}
+          (out/'audio-qc.json').write_text(json.dumps(results,indent=2,allow_nan=False)+chr(10))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              for name,row in results.items():
+                  print(f'- {name}: {row["integrated_lufs"]} LUFS; {row["true_peak_dbtp"]} dBTP; {len(row["review_flags"])} review flags.',file=f)
+              print('Advisory only: the job does not normalize, publish or edit a release.',file=f)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narration-audio-qc
+          path: review/audio-qc.json
+          if-no-files-found: error
