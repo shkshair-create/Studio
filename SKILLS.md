@@ -4,6 +4,8 @@
 
 # Studio skills
 
+- [WebVTT Editorial Sidecar and Readability Check](.github/workflows/robot-draft-finishing.yml) — exports timed English editorial cue titles without changing the video, rejects malformed, overlapping and overlong cues, and flags fast reading speeds. The Robot proof also calls the existing finishing workflow against a checksum-pinned, read-only draft asset. Source: [W3C WebVTT](https://www.w3.org/TR/webvtt1/).
+
 - [Caption Styling Presets](.github/workflows/video-finishing-skills.yml) — Newsroom and Documentary ASS lower-thirds; validates cue timing and forbids control overrides. Source: [libass](https://github.com/libass/libass) and [FFmpeg](https://ffmpeg.org/).
 - [Review Thumbnail Maker](.github/workflows/video-finishing-skills.yml) — extracts a source frame and adds a readable overlay; validates 1280×720 JPEG under 2 MB. Sources: [FFmpeg](https://ffmpeg.org/) and [Pillow](https://python-pillow.org/).
 - [Draft Upload Preflight](.github/workflows/video-finishing-skills.yml) — checks byte cap, credits presence, format, stream duration, decode and digest; emits review artifacts only and never uploads publicly. Call the workflow with a same-run artifact containing video.mp4, captions.json (start/end seconds and text) and credits.md. Source: [FFmpeg / ffprobe](https://ffmpeg.org/ffprobe.html).
