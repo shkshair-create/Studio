@@ -1,0 +1,93 @@
+name: Boss orders
+on:
+  push:
+    branches: [main, boss-order-reader]
+    paths: [BOSS-ORDERS.md, SKILLS.md, .github/workflows/boss-orders.yml]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: boss-orders-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - &reader
+        name: Read and acknowledge supported orders
+        env:
+          MODE: ${{ github.job }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re
+          from pathlib import Path
+          def detect(text):
+              sections = re.split(r'(?m)^(?:#{1,6} )?(\d{4}-\d{2}-\d{2})[ \t]*$', text)
+              for i in range(len(sections)-2, 0, -2):
+                  date, body = sections[i:i+2]
+                  body = body.strip()
+                  if body:
+                      supported = bool(re.fullmatch(r'Boss ka naya order: robert\.mp3 \(Studio repo main me, https://github\.com/shkshair-create/Studio/blob/main/robert\.mp3\) is audio se Signal Desk ke liye video banao\.', body))
+                      return supported, hashlib.sha256((date+'\n'+body).encode()).hexdigest()[:24]
+              return False, ''
+          path = Path('BOSS-ORDERS.md')
+          if path.stat().st_size > 128000:
+              raise ValueError('Order file exceeds size limit')
+          supported, key = detect(path.read_text())
+          if os.environ['MODE'] == 'mock':
+              assert detect('')[0] is False
+              assert detect('## 2026-01-01\nUnknown order')[0] is False
+              fixture = '2026-12-28\n\nBoss ka naya order: robert.mp3 (Studio repo main me, https://github.com/shkshair-create/Studio/blob/main/robert.mp3) is audio se Signal Desk ke liye video banao.'
+              assert detect(fixture)[0] and detect(fixture) == detect(fixture+'\n')
+              assert not detect(fixture+'\n## 2026-12-29\nUnknown order')[0]
+              assert detect(fixture.replace('2026-12-28','2026-12-29'))[1] != detect(fixture)[1]
+              print('Order reader fixtures passed')
+          else:
+              with open(os.environ['GITHUB_ENV'],'a') as f:
+                  if supported:
+                      print('ORDER_TAG=boss-order-'+key,file=f)
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                  print(('ACK: Signal Desk Robert video order '+key) if supported else 'No supported order; manual review required.',file=f)
+          PY
+  process:
+    needs: mock
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - *reader
+      - name: Attempt a draft render and verify it
+        if: env.ORDER_TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$ORDER_TAG" --json assets --jq '.assets[].name' | grep -Fxq signal-desk-robert-preview.mp4; then
+            echo 'Already rendered; no duplicate asset.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          test -s robert.mp3
+          duration=$(ffprobe -v error -show_entries format=duration -of csv=p=0 robert.mp3)
+          bitrate=$(awk -v d="$duration" 'BEGIN {if (d<=0) exit 1; b=int(740000/d)-192; if(b<700) exit 1; if(b>6500)b=6500; print b}')
+          out=signal-desk-robert-preview.mp4
+          ffmpeg -v error -i robert.mp3 -filter_complex "[0:a]showwaves=s=1280x160:mode=cline:rate=30:colors=0x65E9FF,format=yuv420p,pad=1280:720:0:420:color=0x101C2D,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='SIGNAL DESK':fontsize=68:fontcolor=white:x=80:y=170,drawtext=text='ROBERT BRIEFING  |  AUDIO PREVIEW':fontsize=28:fontcolor=0x65E9FF:x=85:y=260[v]" -map '[v]' -map 0:a -c:v libx264 -preset medium -b:v "${bitrate}k" -maxrate "${bitrate}k" -bufsize "${bitrate}k" -c:a aac -b:a 160k -movflags +faststart "$out"
+          test "$(stat -c%s "$out")" -lt 100000000
+          test "$(ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$out" | sort | xargs)" = 'audio video'
+          rendered=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")
+          awk -v a="$duration" -v b="$rendered" 'BEGIN {d=a-b;if(d<0)d=-d;exit !(d<1)}'
+          ffmpeg -v error -xerror -i "$out" -f null -
+          if ! gh release view "$ORDER_TAG" >/dev/null 2>&1; then
+            gh release create "$ORDER_TAG" --draft --target "$GITHUB_SHA" --title 'Signal Desk Robert briefing preview' --notes 'Automated audio visualization draft, not an editorially reviewed Signal Desk video.'
+          fi
+          gh release upload "$ORDER_TAG" "$out"
+          echo 'Draft audio visualization uploaded; full editorial video and human QC are still missing.' >> "$GITHUB_STEP_SUMMARY"

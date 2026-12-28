@@ -4,6 +4,8 @@
 
 # Studio skills
 
+- [Boss Order Reader](.github/workflows/boss-orders.yml) — checks the latest dated order on main, acknowledges supported requests in Actions, and attempts a free FFmpeg draft for the Robert briefing. Unknown orders require manual review.
+
 
 - [Paisa Card](PAISA.md) — date-stamped currency conversion estimates. Source: [fawazahmed0/exchange-api](https://github.com/fawazahmed0/exchange-api), CC0-1.0.
 
