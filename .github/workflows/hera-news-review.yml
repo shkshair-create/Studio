@@ -46,7 +46,7 @@ jobs:
                   with req('https://commons.wikimedia.org/w/api.php?'+q) as f: rec=json.load(f)['query']['pages'][0]['imageinfo'][0]
                   meta=rec['extmetadata']; lic=meta['LicenseShortName']['value']; low=lic.lower()
                   assert low=='public domain' or low.startswith(('cc by ','cc by-sa ','cc0')), (file,lic)
-                  url=rec.get('thumburl',rec['url']); assert urlparse(url).hostname=='upload.wikimedia.org'
+                  url=rec['url']; assert urlparse(url).hostname=='upload.wikimedia.org'
                   with req(url) as f:
                       assert urlparse(f.geturl()).hostname=='upload.wikimedia.org'; data=f.read(45000001)
                   assert 0<len(data)<=45000000
