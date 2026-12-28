@@ -1,7 +1,7 @@
 name: Signal Desk footage edition
 on:
   push:
-    branches: [main, signal-desk-footage]
+    branches: [main, signal-desk-footage-sync]
     paths: [.github/workflows/signal-desk-footage.yml, BOSS-ORDERS.md]
   workflow_dispatch:
     inputs:
@@ -130,7 +130,7 @@ jobs:
             (312,'THE TAKEAWAY','Thank you for listening','SIGNAL DESK  /  ROBOTICS PODCAST FINALE'),
           ]
           shots=[[8566526,8328048,32386590],[8328048,32386529],[8566558],[8566558,8566526],[8566558],[20271800,33941680],[33941680,20271800],[20271800,33941680],[33009376],[33009376,33009380],[7868350,7868161],[7868161,33009376],[16938947,32386529],[8566775,8566631],[8566631,8566759],[8566759,8566775],[8566558,8566526],[8566526,33941680],[8328048,32386590],[32386529,8328048],[32386590,33009376,7868161],[32386529,8328048],[16938947,33009376],[16938947,7868350],[8566759,20271800],[8328048,7868161],[7868350,8328048],[8566526,8566631],[32386590,8566759],[8566526]]
-          full=os.environ['BRANCH']=='refs/heads/main'
+          full=True  # test the entire timeline on the branch before allowing a draft on main
           length=float(json.loads(probe('robert.mp3'))['format']['duration'])
           assert len(shots)==len(chapters) and 314<length<340
           needed={0,*[n for row in shots for n in row]}
@@ -176,7 +176,7 @@ jobs:
               islast=i+1==len(chapters) or chapters[i][1]!=chapters[i+1][1]
               last=j==max(k[1] for k in jobs if k[0]==i)
               dipout=0.26 if islast and last else 0.10
-              filter=f'[0:v]{base}[plate];[plate][1:v]overlay=0:0,fade=t=in:d={dipin},fade=t=out:st={duration-dipout}:d={dipout},format=yuv420p[v]'
+              filter=f'[0:v]{base}[plate];[plate][1:v]overlay=0:0,fade=t=in:d={dipin},fade=t=out:st={duration-dipout}:d={dipout},format=yuv420p,tpad=stop_mode=clone:stop_duration=1[v]'
               out=f'work/s{i:02d}-{j:02d}.mp4'
               ff(*source,'-i',overlay,'-filter_complex_threads','1','-filter_complex',filter,'-map','[v]','-an','-frames:v',frames,'-c:v','libx264','-threads','2','-preset','fast','-crf','20','-maxrate','1900k','-bufsize','2400k',out)
               return Path(out).name
@@ -184,12 +184,12 @@ jobs:
           Path('work/concat.txt').write_text(''.join(f"file '{p}'\n" for p in clips))
           expected=length if full else 6
           f='out/signal-desk-robotics-footage.mp4'
-          ff('-f','concat','-safe','1','-i','work/concat.txt','-i','robert.mp3','-stream_loop','-1','-i',media[0][0],'-filter_complex',f'[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=65,loudnorm=I=-16:TP=-2:LRA=8[n];[2:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=75,lowpass=f=4200,volume=0.075,afade=t=in:d=1.8,afade=t=out:st={expected-2}:d=2[m];[n][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=false[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','160k','-ar','48000','-t',expected,'-movflags','+faststart',f)
+          ff('-f','concat','-safe','1','-i','work/concat.txt','-i','robert.mp3','-stream_loop','-1','-i',media[0][0],'-filter_complex',f'[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=65,loudnorm=I=-16:TP=-2:LRA=8[n];[2:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=75,lowpass=f=4200,volume=0.075,afade=t=in:d=1.8,afade=t=out:st={expected-2}:d=2[m];[n][m]amix=inputs=2:duration=first:normalize=0,aresample=48000,alimiter=limit=0.89:level=false,apad=pad_dur=1,atrim=duration={expected}[a]','-map','0:v','-map','[a]','-vf',f'fps=30,tpad=stop_mode=clone:stop_duration=1,trim=duration={expected},setpts=PTS-STARTPTS','-c:v','libx264','-preset','veryfast','-crf','20','-maxrate','1950k','-bufsize','2500k','-c:a','aac','-b:a','160k','-ar','48000','-t',expected,'-movflags','+faststart',f)
           ff('-xerror','-i',f,'-f','null','-')
           stats=json.loads(probe(f,'format=duration,size:stream=codec_name,width,height,avg_frame_rate,duration'))
           assert {a['codec_name'] for a in stats['streams']}=={'h264','aac'}
           assert abs(float(stats['format']['duration'])-expected)<0.35
-          assert all(abs(float(a['duration'])-expected)<0.35 for a in stats['streams'])
+          assert all(abs(float(a['duration'])-expected)<0.35 for a in stats['streams']), (expected, stats)
           assert 0<Path(f).stat().st_size<100000000
           Path('out/technical-qc.json').write_text(json.dumps(stats,indent=2)+'\n')
           if full: ff('-i',f,'-vf','fps=1/38,scale=320:180,tile=4x2','-frames:v','1','out/contact-sheet.jpg')
