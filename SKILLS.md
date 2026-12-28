@@ -4,6 +4,10 @@
 
 # Studio skills
 
+- [Caption Styling Presets](.github/workflows/video-finishing-skills.yml) — Newsroom and Documentary ASS lower-thirds; validates cue timing and forbids control overrides. Source: [libass](https://github.com/libass/libass) and [FFmpeg](https://ffmpeg.org/).
+- [Review Thumbnail Maker](.github/workflows/video-finishing-skills.yml) — extracts a source frame and adds a readable overlay; validates 1280×720 JPEG under 2 MB. Sources: [FFmpeg](https://ffmpeg.org/) and [Pillow](https://python-pillow.org/).
+- [Draft Upload Preflight](.github/workflows/video-finishing-skills.yml) — checks byte cap, credits presence, format, stream duration, decode and digest; emits review artifacts only and never uploads publicly. Call the workflow with a same-run artifact containing video.mp4, captions.json (start/end seconds and text) and credits.md. Source: [FFmpeg / ffprobe](https://ffmpeg.org/ffprobe.html).
+
 - [Resource Collection and License Gate](.github/workflows/signal-desk-footage.yml) — searches Wikimedia Commons via its MediaWiki Action API for images, clips and instrumental audio; verifies per-file license URL, creator and restrictions; rejects unknown, NC, ND and unsupported SA assets; records source, license, creator and digest. Enable auto_assets on workflow dispatch for the Robert renderer. Sources: [Wikimedia Commons](https://commons.wikimedia.org/), [Creative Commons](https://creativecommons.org/), [Pexels License](https://www.pexels.com/license/).
 - [Footage Render QA and Draft Delivery](.github/workflows/signal-desk-footage.yml) — FFmpeg full decode, duration and codec checks, <100 MB gate, contact sheet, credits and draft-only GitHub Release; uses original Robert narration. Source: [FFmpeg](https://ffmpeg.org/) and [GitHub CLI](https://cli.github.com/).
 
