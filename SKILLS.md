@@ -4,6 +4,9 @@
 
 # Studio skills
 
+- [Resource Collection and License Gate](.github/workflows/signal-desk-footage.yml) — searches Wikimedia Commons via its MediaWiki Action API for images, clips and instrumental audio; verifies per-file license URL, creator and restrictions; rejects unknown, NC, ND and unsupported SA assets; records source, license, creator and digest. Enable auto_assets on workflow dispatch for the Robert renderer. Sources: [Wikimedia Commons](https://commons.wikimedia.org/), [Creative Commons](https://creativecommons.org/), [Pexels License](https://www.pexels.com/license/).
+- [Footage Render QA and Draft Delivery](.github/workflows/signal-desk-footage.yml) — FFmpeg full decode, duration and codec checks, <100 MB gate, contact sheet, credits and draft-only GitHub Release; uses original Robert narration. Source: [FFmpeg](https://ffmpeg.org/) and [GitHub CLI](https://cli.github.com/).
+
 - [Robert Editorial Review](.github/workflows/robert-editorial.yml) — original Urdu narration, timed English editorial captions and illustrated scenes, with a technically checked draft Release for review.
 
 - [Boss Order Reader](.github/workflows/boss-orders.yml) — checks the latest dated order on main, acknowledges supported requests in Actions, and attempts a free FFmpeg draft for the Robert briefing. Unknown orders require manual review.
