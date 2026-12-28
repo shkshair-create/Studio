@@ -68,14 +68,14 @@ jobs:
               for j,t in enumerate(head):
                   text(t,58,(625+31*j if file else 228+90*j), (27 if file else (58 if j==0 else 40)), 'white' if j==0 else '0xbadddf')
               if speech:
-                  wav=f'work/{i}.wav'; sp.run(['espeak-ng','-v','en-us+m3','-s','168','-w',wav,speech],check=True)
+                  wav=f'work/{i}.wav'; sp.run(['espeak-ng','-v','en-us+m3','-s','145','-w',wav,speech],check=True)
                   dur=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',wav])); length=math.ceil((dur+.24)*30)/30
                   audio=['-i',wav]; cues.append(dict(start=round(pos+.08,3),end=round(pos+min(6,length-.08),3),text={'title':'A new destination','diagram':'The follow-up to DART','before':'An orbit changed','crater':'Early Hera findings','benguella':'One day to study Benguella','hubble':'A return to the same system'}[key]))
               else:
                   length=3; audio=['-f','lavfi','-i','anullsrc=r=48000:cl=mono']
               video=f'work/s{i}.mp4'; clips.append(Path(video).name); pos+=length
               ff(*visual,*audio,'-vf',','.join(filters+['format=yuv420p']),'-af',f'highpass=f=70,aresample=48000,apad,atrim=duration={length}','-t',length,'-c:v','libx264','-threads','2','-preset','fast','-crf','18','-maxrate','3M','-bufsize','5M','-c:a','aac','-b:a','128k','-ac','1','-ar','48000',video)
-          assert 44 <= pos <= 65, pos
+          assert 46 <= pos <= 56, pos
           Path('work/concat.txt').write_text(''.join(f"file '{p}'\n" for p in clips))
           ff('-f','concat','-safe','1','-i','work/concat.txt','-c:v','copy','-af','aresample=48000:async=1:first_pts=0','-c:a','aac','-movflags','+faststart','input/video.mp4')
           Path('input/captions.json').write_text(json.dumps(cues)); Path('input/credits.md').write_text('\n'.join(notes)+'\n'); print(f'Runtime: {pos:.2f}s; three exact archival inputs; three-second end card.')
