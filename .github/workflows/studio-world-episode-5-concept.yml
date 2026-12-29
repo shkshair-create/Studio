@@ -1,0 +1,51 @@
+name: Studio World Episode 5 concept mock
+on:
+  push:
+    branches: [main, aakhri-gali-episode-5-beats]
+    paths: [.github/workflows/studio-world-episode-5-concept.yml]
+  pull_request:
+    paths: [.github/workflows/studio-world-episode-5-concept.yml]
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Episode 5 beat sheet
+        run: |
+          mkdir -p episode-5-draft
+          cat > episode-5-draft/concept.md <<'DRAFT'
+          # Aakhri Gali — Episode 05: Doosra Radio
+          
+          Format: 1080×1920 (9:16), 30 fps, 30 seconds. Draft only.
+          
+          ## Concept
+          Episode 4 mein Aakhri Gali ke radio par do notes aaye the. Ab Maali ke South Commons mein wahi do notes ek doosre radio par bajte hain. Hero ko pehli baar pata chalta hai ki woh akela listener nahi tha. Phir radio par ek awaaz aati hai: “Sun rahe ho?” Cut before anyone answers.
+          
+          ## Beat sheet
+          | Time | Picture / action | Hinglish audio | English on-screen |
+          | --- | --- | --- | --- |
+          | 00–04 | Two-note audio match from Episode 4 over a new South Commons establishing shot. | “Wahi do notes. Is baar, South Commons mein.” | SOUTH COMMONS |
+          | 04–11 | Reveal a different radio in a resident’s hand; keep the hero in the same vertical frame. | Hero: “Aapne bhi suna?” | A SECOND RADIO |
+          | 11–20 | Resident nods. The tuning light stays on as the second note fades. | Resident: “Kal raat bhi. Bilkul aise hi.” | IT PLAYED LAST NIGHT, TOO. |
+          | 20–30 | Hold tight on the speaker. A voice breaks the silence; cut to black before the reply. | Radio: “Sun rahe ho?” | CAN YOU HEAR ME? |
+          
+          ## Maali handoff
+          Use the South Commons expansion for the establishing shot and radio exchange. Pick one approved landmark at layout review; do not assume a new tower, shop, or mapped shortcut. If the Commons wide is not ready, block the two-person exchange against an approved edge and hold the establishing shot pending layout QA. Use the original two-note cue from the Episode 4 plan; no paid assets or services. Keep the origin of the signal unconfirmed, and do not imply a direct estate-to-Commons route.
+          DRAFT
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('episode-5-draft/concept.md').read_text(encoding='utf-8')
+          rows = re.findall(r'^\| (\d+)–(\d+) \| ([^|]+)\| ([^|]+)\| ([^|]+)\|$', text, flags=re.M)
+          ranges = [(int(a), int(b)) for a,b,*rest in rows]
+          assert len(rows) == 4 and ranges[0][0] == 0 and ranges[-1][1] == 30
+          assert all(a < b for a,b in ranges) and all(x[1] == y[0] for x,y in zip(ranges,ranges[1:]))
+          assert all(all(c.strip() for c in row[2:]) for row in rows)
+          assert '1080×1920' in text and 'South Commons' in text and 'Episode 4' in text
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aakhri-gali-episode-5-concept
+          path: episode-5-draft/
+          if-no-files-found: error
