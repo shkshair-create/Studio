@@ -1,19 +1,25 @@
 name: Aakhri Gali assembly preflight
 on:
   push:
-    branches: [main, aakhri-gali-assembly]
-    paths: [.github/workflows/aakhri-gali-assembly.yml]
+    branches: [main, aakhri-gali-story-input]
+    paths: [.github/workflows/aakhri-gali-assembly.yml, story/aakhri-gali-shots.md]
   pull_request:
-    paths: [.github/workflows/aakhri-gali-assembly.yml]
+    paths: [.github/workflows/aakhri-gali-assembly.yml, story/aakhri-gali-shots.md]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   mock:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          ESTATE_APPROVED: ${{ github.ref == 'refs/heads/main' && vars.AAKHRI_GALI_ESTATE_GOLDEN_HOUR_APPROVED == 'true' }}
+        run: |
           python3 - <<'PY'
-          import json
+          import json, os, re
           from pathlib import Path
           spec=dict(title='Aakhri Gali', width=1080, height=1920, fps=30,
                     intro=[0,90], story=[90,840], end=[840,900],
@@ -30,7 +36,53 @@ jobs:
           assert not ready(fixture[:-1]+[('mock-3',210,'')],True)
           assert not ready(fixture[:-1]+[('mock-3',209,'test blocking')],True)
           assert spec['intro'][1]==spec['story'][0] and spec['story'][1]==spec['end'][0]
-          spec.update(shots=[], estate_approved=False, assembly_ready=ready([],False), frame_ranges='end exclusive; assumes 25 sec story plus cards')
+          # Story contract: one Markdown table with columns Shot ID | Frames | Camera blocking.
+          def parse(text):
+              def cells(line):
+                  return [x.strip() for x in line.strip().strip('|').split('|')]
+              lines=text.splitlines()
+              headers=[i for i,line in enumerate(lines) if [x.casefold() for x in cells(line)]==['shot id','frames','camera blocking']]
+              if len(headers)!=1:
+                  raise ValueError('Expected exactly one shot table')
+              start=headers[0]
+              sep=cells(lines[start+1]) if start+1<len(lines) else []
+              if len(sep)!=3 or not all(re.fullmatch(r':?-{3,}:?',x) for x in sep):
+                  raise ValueError('Missing Markdown table separator')
+              rows=[]
+              for line in lines[start+2:]:
+                  if not line.strip() or '|' not in line:
+                      break
+                  r=cells(line)
+                  if len(r)!=3 or not re.fullmatch(r'[A-Za-z0-9_-]+',r[0]) or not re.fullmatch(r'[1-9][0-9]{0,2}',r[1]):
+                      raise ValueError('Invalid shot row')
+                  rows.append((r[0],int(r[1]),r[2]))
+              return rows
+          mock='| Shot ID | Frames | Camera blocking |\n| --- | --- | --- |\n'+'\n'.join(f'| {i} | {n} | {c} |' for i,n,c in fixture)
+          assert parse(mock)==fixture and not ready(parse(mock),False)
+          try:
+              parse(mock.replace('180','bad',1))
+          except ValueError:
+              pass
+          else:
+              raise AssertionError('Malformed frame count accepted')
+          path=Path('story/aakhri-gali-shots.md')
+          rows=[]
+          try:
+              if path.is_symlink() or path.stat().st_size>65536:
+                  raise ValueError('Invalid story input file')
+              rows=parse(path.read_text(encoding='utf-8'))
+              story_status='valid' if ready(rows,True) else 'invalid: require four unique blocked shots totaling 750 frames'
+          except FileNotFoundError:
+              story_status='missing'
+          except (ValueError, OSError) as exc:
+              story_status='invalid: '+str(exc)
+          estate=os.environ.get('ESTATE_APPROVED')=='true'
+          start=90
+          shots=[]
+          for sid,n,blocking in rows:
+              shots.append(dict(shot_id=sid, frames=n, camera_blocking=blocking, start_frame=start, end_frame=start+n))
+              start+=n
+          spec.update(shots=shots, story_source=str(path), story_status=story_status, estate_approved=estate, assembly_ready=ready(rows,estate), frame_ranges='end exclusive; assumes 25 sec story plus cards')
           Path('assembly-spec.json').write_text(json.dumps(spec,indent=2))
           PY
       - uses: actions/upload-artifact@v4
