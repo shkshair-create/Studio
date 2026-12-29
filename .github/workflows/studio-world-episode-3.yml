@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy, aakhri-gali-end-credits]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy, aakhri-gali-end-credits, aakhri-gali-engagement-copy]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -209,6 +209,25 @@ jobs:
           PY
           rsvg-convert -w 1080 -h 1920 -o end-credits.png end-credits.svg
           test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 end-credits.png)" = 1080,1920
+      - name: Mock test YouTube engagement drafts
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          folder = Path('studio-world-episode-3')
+          tags = "Aakhri Gali, Aakhri Gali Episode 3, Studio World, Hindi suspense short, Hindi thriller, Hinglish short film, cinematic suspense, YouTube Shorts"
+          hashtags = "#AakhriGali #StudioWorld #HindiShortFilm #Shorts"
+          comment = "Gate pe gaadi ruki. Do log saamne aaye. Aapko kab laga ki kuch gadbad hai? Apni theory batao 👇"
+          items = [x.strip().casefold() for x in tags.split(',')]
+          assert len(tags) <= 500 and all(items) and len(items) == len(set(items))
+          assert all(re.fullmatch(r'#[A-Za-z0-9]+', x) for x in hashtags.split())
+          assert len(hashtags.split()) == len(set(hashtags.split())) and '#Shorts' in hashtags.split()
+          assert '?' in comment and len(comment) <= 200
+          for name, value in [('tags', tags), ('hashtags', hashtags), ('pinned-comment', comment)]:
+              target = folder / f'youtube-{name}-draft.txt'
+              target.write_text(value+'\n', encoding='utf-8')
+              assert target.read_text(encoding='utf-8') == value+'\n'
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
