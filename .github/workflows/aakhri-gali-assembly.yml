@@ -1,7 +1,7 @@
 name: Aakhri Gali assembly preflight
 on:
   push:
-    branches: [main, aakhri-gali-story-input]
+    branches: [main, aakhri-gali-story-input, aakhri-gali-readiness]
     paths: [.github/workflows/aakhri-gali-assembly.yml, story/aakhri-gali-shots.md]
   pull_request:
     paths: [.github/workflows/aakhri-gali-assembly.yml, story/aakhri-gali-shots.md]
@@ -84,8 +84,27 @@ jobs:
               start+=n
           spec.update(shots=shots, story_source=str(path), story_status=story_status, estate_approved=estate, assembly_ready=ready(rows,estate), frame_ranges='end exclusive; assumes 25 sec story plus cards')
           Path('assembly-spec.json').write_text(json.dumps(spec,indent=2))
+          requirements={'AG-01':'Verify hero walk and planted feet; car enters gate and stops.', 'AG-02':'Verify both arrivals and hero stop; preserve driveway axis.', 'AG-03':'Verify hero turn and masked exit; no direct Gali connection.', 'AG-04':'Verify A steps toward exit, B stays, and engine-cut timing.'}
+          def checklist(data):
+              state='Recorded; still check actual clips' if data['estate_approved'] else 'Pending; no golden-hour approval recorded'
+              lines=['# Aakhri Gali episode 3: assembly readiness','',f'- Story preflight: {data["story_status"]}',f'- Estate golden-hour gate: {state}', '- Rendered shot and walk evidence: unverified by preflight.', '', '| Shot | Frames (end exclusive) | Blocking | Footage / motion to verify |','| --- | --- | --- | --- |']
+              for shot in data['shots']:
+                  sid=shot['shot_id']
+                  lines.append(f'| {sid} | [{shot["start_frame"]}, {shot["end_frame"]}) | {"Ready" if data["story_status"]=="valid" else "Not validated"} | {requirements.get(sid,"Verify blocking against the actual clip.")} |')
+              lines+=['','- [x] Golden-hour title/end card timing and synthetic decode QA: https://github.com/shkshair-create/Studio/actions/runs/52517915777','- [x] Twilight and lantern-lit thumbnails generated: https://github.com/shkshair-create/Studio/actions/runs/52523557836','- [ ] Pick final thumbnail; keep both variants available.','- [ ] Confirm all four real golden-hour shots, foot contact and camera continuity before assembly.','- [ ] Replace synthetic slots only after the separate estate gate is true; rerun real-media decode QA.']
+              return '\n'.join(lines)+'\n'
+          result=checklist(spec)
+          assert 'Twilight and lantern-lit' in result and 'walk evidence: unverified' in result
+          assert 'Pending; no golden-hour approval recorded' in checklist(dict(spec,estate_approved=False))
+          assert 'Recorded; still check actual clips' in checklist(dict(spec,estate_approved=True))
+          if spec['story_status']=='valid':
+              assert sum(line.startswith('| AG-') for line in result.splitlines())==4
+          Path('assembly-readiness.md').write_text(result)
+          print(result)
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: aakhri-gali-assembly-spec
-          path: assembly-spec.json
+          path: |
+            assembly-spec.json
+            assembly-readiness.md
