@@ -1,0 +1,63 @@
+name: Studio World Episode 4 concept mock
+on:
+  push:
+    branches: [main, aakhri-gali-episode-4-concept]
+    paths: [.github/workflows/studio-world-episode-4-draft.yml]
+  pull_request:
+    paths: [.github/workflows/studio-world-episode-4-draft.yml]
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate and package Episode 4 draft
+        run: |
+          mkdir -p episode-4-draft
+          cat > episode-4-draft/concept.md <<'DRAFT'
+          # Aakhri Gali — Episode 4: Tower Ka Signal
+          
+          ## Concept
+          
+          Estate par engine band hone ke baad, **agli subah** Aakhri Gali ka naya establishing shot. Hilltop radio tower skyline ke upar dikhta hai. Hero ek purane radio par do notes sunta hai; woh volume badhata hai, par signal wapas nahi aata. Tab shopkeeper bas itna kehti hai: “Yeh toh kal raat bhi baja tha.” Episode ka sawaal: signal kiske liye tha?
+          
+          ## 30-second Shorts beat sheet (9:16)
+          
+          | Time | What the viewer sees | English on-screen text |
+          | --- | --- | --- |
+          | 00–03 | Audio-only echo of the estate engine cutting out; hard cut to the lane at dawn and the tower beyond it. | THE NEXT MORNING |
+          | 03–11 | Close-up: radio dial lit, two notes, then silence. | TWO NOTES. THEN SILENCE. |
+          | 11–21 | Hero turns up the volume. The shopkeeper remembers hearing it the night before. | IT PLAYED LAST NIGHT, TOO. |
+          | 21–30 | Hold on the tower above the skyline. The radio stays lit; no answer. | WHO WAS IT FOR? |
+          
+          Continuity: Estate and lane are distinct locations. No continuous route or confirmed link between the parked car and the signal. Reuse the lane, skyline, radio tower and an existing radio prop or simple original stand-in. Use an original two-note cue; no paid assets or services required. This is a story draft, not a render or upload order.
+          
+          ## YouTube title
+          
+          Aakhri Gali: Tower Se Kya Signal Aaya? | Studio World Ep. 4 #Shorts
+          
+          ## YouTube description
+          
+          Estate ki raat ke baad, subah Aakhri Gali mein ek purana radio baj uthta hai. Signal ruk jaata hai, par radio abhi bhi on hai. Yeh awaaz kiske liye thi? #Shorts
+          DRAFT
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          f = Path('episode-4-draft')
+          text = (f/'concept.md').read_text(encoding='utf-8')
+          title = text.split('## YouTube title\n', 1)[1].splitlines()[1]
+          desc = text.split('## YouTube description\n', 1)[1].splitlines()[1]
+          assert len(title) <= 100 and 0 < len(desc) <= 240
+          assert all(line.endswith('#Shorts') for line in (title, desc))
+          assert 'Ep. 4' in title and 'Aakhri Gali' in title
+          ranges = [(int(a), int(b)) for a, b in re.findall(r'^\| (\d+)–(\d+) ', text, flags=re.M)]
+          assert len(ranges) == 4 and ranges[0][0] == 0 and ranges[-1][1] == 30
+          assert all(a < b for a, b in ranges) and all(x[1] == y[0] for x, y in zip(ranges, ranges[1:]))
+          for name, value in [('youtube-title.txt', title), ('youtube-description.txt', desc)]:
+              (f/name).write_text(value+'\n', encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aakhri-gali-episode-4-concept
+          path: episode-4-draft/
+          if-no-files-found: error
