@@ -1,7 +1,7 @@
 name: Studio World Episode 4 concept mock
 on:
   push:
-    branches: [main, aakhri-gali-episode-4-concept]
+    branches: [main, aakhri-gali-episode-4-concept, aakhri-gali-episode-4-engagement]
     paths: [.github/workflows/studio-world-episode-4-draft.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-4-draft.yml]
@@ -55,6 +55,17 @@ jobs:
           assert all(a < b for a, b in ranges) and all(x[1] == y[0] for x, y in zip(ranges, ranges[1:]))
           for name, value in [('youtube-title.txt', title), ('youtube-description.txt', desc)]:
               (f/name).write_text(value+'\n', encoding='utf-8')
+          tags = "Aakhri Gali, Aakhri Gali Episode 4, Tower Ka Signal, Studio World, radio mystery, Hindi suspense, Hinglish short film, YouTube Shorts"
+          hashtags = "#AakhriGali #TowerKaSignal #StudioWorld #Shorts"
+          comment = "Do notes. Phir khamoshi. Aapki theory kya hai—yeh signal kiske liye tha?"
+          parts = [x.strip().casefold() for x in tags.split(',')]
+          assert all(parts) and len(parts) == len(set(parts)) and len(tags) <= 500
+          assert all(re.fullmatch(r'#[A-Za-z0-9]+', x) for x in hashtags.split()) and '#Shorts' in hashtags.split()
+          assert comment.endswith('?') and len(comment) <= 200
+          for label, value in [('tags', tags), ('hashtags', hashtags), ('pinned-comment', comment)]:
+              target = f / f'youtube-{label}-draft.txt'
+              target.write_text(value+'\n', encoding='utf-8')
+              assert target.read_text(encoding='utf-8').rstrip('\n') == value
           PY
       - uses: actions/upload-artifact@v4
         with:
