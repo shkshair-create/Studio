@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -154,6 +154,20 @@ jobs:
           rsvg-convert -w 1080 -h 1920 -o thumbnail-final.png thumbnail-final.svg
           test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 thumbnail-final.png)" = 1080,1920
           test -s thumbnail-twilight.svg && test -s thumbnail-lantern-gali.svg
+      - name: Verify YouTube Shorts copy
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          folder = Path('studio-world-episode-3')
+          title = "Aakhri Gali: Gate Par Kaun Aaya? | Studio World Ep. 3 #Shorts"
+          description = "Shaam dhalte hi estate ke gate par ek gaadi rukti hai. Do log gaadi ke paas nazar aate hain, aur hero ke kadam tham jaate hain. Aakhri Gali — Studio World, Episode 3. #Shorts"
+          for kind, text, limit in [('title', title, 100), ('description', description, 240)]:
+              assert 0 < len(text) <= limit and text.endswith('#Shorts')
+              assert 'Aakhri Gali' in text and '\n' not in text
+              output = folder / f'youtube-{kind}-draft.txt'
+              output.write_text(text + '\n', encoding='utf-8')
+              assert output.read_text(encoding='utf-8') == text + '\n'
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
