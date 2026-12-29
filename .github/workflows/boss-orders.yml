@@ -1,8 +1,10 @@
 name: Boss orders
 on:
   push:
-    branches: [main, boss-order-reader]
+    branches: [main, boss-order-reader, boss-order-reader-1]
     paths: [BOSS-ORDERS.md, SKILLS.md, .github/workflows/boss-orders.yml]
+  schedule:
+    - cron: '23 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,6 +26,7 @@ jobs:
           python3 - <<'PY'
           import hashlib, os, re
           from pathlib import Path
+          editorial_header = 'Boss ka naya order: Signal Desk Short [roman-coronagraph] banao.'
           def detect(text):
               sections = re.split(r'(?m)^(?:#{1,6} )?(\d{4}-\d{2}-\d{2})[ \t]*$', text)
               for i in range(len(sections)-2, 0, -2):
@@ -31,6 +34,8 @@ jobs:
                   body = body.strip()
                   if body:
                       supported = bool(re.fullmatch(r'Boss ka naya order: robert\.mp3 \(Studio repo main me, https://github\.com/shkshair-create/Studio/blob/main/robert\.mp3\) is audio se Signal Desk ke liye video banao\.', body))
+                      if not supported and body.splitlines()[0] == editorial_header and all(token in body for token in ('Title:', 'Format: 1080×1920', 'Description:', 'Tags:', 'Thumbnail concept:', 'Source: https://science.nasa.gov/')):
+                          supported = 'editorial'
                       return supported, hashlib.sha256((date+'\n'+body).encode()).hexdigest()[:24]
               return False, ''
           path = Path('BOSS-ORDERS.md')
@@ -44,13 +49,22 @@ jobs:
               assert detect(fixture)[0] and detect(fixture) == detect(fixture+'\n')
               assert not detect(fixture+'\n## 2026-12-29\nUnknown order')[0]
               assert detect(fixture.replace('2026-12-28','2026-12-29'))[1] != detect(fixture)[1]
+              editorial = path.read_text().split('2026-12-29', 1)[-1]
+              if editorial_header in path.read_text():
+                  assert detect('2026-12-29\n'+editorial)[0] == 'editorial'
+              assert detect('2026-12-29\n'+editorial_header)[0] is False
+              if editorial_header in path.read_text():
+                  assert detect('2026-12-29\n'+editorial.replace('Thumbnail concept:', 'Missing:'))[0] is False
               print('Order reader fixtures passed')
           else:
               with open(os.environ['GITHUB_ENV'],'a') as f:
-                  if supported:
+                  if supported is True:
                       print('ORDER_TAG=boss-order-'+key,file=f)
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-                  print(('ACK: Signal Desk Robert video order '+key) if supported else 'No supported order; manual review required.',file=f)
+                  if supported == 'editorial':
+                      print('ACK: roman-coronagraph editorial package; route to Signal Desk editorial production. No waveform or publication.', file=f)
+                  else:
+                      print(('ACK: Signal Desk Robert video order '+key) if supported else 'No supported order; manual review required.',file=f)
           PY
   process:
     needs: mock
