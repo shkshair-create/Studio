@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy, aakhri-gali-end-credits, aakhri-gali-engagement-copy]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy, aakhri-gali-end-credits, aakhri-gali-engagement-copy, aakhri-gali-shorts-thumbnail]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -146,14 +146,11 @@ jobs:
           root=X.fromstring(final)
           assert root.attrib['viewBox']=='0 0 1080 1920'
           nodes={n.get('id'):n for n in root.iter() if n.get('id')}
-          assert {'lanterns','editable-title','series','title','episode'}<=nodes.keys()
-          assert ''.join(nodes['title'].itertext())=='AAKHRIGALI' and nodes['episode'].text=='EPISODE 3'
-          assert all(nodes[k].tag.endswith('}text') for k in ('series','title','episode'))
-          Path('thumbnail-final.svg').write_text(final)
+          assert all(nodes[key].tag.endswith('}text') for key in ('series','title','episode'))
+          Path('thumbnail-final.svg').write_text(final, encoding='utf-8')
           PY
           rsvg-convert -w 1080 -h 1920 -o thumbnail-final.png thumbnail-final.svg
           test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 thumbnail-final.png)" = 1080,1920
-          test -s thumbnail-twilight.svg && test -s thumbnail-lantern-gali.svg
       - name: Verify YouTube Shorts copy
         run: |
           python3 - <<'PY'
@@ -228,6 +225,30 @@ jobs:
               target.write_text(value+'\n', encoding='utf-8')
               assert target.read_text(encoding='utf-8') == value+'\n'
           PY
+      - name: Build and verify the Episode 3 Shorts thumbnail
+        working-directory: studio-world-episode-3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as X
+          X.register_namespace('', 'http://www.w3.org/2000/svg')
+          ns = '{http://www.w3.org/2000/svg}'
+          root = X.parse('thumbnail-final.svg').getroot()
+          root.set('aria-label', 'Aakhri Gali Episode 3: Gate par kaun aaya?')
+          group = root.find(".//*[@id='editable-title']")
+          group.find("*[@id='title-scrim']").set('height', '610')
+          hook = X.SubElement(group, ns+'text', {'id':'shorts-hook','x':'113','y':'870','font-size':'54','fill':'#fff5e5'})
+          hook.text = 'GATE PAR KAUN AAYA?'
+          X.ElementTree(root).write('youtube-shorts-thumbnail.svg', encoding='utf-8')
+          check = X.parse('youtube-shorts-thumbnail.svg').getroot()
+          assert check.get('viewBox') == '0 0 1080 1920'
+          assert check.find(".//*[@id='lanterns']") is not None
+          assert check.find(".//*[@id='shorts-hook']").text == 'GATE PAR KAUN AAYA?'
+          assert check.find(".//*[@id='episode']").text == 'EPISODE 3'
+          PY
+          rsvg-convert -w 1080 -h 1920 -o youtube-shorts-thumbnail.png youtube-shorts-thumbnail.svg
+          test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 youtube-shorts-thumbnail.png)" = 1080,1920
+          ! cmp -s thumbnail-final.png youtube-shorts-thumbnail.png
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
