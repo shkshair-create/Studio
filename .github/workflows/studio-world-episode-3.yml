@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -98,6 +98,19 @@ jobs:
           (out/'assembly-dry-run-qa.json').write_text(json.dumps(report,indent=2))
           print(json.dumps(report))
           PY
+      - name: Build and verify thumbnail and description drafts
+        run: |
+          cd studio-world-episode-3
+          cat > thumbnail.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#24171e"/><stop offset=".55" stop-color="#b46b48"/><stop offset="1" stop-color="#ffc47b"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/><circle cx="805" cy="880" r="125" fill="#ffd69b"/><path fill="#69413b" d="M0 1260Q230 940 470 1170T1080 1020V1920H0Z"/><path fill="#302129" d="M0 1250h55v-100h75v48h55v-82h99v135h65v-52h71v160H0Z"/><path stroke="#ffcf91" stroke-width="6" fill="none" d="M838 1137l20-188 22 181m-35-62 29 14m-25-61 20 10"/><circle cx="858" cy="949" r="7" fill="#ffd69b"/><path fill="#251923" d="M0 1450h115v-280h85v750H0zm1080 0H965v-280h-85v750h200zM200 1580l354-223 326 223v340H200z"/><path fill="#754b40" d="M480 1920l74-563 99 563z"/><path stroke="#ffc47b" stroke-width="7" d="M479 1392h150"/><g font-family="DejaVu Sans,sans-serif" font-weight="bold"><text x="83" y="405" font-size="40" fill="#ffce8c">STUDIO WORLD / EPISODE 03</text><text x="75" y="576" font-size="145" fill="#fff5e5">AAKHRI</text><text x="75" y="724" font-size="145" fill="#fff5e5">GALI</text></g></svg>
+          SVG
+          cat > description-draft.txt <<'TEXT'
+          Shaam dhal rahi hai. Estate ke gate par ek gaadi aakar rukti hai. Hero driveway par thahar jaata hai, aur gaadi ke paas do log saamne aate hain. Phir engine band ho jaata hai. Aakhri Gali — STUDIO WORLD, Episode 3. #Shorts #StudioWorld #AakhriGali
+          TEXT
+          rsvg-convert -w 1080 -h 1920 -o thumbnail.png thumbnail.svg
+          test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 thumbnail.png)" = 1080,1920
+          grep -q 'STUDIO WORLD / EPISODE 03' thumbnail.svg
+          grep -q 'Aakhri Gali' description-draft.txt
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
