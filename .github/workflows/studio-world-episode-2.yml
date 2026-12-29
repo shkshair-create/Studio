@@ -1,0 +1,57 @@
+name: Studio World episode 2 cards
+on:
+  push:
+    branches: [main, studio-world-episode-2]
+    paths: [.github/workflows/studio-world-episode-2.yml]
+  pull_request:
+    paths: [.github/workflows/studio-world-episode-2.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test vertical intro spec and make reusable title card
+        run: |
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as X
+          from pathlib import Path
+          spec = dict(width=1080, height=1920, fps=30, frames=90,
+                      beats=[[0,18,'skyline and tower establish the world'],[18,78,'hold title and episode name'],[78,90,'match-cut into the opening shot']],
+                      fixed_landmarks=['city-skyline','hilltop-radio-tower'],
+                      voiceover=False, audio=False, end_frames=60,
+                      english='ONE WORLD. A NEW STORY.')
+          # Visual cue only; no intro voice or sound.
+          card = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" aria-label="Studio World title card">
+          <rect width="1080" height="1920" fill="#101f32"/>
+          <circle cx="860" cy="540" r="80" fill="#aac8d4"/>
+          <path id="hill" fill="#203c52" d="M0 1340 Q285 1060 535 1200 Q750 1300 910 1060 Q980 1040 1080 1100 V1920 H0Z"/>
+          <path id="city-skyline" fill="#081422" d="M0 1420V1310H60V1226H132V1382H174V1246H248V1158H354V1344H414V1254H504V1392H580V1294H654V1360H710V1920H0Z"/>
+          <g id="hilltop-radio-tower"><path stroke="#a9d7dc" stroke-width="6" fill="none" d="M830 1094l28-244 32 225m-49-70 38 17m-33-66 25 14m-19-64 13 9"/><circle cx="858" cy="850" r="8" fill="#ffba74"/></g>
+          <g font-family="DejaVu Sans,sans-serif" font-weight="bold"><text x="96" y="648" fill="#99e1df" font-size="27" letter-spacing="4">ONE WORLD. A NEW STORY.</text><text x="96" y="764" fill="white" font-size="91">STUDIO WORLD</text><text id="episode-title" x="96" y="840" fill="#c2d4df" font-size="43">EPISODE 02 · THE TOWER LIGHT</text></g></svg>'''
+          end = card.replace('ONE WORLD. A NEW STORY.', 'END OF EPISODE 02').replace('Studio World title card','Studio World end card')
+          root = X.fromstring(card)
+          closing = X.fromstring(end)
+          assert closing.attrib['viewBox'] == root.attrib['viewBox']
+          for landmark in spec['fixed_landmarks']:
+              assert X.tostring(root.find(f".//*[@id='{landmark}']")) == X.tostring(closing.find(f".//*[@id='{landmark}']"))
+          assert root.attrib['viewBox'] == '0 0 1080 1920'
+          assert spec['width']*16 == spec['height']*9 and spec['frames']==3*spec['fps']
+          assert spec['beats'][0][0]==0 and spec['beats'][-1][1]==90
+          assert all(a[1]==b[0] for a,b in zip(spec['beats'],spec['beats'][1:]))
+          assert not spec['voiceover'] and not spec['audio'] and spec['end_frames']==2*spec['fps']
+          ids={node.get('id'):node for node in root.iter() if node.get('id')}
+          assert all(k in ids for k in spec['fixed_landmarks'])
+          texts={node.text: node for node in root.iter() if node.tag.endswith('}text')}
+          assert spec['english'] in texts and int(texts['STUDIO WORLD'].get('y'))<int(ids['episode-title'].get('y'))
+          out=Path('studio-world-episode-2'); out.mkdir()
+          (out/'intro-spec.json').write_text(json.dumps(spec,indent=2)+'\n')
+          (out/'title-card.svg').write_text(card+'\n')
+          (out/'end-card.svg').write_text(end+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-world-episode-2-kit
+          path: studio-world-episode-2/
+          if-no-files-found: error
