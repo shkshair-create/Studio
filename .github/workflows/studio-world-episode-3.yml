@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -111,6 +111,22 @@ jobs:
           test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 thumbnail.png)" = 1080,1920
           grep -q 'STUDIO WORLD / EPISODE 03' thumbnail.svg
           grep -q 'Aakhri Gali' description-draft.txt
+      - name: Render and verify twilight and lantern variants
+        run: |
+          cd studio-world-episode-3
+          cat > thumbnail-twilight.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1f192b"/><stop offset=".55" stop-color="#68475e"/><stop offset="1" stop-color="#dc9764"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/><circle cx="805" cy="880" r="78" fill="#ffca8e"/><path fill="#69413b" d="M0 1260Q230 940 470 1170T1080 1020V1920H0Z"/><path fill="#302129" d="M0 1250h55v-100h75v48h55v-82h99v135h65v-52h71v160H0Z"/><path stroke="#ffcf91" stroke-width="6" fill="none" d="M838 1137l20-188 22 181m-35-62 29 14m-25-61 20 10"/><circle cx="858" cy="949" r="7" fill="#ffd69b"/><path fill="#251923" d="M0 1450h115v-280h85v750H0zm1080 0H965v-280h-85v750h200zM200 1580l354-223 326 223v340H200z"/><path fill="#754b40" d="M480 1920l74-563 99 563z"/><path stroke="#ffc47b" stroke-width="7" d="M479 1392h150"/><g font-family="DejaVu Sans,sans-serif" font-weight="bold"><text x="83" y="405" font-size="40" fill="#ffce8c">STUDIO WORLD / EPISODE 03</text><text x="75" y="576" font-size="145" fill="#fff5e5">AAKHRI</text><text x="75" y="724" font-size="145" fill="#fff5e5">GALI</text></g></svg>
+          SVG
+          cat > thumbnail-lantern-gali.svg <<'SVG'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#24171e"/><stop offset=".55" stop-color="#733f37"/><stop offset="1" stop-color="#a96444"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffca78" stop-opacity=".7"/><stop offset="1" stop-color="#ffb360" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1920" fill="url(#sky)"/><path fill="#69413b" d="M0 1260Q230 940 470 1170T1080 1020V1920H0Z"/><path fill="#302129" d="M0 1250h55v-100h75v48h55v-82h99v135h65v-52h71v160H0Z"/><path stroke="#ffcf91" stroke-width="6" fill="none" d="M838 1137l20-188 22 181m-35-62 29 14m-25-61 20 10"/><circle cx="858" cy="949" r="7" fill="#ffd69b"/><path fill="#251923" d="M0 1450h115v-280h85v750H0zm1080 0H965v-280h-85v750h200zM200 1580l354-223 326 223v340H200z"/><path fill="#754b40" d="M480 1920l74-563 99 563z"/><path stroke="#ffc47b" stroke-width="7" d="M479 1392h150"/><g id="lanterns"><circle cx="235" cy="1370" r="210" fill="url(#glow)"/><circle cx="844" cy="1370" r="210" fill="url(#glow)"/><path d="M235 1235v75m609-75v75" stroke="#301a20" stroke-width="9"/><rect x="210" y="1310" width="50" height="75" rx="12" fill="#ffd493" stroke="#4d2d28" stroke-width="6"/><rect x="819" y="1310" width="50" height="75" rx="12" fill="#ffd493" stroke="#4d2d28" stroke-width="6"/></g><g font-family="DejaVu Sans,sans-serif" font-weight="bold"><text x="83" y="405" font-size="40" fill="#ffce8c">STUDIO WORLD / EPISODE 03</text><text x="75" y="576" font-size="145" fill="#fff5e5">AAKHRI</text><text x="75" y="724" font-size="145" fill="#fff5e5">GALI</text></g></svg>
+          SVG
+          for card in twilight lantern-gali; do
+            rsvg-convert -w 1080 -h 1920 -o "thumbnail-$card.png" "thumbnail-$card.svg"
+            test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 "thumbnail-$card.png")" = 1080,1920
+            grep -q 'STUDIO WORLD / EPISODE 03' "thumbnail-$card.svg"
+          done
+          grep -q 'id="lanterns"' thumbnail-lantern-gali.svg
+          ! cmp -s thumbnail-twilight.png thumbnail-lantern-gali.png
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
