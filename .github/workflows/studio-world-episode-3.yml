@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -127,6 +127,33 @@ jobs:
           done
           grep -q 'id="lanterns"' thumbnail-lantern-gali.svg
           ! cmp -s thumbnail-twilight.png thumbnail-lantern-gali.png
+      - name: Lay out and verify the selected lantern thumbnail
+        run: |
+          cd studio-world-episode-3
+          python3 - <<'PY'
+          import xml.etree.ElementTree as X
+          from pathlib import Path
+          src=Path('thumbnail-lantern-gali.svg').read_text()
+          prefix, old=src.split('<g font-family=',1)
+          assert '</g></svg>' in old
+          final=prefix+'''<g id="editable-title" font-family="DejaVu Sans,sans-serif" font-weight="bold">
+          <rect id="title-scrim" x="68" y="308" width="944" height="522" rx="36" fill="#21141c" fill-opacity=".84"/>
+          <text id="series" x="113" y="408" font-size="38" letter-spacing="6" fill="#ffce8c">STUDIO WORLD</text>
+          <text id="title" x="110" y="565" font-size="128" fill="#fff5e5"><tspan x="110">AAKHRI</tspan><tspan x="110" dy="133">GALI</tspan></text>
+          <path d="M113 732h115" stroke="#ffc47b" stroke-width="5"/>
+          <text id="episode" x="113" y="785" font-size="38" letter-spacing="5" fill="#ffce8c">EPISODE 3</text>
+          </g></svg>'''
+          root=X.fromstring(final)
+          assert root.attrib['viewBox']=='0 0 1080 1920'
+          nodes={n.get('id'):n for n in root.iter() if n.get('id')}
+          assert {'lanterns','editable-title','series','title','episode'}<=nodes.keys()
+          assert ''.join(nodes['title'].itertext())=='AAKHRIGALI' and nodes['episode'].text=='EPISODE 3'
+          assert all(nodes[k].tag.endswith('}text') for k in ('series','title','episode'))
+          Path('thumbnail-final.svg').write_text(final)
+          PY
+          rsvg-convert -w 1080 -h 1920 -o thumbnail-final.png thumbnail-final.svg
+          test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 thumbnail-final.png)" = 1080,1920
+          test -s thumbnail-twilight.svg && test -s thumbnail-lantern-gali.svg
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
