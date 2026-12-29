@@ -1,0 +1,39 @@
+name: Aakhri Gali assembly preflight
+on:
+  push:
+    branches: [main, aakhri-gali-assembly]
+    paths: [.github/workflows/aakhri-gali-assembly.yml]
+  pull_request:
+    paths: [.github/workflows/aakhri-gali-assembly.yml]
+permissions:
+  contents: read
+jobs:
+  mock:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          spec=dict(title='Aakhri Gali', width=1080, height=1920, fps=30,
+                    intro=[0,90], story=[90,840], end=[840,900],
+                    card_source='Studio PR #84; reuse fixed skyline and hilltop radio tower; no repeated voice line',
+                    required=['Dastaan approved shot IDs, edit durations and camera blocking', 'Estate golden-hour approval for all four shots'])
+          def ready(rows, estate):
+              return (estate is True and len(rows)==4 and len({r[0] for r in rows})==4
+                      and all(r[0] and type(r[1]) is int and r[1]>0 and r[2].strip() for r in rows)
+                      and sum(r[1] for r in rows)==750)
+          fixture=[('mock-'+str(i),n,'test blocking') for i,n in enumerate([180,180,180,210])]
+          assert ready(fixture, True) and not ready(fixture, False)
+          assert not ready([],True) and not ready(fixture[:-1],True)
+          assert not ready(fixture[:-1]+[('mock-0',210,'duplicate')],True)
+          assert not ready(fixture[:-1]+[('mock-3',210,'')],True)
+          assert not ready(fixture[:-1]+[('mock-3',209,'test blocking')],True)
+          assert spec['intro'][1]==spec['story'][0] and spec['story'][1]==spec['end'][0]
+          spec.update(shots=[], estate_approved=False, assembly_ready=ready([],False), frame_ranges='end exclusive; assumes 25 sec story plus cards')
+          Path('assembly-spec.json').write_text(json.dumps(spec,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aakhri-gali-assembly-spec
+          path: assembly-spec.json
