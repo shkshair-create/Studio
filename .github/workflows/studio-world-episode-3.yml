@@ -1,7 +1,7 @@
 name: Studio World episode 3 cards
 on:
   push:
-    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy]
+    branches: [main, aakhri-gali-golden-cards, aakhri-gali-assembly-media-mock, aakhri-gali-thumbnail, aakhri-gali-thumbnail-variants, aakhri-gali-final-thumbnail, aakhri-gali-youtube-copy, aakhri-gali-end-credits]
     paths: [.github/workflows/studio-world-episode-3.yml]
   pull_request:
     paths: [.github/workflows/studio-world-episode-3.yml]
@@ -168,6 +168,47 @@ jobs:
               output.write_text(text + '\n', encoding='utf-8')
               assert output.read_text(encoding='utf-8') == text + '\n'
           PY
+      - name: Render and verify Episode 3 end credits
+        working-directory: studio-world-episode-3
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from textwrap import wrap
+          import xml.etree.ElementTree as X
+          X.register_namespace('', 'http://www.w3.org/2000/svg')
+          ns = '{http://www.w3.org/2000/svg}'
+          credit = "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+          lines = wrap(credit, width=43, break_long_words=False, break_on_hyphens=False)
+          assert ' '.join(lines) == credit
+          studio = 'Studio: STUDIO WORLD'
+          team = ['Direction and assembly: Director', 'Story and shot planning: Dastaan']
+          base = X.parse('end-card.svg').getroot()
+          base.set('aria-label', 'Aakhri Gali Episode 3 end credits')
+          panel = X.SubElement(base, ns+'rect', dict(x='60', y='440', width='930', height='850', rx='28', fill='#21151a'))
+          def text(label, y, size, color, weight='normal'):
+              node = X.SubElement(base, ns+'text', {'x':'104','y':str(y),'font-size':str(size),'font-family':'DejaVu Sans,sans-serif','font-weight':weight,'fill':color})
+              node.text = label
+              return node
+          text('STUDIO WORLD / END CREDITS', 535, 30, '#ffce8c', 'bold')
+          text('AAKHRI GALI', 640, 72, '#ffffff', 'bold')
+          text('EPISODE 03', 700, 36, '#ffe0b7', 'bold')
+          for i, line in enumerate([studio, *team]):
+              text(line, 790 + i*50, 32, '#fff5e6')
+          text('MOTION CAPTURE', 1000, 28, '#ffce8c', 'bold')
+          group = X.SubElement(base, ns+'g', {'aria-label':credit})
+          for i, line in enumerate(lines):
+              group.append(text(line, 1060+i*45, 32, '#fff5e6'))
+              base.remove(group[-1])
+          X.ElementTree(base).write('end-credits.svg', encoding='utf-8')
+          Path('end-credits.txt').write_text('AAKHRI GALI / EPISODE 03\n'+studio+'\n'+'\n'.join(team)+'\n\n'+credit+'\n', encoding='utf-8')
+          check = X.parse('end-credits.svg').getroot()
+          assert check.get('viewBox') == '0 0 1080 1920'
+          assert all(check.find(f".//*[@id='{key}']") is not None for key in ('city-skyline','hilltop-radio-tower'))
+          assert ' '.join(n.text for n in check.findall(f".//*[@aria-label='{credit}']/{ns}text")) == credit
+          assert Path('end-credits.txt').read_text(encoding='utf-8').splitlines()[-1] == credit
+          PY
+          rsvg-convert -w 1080 -h 1920 -o end-credits.png end-credits.svg
+          test "$(ffprobe -v error -show_entries stream=width,height -of csv=p=0 end-credits.png)" = 1080,1920
       - uses: actions/upload-artifact@v4
         with:
           name: studio-world-episode-3-kit
