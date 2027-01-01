@@ -1,0 +1,16 @@
+name: Vazir selftests
+on:
+  push:
+    branches: [vazir-chat-core, main]
+    paths: ['vazir/**', '.github/workflows/vazir-selftests.yml']
+  pull_request:
+    paths: ['vazir/**', '.github/workflows/vazir-selftests.yml']
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline personality and memory tests
+        run: python3 vazir/chat.py --selftest
